@@ -1,0 +1,137 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "init",
+        "WordCount"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/workspace",
+      "elapsed_ms": 83,
+      "label": "01-init",
+      "returncode": 0,
+      "sequence": 1,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/01-init.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 562,
+        "path": "evidence/commands/01-init.stdout.log",
+        "sha256": "b5a806d36952f8a5217d345d2d07f51d3b9811200ee20a25c25870e7c8880fcf"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "import",
+        "WordCount",
+        "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/sources",
+        "--format",
+        "markdown"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/workspace",
+      "elapsed_ms": 100,
+      "label": "02-import-sources",
+      "returncode": 0,
+      "sequence": 2,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/02-import-sources.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 414,
+        "path": "evidence/commands/02-import-sources.stdout.log",
+        "sha256": "4754e1bb4f46a83b33d11b496fcc168aef03ec8cb58452e7269b28f2b7ea9ee8"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "analyze",
+        "WordCount"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/workspace",
+      "elapsed_ms": 13652,
+      "label": "03-analyze",
+      "returncode": 0,
+      "sequence": 3,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/03-analyze.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 550,
+        "path": "evidence/commands/03-analyze.stdout.log",
+        "sha256": "227db0c9f73114daa01b39d285a8900511a86f175c6fdf798f3a6760fdaf0039"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "plan",
+        "WordCount",
+        "--override"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/workspace",
+      "elapsed_ms": 140,
+      "label": "04-plan",
+      "returncode": 1,
+      "sequence": 4,
+      "stderr": {
+        "bytes": 83,
+        "path": "evidence/commands/04-plan.stderr.log",
+        "sha256": "1c58a4763f84337e9641d845dfeaa4016198c5ef6b045564cb367505515f86b6"
+      },
+      "stdout": {
+        "bytes": 73,
+        "path": "evidence/commands/04-plan.stdout.log",
+        "sha256": "1f9872d68d97e23e59c15c7b22a1555c25609caf3ee7279562178a511fa41af4"
+      }
+    }
+  ],
+  "llm_artifacts": [
+    {
+      "bytes": 64743,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261224.205536.849Z_wordcount_analyze_claude.prompt.md",
+      "sha256": "e9a98e2312b4f3bb513a7b31e32b29c218ac2acbf117a862ca1a62320bd44e1e"
+    },
+    {
+      "bytes": 8789,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261224.205536.849Z_wordcount_analyze_claude.output.txt",
+      "sha256": "f1cd2f2727e40afd469ce9506ea10a2e68adbdb700b166598d1af4a54cc9041f"
+    },
+    {
+      "bytes": 200064,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261224.205536.849Z_wordcount_analyze_claude.raw.jsonl",
+      "sha256": "8a7ea5e0e2012a9b0f85c7bb5e97621a3812f46122a4117f8f52f7df50004c3e"
+    },
+    {
+      "bytes": 247,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261224.205536.849Z_wordcount_analyze_claude.llm.log",
+      "sha256": "c86079a7e9cb4eef0073864471d0b74d1e6d942d8b03e1f98ad21e67236b7354"
+    },
+    {
+      "bytes": 5024,
+      "kind": "llm_execution_records",
+      "path": "evidence/llm.jsonl",
+      "sha256": "dc6bf4045af5a6d671a712ea9f72b5d3eecb1e790aef96872fbbd348fb85b3c1"
+    }
+  ],
+  "schema_version": 1
+}

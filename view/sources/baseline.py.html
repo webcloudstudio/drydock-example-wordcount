@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sources/baseline.py</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Project document</div><h1>sources/baseline.py</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../sources/baseline.py">Raw file</a></div></header>
+<article class="doc"><pre>#!/usr/bin/env python3
+&quot;&quot;&quot;Baseline grader: python sources/baseline.py APP_DIR&quot;&quot;&quot;
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cases import ENTRY, baseline  # noqa: E402
+from harness import main  # noqa: E402
+
+raise SystemExit(main(baseline, ENTRY))
+</pre></article>
+</main>
+</body>
+</html>

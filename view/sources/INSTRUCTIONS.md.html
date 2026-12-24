@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sources/INSTRUCTIONS.md</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Project document</div><h1>sources/INSTRUCTIONS.md</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../sources/INSTRUCTIONS.md">Raw file</a></div></header>
+<article class="doc"><h1>WordCount</h1>
+<p>Implement a single Python 3.11 standard-library program, <code>wordcount.py</code>, at the application root. A user pipes text to <code>python3 wordcount.py</code> to count its words.</p>
+<ul><li>Reject any command-line argument with exit code 2 and empty standard output.</li><li>Read standard input as strict UTF-8. Reject invalid input with exit code 3 and empty standard output.</li><li>Count maximal nonempty runs of characters separated by ASCII space, tab, LF, CR, vertical tab</li></ul>
+<p>or form feed. Only those six characters separate words. A nonbreaking space belongs to a word.</p>
+<ul><li>Write the decimal count followed by one LF and exit 0. Standard error is empty on success.</li></ul>
+<p>Send any diagnostics to standard error.</p>
+<p>Empty input and separator-only input both yield 0. The text <code>café naïve ☕</code> yields 3. A final newline does not change the count.</p></article>
+</main>
+</body>
+</html>

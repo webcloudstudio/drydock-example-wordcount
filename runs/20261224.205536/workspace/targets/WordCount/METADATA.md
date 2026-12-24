@@ -1,0 +1,17 @@
+# AUTHORITATIVE PROJECT METADATA — FIELDS SHOULD BE CURRENT
+
+name: WordCount
+display_name: drydock WordCount UAT Case
+short_description: Drydock uat - WordCount builds a Python command-line word counter from a native Drydock brief. Eight cases check exact output and exit codes for UTF-8 input, the six ASCII separators, invalid bytes and unexpected arguments. Standard library only. Run with drydock uat WordCount.
+stack: Python
+version: 0.03
+updated: 2026-12-24T20:55:50+00:00
+build_state: analyzed
+build_sub_state: complete
+last_analyzed: 2026-12-24
+last_planned:
+last_built:
+build_dir:
+brand:
+git_repo:
+release_tag:

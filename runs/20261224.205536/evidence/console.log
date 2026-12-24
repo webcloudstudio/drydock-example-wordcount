@@ -52,3 +52,22 @@
 [31m│ error: TECHNOLOGY_STACK.md requires Commander approval before planning or building │[0m
 [31m│ Error: WordCount: plan exited 1                                                    │[0m
 [31m╰────────────────────────────────────────────────────────────────────────────────────╯[0m
+
+[34m== resumed 2026-12-24 16:00:32 ==[0m
+
+[34m── DRYDOCK PLAN WORDCOUNT ────────────────────────────────────────────────────────── 16:00:32 ──[0m
+[2m   drydock plan WordCount --override
+[0m[31m ! [0merror: TECHNOLOGY_STACK.md requires Commander approval before planning or building
+[31m╭─ STEP ERROR: DRYDOCK PLAN WORDCOUNT ───────────────────────────────────────────────╮[0m
+[31m│ Command exited 1 | 0.2s                                                            │[0m
+[31m│ error: TECHNOLOGY_STACK.md requires Commander approval before planning or building │[0m
+[31m╰────────────────────────────────────────────────────────────────────────────────────╯[0m
+
+[31m╭─ UAT FAILED: WordCount ────────────────────────────────────────────────────────────╮[0m
+[31m│ Run: 20261224.205536 | Execution: ERROR | Acceptance: NOT_RUN                      │[0m
+[31m│ Verdict: expected PASSED, observed ERROR                                           │[0m
+[31m│ Last failed command: step 4: plan (exit 1)                                         │[0m
+[31m│ drydock plan WordCount --override                                                  │[0m
+[31m│ error: TECHNOLOGY_STACK.md requires Commander approval before planning or building │[0m
+[31m│ Error: WordCount: plan exited 1                                                    │[0m
+[31m╰────────────────────────────────────────────────────────────────────────────────────╯[0m

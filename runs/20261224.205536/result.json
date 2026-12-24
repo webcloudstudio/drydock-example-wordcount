@@ -75,7 +75,7 @@
         "--override"
       ],
       "cwd": "workspace",
-      "elapsed_ms": 140,
+      "elapsed_ms": 151,
       "label": "04-plan",
       "llm_executions": [],
       "purpose": "",
@@ -85,19 +85,19 @@
     }
   ],
   "degraded": [],
-  "elapsed_ms": 13985,
+  "elapsed_ms": 155,
   "environment": {
     "drydock_version": "1.0.0",
     "effort": "",
-    "finished_at": "2026-12-24T20:55:50.572680Z",
-    "git_commit": "59076f6b98f5b641596ea77548abc5d395a1c35a",
+    "finished_at": "2026-12-24T21:00:32.377062Z",
+    "git_commit": "5552e14f7def83a091a1e91e77172efeee0f04f8",
     "model": "claude-haiku-5-5",
     "plan_model": "",
     "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
     "provider": "claude",
     "python_version": "3.12.13",
     "requested_model": "haiku",
-    "started_at": "2026-12-24T20:55:36.584460Z"
+    "started_at": "2026-12-24T21:00:32.219172Z"
   },
   "error": "WordCount: plan exited 1",
   "evidence_dir": "evidence",
@@ -107,7 +107,7 @@
   "observed_verdict": "ERROR",
   "output_dir": ".",
   "release_verdict": "",
-  "resumed_from": "",
+  "resumed_from": "plan",
   "run_id": "20261224.205536",
   "score_exit_codes": {},
   "status": "failed",

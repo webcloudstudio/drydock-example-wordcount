@@ -85,7 +85,7 @@
         "--override"
       ],
       "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/workspace",
-      "elapsed_ms": 140,
+      "elapsed_ms": 151,
       "label": "04-plan",
       "returncode": 1,
       "sequence": 4,

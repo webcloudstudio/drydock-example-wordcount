@@ -1,4 +1,286 @@
 {
+  "artifacts": {
+    "Evidence": [
+      {
+        "bytes": 287,
+        "path": "evidence/README.md",
+        "sha256": "b7645cc1b5768981f671d23b804d866e14d9567d52e16b29ce4ed78248fc6c0e"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/commands/01-init.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 562,
+        "path": "evidence/commands/01-init.stdout.log",
+        "sha256": "b5a806d36952f8a5217d345d2d07f51d3b9811200ee20a25c25870e7c8880fcf"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/commands/02-import-sources.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 414,
+        "path": "evidence/commands/02-import-sources.stdout.log",
+        "sha256": "4754e1bb4f46a83b33d11b496fcc168aef03ec8cb58452e7269b28f2b7ea9ee8"
+      },
+      {
+        "bytes": 334,
+        "path": "evidence/commands/03-analyze.llm.log",
+        "sha256": "8a6a74cfb4ecfea09a2f0bec5382887e838760f2773bc6b31482b82e3e22d50d"
+      },
+      {
+        "bytes": 0,
+        "path": "evidence/commands/03-analyze.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 550,
+        "path": "evidence/commands/03-analyze.stdout.log",
+        "sha256": "227db0c9f73114daa01b39d285a8900511a86f175c6fdf798f3a6760fdaf0039"
+      },
+      {
+        "bytes": 83,
+        "path": "evidence/commands/04-plan.stderr.log",
+        "sha256": "1c58a4763f84337e9641d845dfeaa4016198c5ef6b045564cb367505515f86b6"
+      },
+      {
+        "bytes": 73,
+        "path": "evidence/commands/04-plan.stdout.log",
+        "sha256": "1f9872d68d97e23e59c15c7b22a1555c25609caf3ee7279562178a511fa41af4"
+      },
+      {
+        "bytes": 83,
+        "path": "evidence/commands/superseded/20261224.210032/04-plan.stderr.log",
+        "sha256": "1c58a4763f84337e9641d845dfeaa4016198c5ef6b045564cb367505515f86b6"
+      },
+      {
+        "bytes": 73,
+        "path": "evidence/commands/superseded/20261224.210032/04-plan.stdout.log",
+        "sha256": "1f9872d68d97e23e59c15c7b22a1555c25609caf3ee7279562178a511fa41af4"
+      },
+      {
+        "bytes": 7066,
+        "path": "evidence/console.log",
+        "sha256": "b91c8567cdb5600f3bc4ef1447d08ad8b447df561b176ed1570456cfd61249a3"
+      },
+      {
+        "bytes": 5024,
+        "path": "evidence/llm.jsonl",
+        "sha256": "dc6bf4045af5a6d671a712ea9f72b5d3eecb1e790aef96872fbbd348fb85b3c1"
+      },
+      {
+        "bytes": 247,
+        "path": "evidence/llm_logs/20261224.205536.849Z_wordcount_analyze_claude.llm.log",
+        "sha256": "c86079a7e9cb4eef0073864471d0b74d1e6d942d8b03e1f98ad21e67236b7354"
+      },
+      {
+        "bytes": 8789,
+        "path": "evidence/prompt_outputs/20261224.205536.849Z_wordcount_analyze_claude.output.txt",
+        "sha256": "f1cd2f2727e40afd469ce9506ea10a2e68adbdb700b166598d1af4a54cc9041f"
+      },
+      {
+        "bytes": 64743,
+        "path": "evidence/prompts/20261224.205536.849Z_wordcount_analyze_claude.prompt.md",
+        "sha256": "e9a98e2312b4f3bb513a7b31e32b29c218ac2acbf117a862ca1a62320bd44e1e"
+      },
+      {
+        "bytes": 200064,
+        "path": "evidence/provider_raw/20261224.205536.849Z_wordcount_analyze_claude.raw.jsonl",
+        "sha256": "8a7ea5e0e2012a9b0f85c7bb5e97621a3812f46122a4117f8f52f7df50004c3e"
+      }
+    ],
+    "Inputs": [
+      {
+        "bytes": 562,
+        "path": "inputs/METADATA.md",
+        "sha256": "6b627c554bead172a93630c9197efc1d784fcaeb4b71f61c2fd1ea8336c2f231"
+      },
+      {
+        "bytes": 772,
+        "path": "inputs/SEA_TRIALS.md",
+        "sha256": "4afbf1e1cb46a9ad6f95ee44f9641187386ff960dd50f022e0d7d962821bd3c6"
+      },
+      {
+        "bytes": 197,
+        "path": "inputs/TECHNOLOGY_STACK.md",
+        "sha256": "a6483eee0319e6d9da8999f880bee6f88d22798677bc898c5fe69541ba354759"
+      }
+    ],
+    "Run record": [
+      {
+        "bytes": 3219,
+        "path": "result.json",
+        "sha256": "6c557dd12198974068164df532e65367afc99ec213ec6da9745283a30c841157"
+      }
+    ],
+    "Sources": [
+      {
+        "bytes": 820,
+        "path": "sources/INSTRUCTIONS.md",
+        "sha256": "45af95611a78940b9bfc644a090e858ba6d9321f9000e0c4651459e6c9cf5820"
+      },
+      {
+        "bytes": 303,
+        "path": "sources/baseline.py",
+        "sha256": "ad30d96ce66e186f08d3d5673c93dbafd386578213006e33b02f90663769ece2"
+      },
+      {
+        "bytes": 596,
+        "path": "sources/cases.py",
+        "sha256": "15dbf277068837b39ca9f545e9ebcdcd86f30404b1c62748b86a79016b4a3899"
+      },
+      {
+        "bytes": 6024,
+        "path": "sources/harness.py",
+        "sha256": "a2065d59ae0c67a1419f287f25c5e717c879a26671e4b0794872c3771d975c74"
+      }
+    ],
+    "Workspace": [
+      {
+        "bytes": 1540,
+        "path": "workspace/logs/history.jsonl",
+        "sha256": "1c2e1237acc5dd6bc312b34132fc8dcad3427ee55af908e36c7f89aea86dd72f"
+      },
+      {
+        "bytes": 275,
+        "path": "workspace/logs/model_calibration.jsonl",
+        "sha256": "a0441f23d065324eb7723960731229874db819a269b5906f3f06089de1f1a8d1"
+      },
+      {
+        "bytes": 16,
+        "path": "workspace/targets/WordCount/.drydock-compass",
+        "sha256": "fabd09b2a2f37118accb840182d67dae1df0f3a4b91aebceec1b2cf67642c882"
+      },
+      {
+        "bytes": 14,
+        "path": "workspace/targets/WordCount/.gitignore",
+        "sha256": "6ab1a50925a7611e8734865b5c29ddd11d75ff48e0cfa953191ef59b2c1b2548"
+      },
+      {
+        "bytes": 70,
+        "path": "workspace/targets/WordCount/ACCEPTANCE.json",
+        "sha256": "0effaf989c69ed3f784f597ef646fb14cae8b4c07af62ece00941fd031eaedb5"
+      },
+      {
+        "bytes": 6197,
+        "path": "workspace/targets/WordCount/ANALYSIS.md",
+        "sha256": "5ef57b0818ac2a5e9aed00a274628e62520c135eb181a24aff5360e1a21c6ba9"
+      },
+      {
+        "bytes": 18,
+        "path": "workspace/targets/WordCount/ANALYZE_COMPASS.md",
+        "sha256": "d0e0ada0cb20f1b26f01cf14ca9bd616306e3714489c16926cb4df903a2fc83b"
+      },
+      {
+        "bytes": 1879,
+        "path": "workspace/targets/WordCount/COMPASS.md",
+        "sha256": "7ba5ad6c0386261e34d09cc075c6d0038fc8bb2c4642d309596cbe8c620b4fa4"
+      },
+      {
+        "bytes": 162,
+        "path": "workspace/targets/WordCount/EXCLUDE_FILES.md",
+        "sha256": "856e43f06b22025f1fd16ae254f1ed8ff12f01798cc2f64d5c863746aa8130c6"
+      },
+      {
+        "bytes": 1705,
+        "path": "workspace/targets/WordCount/LINEAGE.json",
+        "sha256": "e4015540aaf62ee7cef45240a01e75b37d2edc52822f985346323fe8ce4c9499"
+      },
+      {
+        "bytes": 622,
+        "path": "workspace/targets/WordCount/METADATA.md",
+        "sha256": "2a98522c4ed649d464b068c94800078f85ecff3f81ae4a9bdb87f19dd3de8007"
+      },
+      {
+        "bytes": 15,
+        "path": "workspace/targets/WordCount/PLAN_COMPASS.md",
+        "sha256": "aa2892befcade0dc6d56d5b387423c53157daffffab3ed9162c34d81eb48cc56"
+      },
+      {
+        "bytes": 765,
+        "path": "workspace/targets/WordCount/PROJECT_STATUS.jsonl",
+        "sha256": "8704b4ebb193c4dc0d7ec502eb8bb42b68c0b8b9ce03673f956876bebcf5608b"
+      },
+      {
+        "bytes": 16598,
+        "path": "workspace/targets/WordCount/QuarterDeck/commanders_chair.html",
+        "sha256": "47de4b8077615004304cbcfe971b397b44d06cd0edf2c937afaa2ed386d57891"
+      },
+      {
+        "bytes": 5741,
+        "path": "workspace/targets/WordCount/QuarterDeck/console.yaml",
+        "sha256": "0fd242a4c67c310a723adc6eb2e015358923473cd6bf2065fd9c6aee1a7b6bc2"
+      },
+      {
+        "bytes": 0,
+        "path": "workspace/targets/WordCount/QuarterDeck/data/.gitkeep",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 41,
+        "path": "workspace/targets/WordCount/README.md",
+        "sha256": "dd9e8f0fc61d7b7ed4975bc59247b2c1f96af4a705338e66f38f8032ebbd4968"
+      },
+      {
+        "bytes": 772,
+        "path": "workspace/targets/WordCount/SEA_TRIALS.md",
+        "sha256": "4afbf1e1cb46a9ad6f95ee44f9641187386ff960dd50f022e0d7d962821bd3c6"
+      },
+      {
+        "bytes": 20,
+        "path": "workspace/targets/WordCount/STORY_GUIDANCE.json",
+        "sha256": "ac1eb731f91f41d33a1902462f822114eeaba4a5350a0c990b3b36546b5c983c"
+      },
+      {
+        "bytes": 197,
+        "path": "workspace/targets/WordCount/TECHNOLOGY_STACK.md",
+        "sha256": "a6483eee0319e6d9da8999f880bee6f88d22798677bc898c5fe69541ba354759"
+      },
+      {
+        "bytes": 0,
+        "path": "workspace/targets/WordCount/blueprint/changes/.gitkeep",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "workspace/targets/WordCount/blueprint/sources/.gitkeep",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 820,
+        "path": "workspace/targets/WordCount/blueprint/sources/INSTRUCTIONS.md",
+        "sha256": "45af95611a78940b9bfc644a090e858ba6d9321f9000e0c4651459e6c9cf5820"
+      },
+      {
+        "bytes": 303,
+        "path": "workspace/targets/WordCount/blueprint/sources/baseline.py",
+        "sha256": "ad30d96ce66e186f08d3d5673c93dbafd386578213006e33b02f90663769ece2"
+      },
+      {
+        "bytes": 596,
+        "path": "workspace/targets/WordCount/blueprint/sources/cases.py",
+        "sha256": "15dbf277068837b39ca9f545e9ebcdcd86f30404b1c62748b86a79016b4a3899"
+      },
+      {
+        "bytes": 6024,
+        "path": "workspace/targets/WordCount/blueprint/sources/harness.py",
+        "sha256": "a2065d59ae0c67a1419f287f25c5e717c879a26671e4b0794872c3771d975c74"
+      },
+      {
+        "bytes": 0,
+        "path": "workspace/targets/WordCount/evidence/.gitkeep",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "workspace/targets/WordCount/logs/.gitkeep",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
   "commands": [
     {
       "argv": [
@@ -8,7 +290,7 @@
         "init",
         "WordCount"
       ],
-      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/workspace",
+      "cwd": "workspace",
       "elapsed_ms": 83,
       "label": "01-init",
       "returncode": 0,
@@ -31,11 +313,11 @@
         "drydock",
         "import",
         "WordCount",
-        "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/sources",
+        "sources",
         "--format",
         "markdown"
       ],
-      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/workspace",
+      "cwd": "workspace",
       "elapsed_ms": 100,
       "label": "02-import-sources",
       "returncode": 0,
@@ -59,7 +341,7 @@
         "analyze",
         "WordCount"
       ],
-      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/workspace",
+      "cwd": "workspace",
       "elapsed_ms": 13652,
       "label": "03-analyze",
       "returncode": 0,
@@ -84,7 +366,7 @@
         "WordCount",
         "--override"
       ],
-      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261224.205536/workspace",
+      "cwd": "workspace",
       "elapsed_ms": 151,
       "label": "04-plan",
       "returncode": 1,
@@ -101,6 +383,19 @@
       }
     }
   ],
+  "environment": {
+    "drydock_version": "1.0.0",
+    "effort": "",
+    "finished_at": "2026-12-24T21:00:32.377062Z",
+    "git_commit": "5552e14f7def83a091a1e91e77172efeee0f04f8",
+    "model": "claude-haiku-5-5",
+    "plan_model": "",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "provider": "claude",
+    "python_version": "3.12.13",
+    "requested_model": "haiku",
+    "started_at": "2026-12-24T21:00:32.219172Z"
+  },
   "llm_artifacts": [
     {
       "bytes": 64743,

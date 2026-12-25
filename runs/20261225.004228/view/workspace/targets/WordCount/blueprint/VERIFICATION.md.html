@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/blueprint/VERIFICATION.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/blueprint/VERIFICATION.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/blueprint/VERIFICATION.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: cf7266f3-df10-4545-86a5-0f9041ae79c6 drydock_core_id: cf7266f3-df10-4545-86a5-0f9041ae79c6</p>
+<hr>
+<h1>FEATURE: Release Verification</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Terminal release gate that runs the complete baseline suite and the project test runner against the finished application.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Confirm the finished application against the full authoritative conformance suite and the project&#x27;s own automated tests. This is the terminal story and runs after every implementation story.</p>
+<h2>Trigger</h2>
+<p>Build completion, after word counting and input validation are both built.</p>
+<h2>Behavior</h2>
+<ul><li>The full baseline suite runs unfiltered with <code>python3 sources/baseline.py .</code> from the application root and must exit 0.</li><li>The project test runner <code>sh bin/test.sh</code> must exit 0.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC verify-full-suite ===<br>Intent: The complete baseline conformance suite runs unfiltered against the application and reports the result of every case.<br>Suite: full</p>
+<p>import subprocess import sys</p>
+<p>result = subprocess.run( [sys.executable, &quot;sources/baseline.py&quot;, &quot;.&quot;], capture_output=True, text=True, ) print(result.stdout) print(result.stderr, file=sys.stderr) assert result.returncode == 0 === END AC verify-full-suite ===</p>
+<p>=== AC verify-bin-test ===<br>Intent: The project&#x27;s own automated tests run through the POSIX test runner and pass.</p>
+<p>import subprocess</p>
+<p>result = subprocess.run([&quot;sh&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True) print(result.stdout) print(result.stderr) assert result.returncode == 0 === END AC verify-bin-test ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>The terminal gate must run the complete suite unfiltered and must not skip, edit, or re-type any case.</li><li>Keep all files under <code>sources/</code> unchanged.</li></ul></article>
+</main>
+</body>
+</html>

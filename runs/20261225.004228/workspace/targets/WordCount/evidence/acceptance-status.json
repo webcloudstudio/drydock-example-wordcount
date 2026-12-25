@@ -1,0 +1,109 @@
+{
+  "criteria": {
+    "03b367f8-e38d-5a06-8496-6a09134869e1": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "4c6dbb2fcdf04dc52c99301872a01a539168a3093385ca6e1235fc12f7d5056c",
+      "updated_at": "2026-12-25T00:45:58+00:00",
+      "detail": ""
+    },
+    "063ffc91-6efe-5329-8b1b-75ae2745c80b": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "4ae1362db770fafd73396ef0e7c27ded9237600fa825d6f6ba9462be895bacbd",
+      "updated_at": "2026-12-25T00:46:12+00:00",
+      "detail": ""
+    },
+    "08c08d57-a3a0-57d9-b720-536c7f8d0aab": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "5a7475a59ea0951cd296a15fce782cce282be8b3d204a7f3ecd9e1cdf48d1a19",
+      "updated_at": "2026-12-25T00:45:55+00:00",
+      "detail": ""
+    },
+    "09d75be0-bbd1-5c84-8f6b-944079d89051": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "cf2aa41c9c9070080ce683c035c95926eb67645d4cecce57b5d7297c3c8a6b77",
+      "updated_at": "2026-12-25T00:44:57+00:00",
+      "detail": ""
+    },
+    "0a42b522-f331-5c60-8068-ca8e8496a1f3": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "d9e4e86a707180d8ccb09f6fbcd06010c4305b59d8cea2c8587e845cf3519a14",
+      "updated_at": "2026-12-25T00:45:55+00:00",
+      "detail": ""
+    },
+    "15383b83-1039-5b7a-a8c9-d8d722acdaba": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "9780983b9519271fa8a9c7ab2a4a86e6b2c7b9b55bde43ca75acc44e28e1704e",
+      "updated_at": "2026-12-25T00:45:55+00:00",
+      "detail": ""
+    },
+    "172bed22-e11b-5d03-bb51-89c1b6cfb73c": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "3f65e91864b54f0e9c630b015c72226ef82acd8c29c309fe1b0ecff1a9a2ca58",
+      "updated_at": "2026-12-25T00:45:55+00:00",
+      "detail": ""
+    },
+    "56434734-408e-5ee2-9663-0701495264d4": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "6231ac847e3dedd0098b4bf99f3d5e0da0268b580fffee2cc04458dc00d0d963",
+      "updated_at": "2026-12-25T00:44:57+00:00",
+      "detail": ""
+    },
+    "70aeac05-2a87-5cba-bab6-bdf894b7fc89": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "a1bbdaa3b587f3439806165662207ead2a6770e7ac0e71ff8b2c076bf675ff12",
+      "updated_at": "2026-12-25T00:45:55+00:00",
+      "detail": ""
+    },
+    "7197a8f5-cd80-5ca8-9aaf-7f0078edf10d": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "93267a3599439320ada8452b5946d8608fd9aecd53f49a8c6f23980a3aef3ded",
+      "updated_at": "2026-12-25T00:46:12+00:00",
+      "detail": ""
+    },
+    "72d7dfe5-43b7-5784-9c44-19c2e7419900": {
+      "status": "PREBUILD_PASSES",
+      "error_code": "empty-tree",
+      "code_sha256": "3245b7ebc06ca1b88b3f72f35738ee291827fb5abc5fba5e98f88e47021a235b",
+      "updated_at": "2026-12-25T00:45:58+00:00",
+      "detail": ""
+    },
+    "7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5": {
+      "status": "PREBUILD_PASSES",
+      "error_code": "empty-tree",
+      "code_sha256": "774bad073dff3c9fe0eae20433e64a6bb14c180af82731dd375cff09a3452a71",
+      "updated_at": "2026-12-25T00:45:58+00:00",
+      "detail": ""
+    },
+    "b63c7352-b6c5-54db-82bb-13f00c164886": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "8568c58292e53def914d925f2f5c354551d443a43926912253bda3528e67abd5",
+      "updated_at": "2026-12-25T00:45:55+00:00",
+      "detail": ""
+    },
+    "ba230423-1660-5051-beb9-e36ac22d8797": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "d5aeb21128e152b5e6b076fde8629d35748f7dc71937f2608b4576be8116582b",
+      "updated_at": "2026-12-25T00:45:58+00:00",
+      "detail": ""
+    },
+    "efa26976-f217-5536-95da-83bc9acc752b": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "5560e57546c7b5f21fcbb0fb6c1b9d8fa5b42225ac07b4dd05c1417caaea51d8",
+      "updated_at": "2026-12-25T00:45:55+00:00",
+      "detail": ""
+    }
+  }
+}

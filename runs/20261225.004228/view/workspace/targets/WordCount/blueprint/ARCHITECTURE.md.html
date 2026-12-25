@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/blueprint/ARCHITECTURE.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/blueprint/ARCHITECTURE.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/blueprint/ARCHITECTURE.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 64180e10-7c46-48cc-b54b-bb3eb685130d drydock_core_id: 64180e10-7c46-48cc-b54b-bb3eb685130d</p>
+<hr>
+<h1>ARCHITECTURE: WordCount</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Single-file Python 3.11 standard-library command-line word counter with a POSIX test runner.</td></tr></tbody></table></div>
+<h2>Overview</h2>
+<p>The application is one executable module, <code>wordcount.py</code>, at the application root. It reads bytes from standard input, decodes them as strict UTF-8, counts maximal runs of characters separated by the six ASCII separators, and writes the decimal count plus one LF to standard output.</p>
+<h2>Modules</h2>
+<div class="scroll"><table><thead><tr><th>Module</th><th>Path</th><th>Responsibility</th></tr></thead><tbody><tr><td>Word counter</td><td><code>wordcount.py</code></td><td>Rejects command-line arguments, reads standard input, decodes strict UTF-8, counts words, writes output.</td></tr><tr><td>Test runner</td><td><code>bin/test.sh</code></td><td>POSIX sh entry point that runs the unittest suite with <code>python3</code>.</td></tr><tr><td>Test suite</td><td><code>tests/</code></td><td>unittest modules written by the builder alongside the code.</td></tr></tbody></table></div>
+<h2>Interfaces</h2>
+<ul><li>Invocation: <code>python3 wordcount.py</code> with no arguments; input on standard input.</li><li>Success: standard output is the decimal count and one LF; standard error is empty; exit code 0.</li><li>Argument rejection: any argument gives exit code 2, empty standard output.</li><li>Invalid UTF-8 rejection: exit code 3, empty standard output, diagnostics on standard error only.</li></ul>
+<h2>Boundaries</h2>
+<ul><li>The program reads <code>sys.stdin.buffer</code> only. It opens no file named by the user and makes no network calls.</li><li>The separator set is exactly space, tab, LF, CR, VT, and FF. Implementations must not use argument-less <code>str.split()</code>, because it also splits on other Unicode whitespace such as NBSP. A regular expression over the six characters or an equivalent explicit scan is required.</li><li>No application code imports or reads <code>sources/</code>, the grader, or its cases.</li></ul>
+<h2>Module Ownership</h2>
+<div class="scroll"><table><thead><tr><th>Boundary</th><th>Owner</th><th>Status</th></tr></thead><tbody><tr><td>Persistence</td><td>None</td><td>No persistent state.</td></tr><tr><td>Configuration</td><td>None</td><td>No configuration.</td></tr><tr><td>File store</td><td>None</td><td>No file store.</td></tr><tr><td>External service</td><td>None</td><td>No external service.</td></tr></tbody></table></div>
+<h2>Technical Decisions</h2>
+<ul><li>Python 3.11 standard library only. No third-party imports, so no <code>pyproject.toml</code>, <code>uv.lock</code>, or startup dependency check is required.</li><li>The tests use <code>unittest</code>, as COMPASS and TECHNOLOGY_STACK both permit.</li><li>The interpreter is <code>python3</code>; no <code>.venv</code> is selected.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC arch-entry-point ===<br>Intent: The entry point <code>wordcount.py</code> exists at the application root and imports only standard-library modules.</p>
+<p>import ast import sys from pathlib import Path</p>
+<p>assert Path(&quot;wordcount.py&quot;).is_file() tree = ast.parse(Path(&quot;wordcount.py&quot;).read_text(encoding=&quot;utf-8&quot;)) modules = [] for node in ast.walk(tree): if isinstance(node, ast.Import): modules.extend(alias.name.split(&quot;.&quot;)[0] for alias in node.names) elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module: modules.append(node.module.split(&quot;.&quot;)[0]) allowed = set(sys.stdlib_module_names) print(sorted(set(modules))) assert all(name in allowed for name in modules) === END AC arch-entry-point ===</p>
+<p>=== AC arch-test-runner ===<br>Intent: The POSIX test runner <code>bin/test.sh</code> exists and is a valid POSIX sh script.</p>
+<p>import subprocess from pathlib import Path</p>
+<p>assert Path(&quot;bin/test.sh&quot;).is_file() result = subprocess.run([&quot;sh&quot;, &quot;-n&quot;, &quot;bin/test.sh&quot;], capture_output=True) print(result.stdout, result.stderr) assert result.returncode == 0 === END AC arch-test-runner ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Keep all files under <code>sources/</code> unchanged.</li><li>Application code must never consult the grader or its cases.</li><li>Use Python 3.11 and the standard library only.</li><li>Write only inside the authorized build directory and Target directory named in COMPASS.md.</li></ul></article>
+</main>
+</body>
+</html>

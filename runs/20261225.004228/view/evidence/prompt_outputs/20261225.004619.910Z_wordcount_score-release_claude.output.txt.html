@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261225.004619.910Z_wordcount_score-release_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261225.004619.910Z_wordcount_score-release_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261225.004619.910Z_wordcount_score-release_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;st-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The governed command `python3 sources/baseline.py .` exited 0 with 8 of 8 checks passing (B01–B08) and no failures.&quot;,
+      &quot;evidence&quot;: [&quot;governed gate &#x27;full&#x27; PASS, return_code 0, build_identity f81ff15a2b74de7e&quot;, &quot;stdout: &#x27;PASS B01&#x27; through &#x27;PASS B08&#x27;, &#x27;8 passed, 0 failed&#x27;&quot;, &quot;stderr empty, timed_out false&quot;]
+    },
+    {
+      &quot;id&quot;: &quot;st-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The command `sh bin/test.sh` exited 0 and its output reports 27 tests run with OK status.&quot;,
+      &quot;evidence&quot;: [&quot;observation st-002: `sh bin/test.sh` return_code 0 (pinned MET)&quot;, &quot;output: &#x27;Ran 27 tests in 0.080s&#x27; followed by &#x27;OK&#x27;&quot;, &quot;output lists CountWordsTests (8) and MainInProcessTests (6 shown in the output as ok, with the remaining tests in the same run passing)&quot;]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;Both trials are command-backed and deterministic, so no MANUAL verdicts were needed; keep this pattern for future trials.&quot;,
+    &quot;st-002 says &#x27;all automated tests pass&#x27; but names no test count; a criterion that states a minimum count or a required test set would make a silently shrunk suite detectable.&quot;,
+    &quot;st-001 &#x27;eight supplied checks&#x27; ties the criterion to a count of eight; if the supplied check set changes, the criterion text should be updated to name the checks it covers.&quot;
+  ]
+}</pre></article>
+</main>
+</body>
+</html>

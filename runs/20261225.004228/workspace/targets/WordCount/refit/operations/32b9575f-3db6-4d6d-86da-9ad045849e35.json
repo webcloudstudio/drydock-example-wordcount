@@ -1,0 +1,189 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "64180e10-7c46-48cc-b54b-bb3eb685130d",
+        "core_id": "64180e10-7c46-48cc-b54b-bb3eb685130d",
+        "criteria": [
+          {
+            "criterion_id": "09d75be0-bbd1-5c84-8f6b-944079d89051",
+            "local_id": "arch-entry-point",
+            "revision_sha256": "6a939be1ec316d1b31f7a83a117e366fefcb6233e5cc6f3f855caf7c5b3f356e"
+          },
+          {
+            "criterion_id": "56434734-408e-5ee2-9663-0701495264d4",
+            "local_id": "arch-test-runner",
+            "revision_sha256": "54ed05938f43a011cc8990faa6561a2770f589eeb275664e5849a7b339ef32b1"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "32b9575f-3db6-4d6d-86da-9ad045849e35:0",
+        "operation_id": "32b9575f-3db6-4d6d-86da-9ad045849e35",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/ARCHITECTURE.md",
+        "source_sha256": "5d553172d72dd95088c10140a7d7c97b886e20911593f0013b9a51cb45025ad4"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "5e4bc764-385d-47a4-beb4-966e6183ab25",
+        "core_id": "5e4bc764-385d-47a4-beb4-966e6183ab25",
+        "criteria": [
+          {
+            "criterion_id": "ba230423-1660-5051-beb9-e36ac22d8797",
+            "local_id": "valid-invalid-utf8",
+            "revision_sha256": "37100728780efe1ec47c9a85b7fe052a2f60569e65a633d927a8bd9740b06669"
+          },
+          {
+            "criterion_id": "03b367f8-e38d-5a06-8496-6a09134869e1",
+            "local_id": "valid-surrogate-utf8",
+            "revision_sha256": "8d859c3d5d6c5e7dbcf08a95ac497f87eecb872b30c3c143c761bdf67a9f5879"
+          },
+          {
+            "criterion_id": "7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5",
+            "local_id": "valid-argument-rejected",
+            "revision_sha256": "a6b45ccac05e97e965a445f0a6565d9717dd0906eed81e63bfcecbb867234407"
+          },
+          {
+            "criterion_id": "72d7dfe5-43b7-5784-9c44-19c2e7419900",
+            "local_id": "valid-help-argument",
+            "revision_sha256": "3c61eda0a607e83037d4a18b446be685bed7e38724f5a510323e5593fa73bd6e"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "32b9575f-3db6-4d6d-86da-9ad045849e35:1",
+        "operation_id": "32b9575f-3db6-4d6d-86da-9ad045849e35",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-InputValidation.md",
+        "source_sha256": "99c0083eeb68e63710d026ab2b6113db1e77272b1f9c1b3c9d2dff301cdca561"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "9199137d-3cc8-4345-8af0-9e1f6c57e89d",
+        "core_id": "9199137d-3cc8-4345-8af0-9e1f6c57e89d",
+        "criteria": [
+          {
+            "criterion_id": "efa26976-f217-5536-95da-83bc9acc752b",
+            "local_id": "word-separators-count",
+            "revision_sha256": "24fcf5ce6fe7767d03a54e023761576c85ea32ec1dd9b810c0348bb428d3cc47"
+          },
+          {
+            "criterion_id": "172bed22-e11b-5d03-bb51-89c1b6cfb73c",
+            "local_id": "word-nbsp-in-word",
+            "revision_sha256": "ce39125fcd3854e83e06493c5deea845be1b74f583a527a53b8e56658a1f225d"
+          },
+          {
+            "criterion_id": "0a42b522-f331-5c60-8068-ca8e8496a1f3",
+            "local_id": "word-empty-input",
+            "revision_sha256": "debbbb3f14a97cddf5e3fb10a3fc302c15e62d670864ffde54562de8e46d903d"
+          },
+          {
+            "criterion_id": "08c08d57-a3a0-57d9-b720-536c7f8d0aab",
+            "local_id": "word-separator-only-input",
+            "revision_sha256": "f23aa1b5e8443c3996238f1db11402ccf7e2e316cdbf2c735ee735eaa98e9237"
+          },
+          {
+            "criterion_id": "70aeac05-2a87-5cba-bab6-bdf894b7fc89",
+            "local_id": "word-utf8-multibyte",
+            "revision_sha256": "b895c1a74c1e9cd0b7af8ea2a03d89390e240d41b7acc21bde1711a7392b58b4"
+          },
+          {
+            "criterion_id": "b63c7352-b6c5-54db-82bb-13f00c164886",
+            "local_id": "word-final-newline",
+            "revision_sha256": "e937182eb1f0e2123e0e6d462c1a116c9cac7fb6ca76735c5e85a36e781639a3"
+          },
+          {
+            "criterion_id": "15383b83-1039-5b7a-a8c9-d8d722acdaba",
+            "local_id": "word-stdin-only",
+            "revision_sha256": "d01b57c76cd52a01f911cc29a1c0bc1b68d824f42cfd4edfc2a08bcc834a0dc2"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "32b9575f-3db6-4d6d-86da-9ad045849e35:2",
+        "operation_id": "32b9575f-3db6-4d6d-86da-9ad045849e35",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-WordCount.md",
+        "source_sha256": "617e02120bd52a5e7af99c5b275a6dba274199d0ad12c2d7fe42ab8c8124ac1a"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "cf7266f3-df10-4545-86a5-0f9041ae79c6",
+        "core_id": "cf7266f3-df10-4545-86a5-0f9041ae79c6",
+        "criteria": [
+          {
+            "criterion_id": "063ffc91-6efe-5329-8b1b-75ae2745c80b",
+            "local_id": "verify-full-suite",
+            "revision_sha256": "da545afb9f578d6baf326241831f13f26357c2d6d27108885e2a7175ead0118e"
+          },
+          {
+            "criterion_id": "7197a8f5-cd80-5ca8-9aaf-7f0078edf10d",
+            "local_id": "verify-bin-test",
+            "revision_sha256": "0de864faa5f5a6531b3e50a5596f6f58651210c8bfed3aea979f0a5a560ff258"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "32b9575f-3db6-4d6d-86da-9ad045849e35:3",
+        "operation_id": "32b9575f-3db6-4d6d-86da-9ad045849e35",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/VERIFICATION.md",
+        "source_sha256": "f6d647dea7c6e9b673a4ab4f6d0a31d59626d4076f98b8bb0a3b063d52be45df"
+      }
+    }
+  ],
+  "expected_head": "505425611981da41fde52e11b6e9ee6a5a5f5266",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "32b9575f-3db6-4d6d-86da-9ad045849e35",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "4223c8a5aa701000fddde698726ad345e5126000",
+  "writes": {
+    "blueprint/ARCHITECTURE.md": {
+      "post_sha256": "ab1675736f05671538b3f881697f0e34bb29d96b49a7a235cfa93a6b0f3163aa",
+      "pre_sha256": "5d553172d72dd95088c10140a7d7c97b886e20911593f0013b9a51cb45025ad4"
+    },
+    "blueprint/FEATURE-InputValidation.md": {
+      "post_sha256": "7e30a0704b292c176383394b40de3ba78d26b81187045688516d2967d03b8623",
+      "pre_sha256": "99c0083eeb68e63710d026ab2b6113db1e77272b1f9c1b3c9d2dff301cdca561"
+    },
+    "blueprint/FEATURE-WordCount.md": {
+      "post_sha256": "7ce6f7de55a69997c207f6407e75508e39b597e6dfa5b30d07069dd16101fecc",
+      "pre_sha256": "617e02120bd52a5e7af99c5b275a6dba274199d0ad12c2d7fe42ab8c8124ac1a"
+    },
+    "blueprint/VERIFICATION.md": {
+      "post_sha256": "f7a7557e37ba6ae6ac543cdb7556390680be850cd2737ebe5a4d8351fb936e23",
+      "pre_sha256": "f6d647dea7c6e9b673a4ab4f6d0a31d59626d4076f98b8bb0a3b063d52be45df"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "applied": {
+    "5e4bc764-385d-47a4-beb4-966e6183ab25": 1,
+    "64180e10-7c46-48cc-b54b-bb3eb685130d": 1,
+    "9199137d-3cc8-4345-8af0-9e1f6c57e89d": 1,
+    "cf7266f3-df10-4545-86a5-0f9041ae79c6": 1
+  },
+  "build_id": "38d996e9-9d26-4f52-89c9-09f73ffa13ad",
+  "consumed_contracts": {
+    "5e4bc764-385d-47a4-beb4-966e6183ab25": [],
+    "64180e10-7c46-48cc-b54b-bb3eb685130d": [],
+    "9199137d-3cc8-4345-8af0-9e1f6c57e89d": [],
+    "cf7266f3-df10-4545-86a5-0f9041ae79c6": []
+  },
+  "directories": [
+    "bin",
+    "sources",
+    "tests"
+  ],
+  "files": {
+    ".gitignore": "3d3d4d87ed585d94f186dafa76f098a2018961b5e131c88aaff700527faaabd3",
+    "README.md": "2f7a3f0c03413f5857608d0491ab21af3fcd33b595333e6543880dd8a4101fff",
+    "bin/test.sh": "c7d3f5afa86de2f403125cf22a6b264e94c5441b2f4f7e5a3b9e306a82c4012a",
+    "pyproject.toml": "c36374c8669893cd73b86e38592ef9426ec388c78b82d87de7004ec82963770f",
+    "sources/baseline.py": "ad30d96ce66e186f08d3d5673c93dbafd386578213006e33b02f90663769ece2",
+    "sources/cases.py": "15dbf277068837b39ca9f545e9ebcdcd86f30404b1c62748b86a79016b4a3899",
+    "sources/harness.py": "a2065d59ae0c67a1419f287f25c5e717c879a26671e4b0794872c3771d975c74",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_wordcount.py": "202323cf58639bb599613524961e18e5220745afb77e9116412e909a280847e5",
+    "uv.lock": "d764a15badb4e3ad05bff9d4ee10190179078d82e7e94a49d8805f6b803111c9",
+    "wordcount.py": "03ef93be36578974913754a9e4a97739e1d231ca7a6555755a1ebea8a9328baf"
+  },
+  "last_passing_commit": "5f97739ea4bb84615bc2e97ab9f716c7e19610c7",
+  "last_step": {
+    "application_commit": "5f97739ea4bb84615bc2e97ab9f716c7e19610c7",
+    "consumed_contracts": {
+      "5e4bc764-385d-47a4-beb4-966e6183ab25": [],
+      "64180e10-7c46-48cc-b54b-bb3eb685130d": [],
+      "9199137d-3cc8-4345-8af0-9e1f6c57e89d": [],
+      "cf7266f3-df10-4545-86a5-0f9041ae79c6": []
+    },
+    "governing": [
+      {
+        "blueprint_id": "cf7266f3-df10-4545-86a5-0f9041ae79c6",
+        "core_id": "cf7266f3-df10-4545-86a5-0f9041ae79c6",
+        "criterion_id": "063ffc91-6efe-5329-8b1b-75ae2745c80b",
+        "local_id": "verify-full-suite",
+        "revision_sha256": "da545afb9f578d6baf326241831f13f26357c2d6d27108885e2a7175ead0118e",
+        "source_commit": "4223c8a5aa701000fddde698726ad345e5126000",
+        "source_path": "blueprint/VERIFICATION.md",
+        "specification_revision": 1
+      },
+      {
+        "blueprint_id": "cf7266f3-df10-4545-86a5-0f9041ae79c6",
+        "core_id": "cf7266f3-df10-4545-86a5-0f9041ae79c6",
+        "criterion_id": "7197a8f5-cd80-5ca8-9aaf-7f0078edf10d",
+        "local_id": "verify-bin-test",
+        "revision_sha256": "0de864faa5f5a6531b3e50a5596f6f58651210c8bfed3aea979f0a5a560ff258",
+        "source_commit": "4223c8a5aa701000fddde698726ad345e5126000",
+        "source_path": "blueprint/VERIFICATION.md",
+        "specification_revision": 1
+      }
+    ],
+    "operation_id": "0c1bb3d7-e5cc-462c-b1b8-f66fff578b69",
+    "supersessions": [],
+    "versions": {
+      "5e4bc764-385d-47a4-beb4-966e6183ab25": 1,
+      "64180e10-7c46-48cc-b54b-bb3eb685130d": 1,
+      "9199137d-3cc8-4345-8af0-9e1f6c57e89d": 1,
+      "cf7266f3-df10-4545-86a5-0f9041ae79c6": 1
+    }
+  },
+  "publication_operation": "0c1bb3d7-e5cc-462c-b1b8-f66fff578b69",
+  "resources": {
+    ".venv": "stat1:38d7531dd2a2b74ef31976bb3203bc7041b48c141a1f8554bc4ade2d832610fb",
+    "venv": null
+  },
+  "retired_criteria": [],
+  "schema_version": 1,
+  "workspace": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/build/WordCount"
+}

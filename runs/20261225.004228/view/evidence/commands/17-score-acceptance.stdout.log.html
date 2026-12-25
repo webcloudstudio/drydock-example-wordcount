@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/17-score-acceptance.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/17-score-acceptance.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/17-score-acceptance.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Acceptance verification: WordCount  (2026-12-25T00:46:16+00:00)
+  PASS 2   FAIL 0   UNVERIFIED 0   PREPASSED 13   (15 AC)
+  Recorded passing commit 5f97739ea4bb for Refit
+
+  ~ PREPASSED   ba230423-1660-5051-beb9-e36ac22d8797  input-validation       FEATURE-InputValidation.md
+  ~ PREPASSED   03b367f8-e38d-5a06-8496-6a09134869e1  input-validation       FEATURE-InputValidation.md
+  ~ PREPASSED   7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5  input-validation       FEATURE-InputValidation.md
+  ~ PREPASSED   72d7dfe5-43b7-5784-9c44-19c2e7419900  input-validation       FEATURE-InputValidation.md
+  ✓ PASS        09d75be0-bbd1-5c84-8f6b-944079d89051  foundation             ARCHITECTURE.md
+  ✓ PASS        56434734-408e-5ee2-9663-0701495264d4  foundation             ARCHITECTURE.md
+  ~ PREPASSED   efa26976-f217-5536-95da-83bc9acc752b  word-count             FEATURE-WordCount.md
+  ~ PREPASSED   172bed22-e11b-5d03-bb51-89c1b6cfb73c  word-count             FEATURE-WordCount.md
+  ~ PREPASSED   0a42b522-f331-5c60-8068-ca8e8496a1f3  word-count             FEATURE-WordCount.md
+  ~ PREPASSED   08c08d57-a3a0-57d9-b720-536c7f8d0aab  word-count             FEATURE-WordCount.md
+  ~ PREPASSED   70aeac05-2a87-5cba-bab6-bdf894b7fc89  word-count             FEATURE-WordCount.md
+  ~ PREPASSED   b63c7352-b6c5-54db-82bb-13f00c164886  word-count             FEATURE-WordCount.md
+  ~ PREPASSED   15383b83-1039-5b7a-a8c9-d8d722acdaba  word-count             FEATURE-WordCount.md
+  ~ PREPASSED   063ffc91-6efe-5329-8b1b-75ae2745c80b  terminal-verification  VERIFICATION.md
+  ~ PREPASSED   7197a8f5-cd80-5ca8-9aaf-7f0078edf10d  terminal-verification  VERIFICATION.md
+
+  ~ PREPASSED   ba230423-1660-5051-beb9-e36ac22d8797
+        intent: Standard input containing bytes that are not valid UTF-8 is rejected with exit code 3 and writes nothing to standard output.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   03b367f8-e38d-5a06-8496-6a09134869e1
+        intent: Standard input containing an encoded UTF-16 surrogate, which strict UTF-8 forbids, is rejected with exit code 3 and writes nothing to standard output.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5
+        intent: A command-line argument is rejected with exit code 2 and writes nothing to standard output.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   72d7dfe5-43b7-5784-9c44-19c2e7419900
+        intent: A help flag is treated as an unexpected argument, so it is rejected with exit code 2 and writes nothing to standard output.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   efa26976-f217-5536-95da-83bc9acc752b
+        intent: Runs separated by each of the six ASCII separators are counted as separate words, and the count is written with one trailing LF.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   172bed22-e11b-5d03-bb51-89c1b6cfb73c
+        intent: A nonbreaking space does not separate words, so the two words joined by it are counted as one.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   0a42b522-f331-5c60-8068-ca8e8496a1f3
+        intent: Empty standard input yields a count of zero.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   08c08d57-a3a0-57d9-b720-536c7f8d0aab
+        intent: Input made only of the six separators yields a count of zero.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   70aeac05-2a87-5cba-bab6-bdf894b7fc89
+        intent: Valid multibyte UTF-8 text is counted by character runs, so accented words and a symbol each count as one word.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   b63c7352-b6c5-54db-82bb-13f00c164886
+        intent: A trailing newline does not change the word count.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   15383b83-1039-5b7a-a8c9-d8d722acdaba
+        intent: The program reads standard input and opens no file, so it contains no call to open a named file.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   063ffc91-6efe-5329-8b1b-75ae2745c80b
+        intent: The complete baseline conformance suite runs unfiltered against the application and reports the result of every case.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   7197a8f5-cd80-5ca8-9aaf-7f0078edf10d
+        intent: The project&#x27;s own automated tests run through the POSIX test runner and pass.
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  Run `drydock score ac WordCount --full` for untruncated output per failure.
+
+
+  Proof coverage: 2 of 15 criteria are proof — green here, and observed red before the work that turned them green.
+    13 are not. Each names a story whose acceptance did not test it.
+
+    PREPASSED  ba230423-1660-5051-beb9-e36ac22d8797  input-validation  FEATURE-InputValidation.md
+               green before its block built
+    PREPASSED  03b367f8-e38d-5a06-8496-6a09134869e1  input-validation  FEATURE-InputValidation.md
+               green before its block built
+    PREPASSED  7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5  input-validation  FEATURE-InputValidation.md
+               green before its block built
+    PREPASSED  72d7dfe5-43b7-5784-9c44-19c2e7419900  input-validation  FEATURE-InputValidation.md
+               green before its block built
+    PREPASSED  efa26976-f217-5536-95da-83bc9acc752b  word-count  FEATURE-WordCount.md
+               green before its block built
+    PREPASSED  172bed22-e11b-5d03-bb51-89c1b6cfb73c  word-count  FEATURE-WordCount.md
+               green before its block built
+    PREPASSED  0a42b522-f331-5c60-8068-ca8e8496a1f3  word-count  FEATURE-WordCount.md
+               green before its block built
+    PREPASSED  08c08d57-a3a0-57d9-b720-536c7f8d0aab  word-count  FEATURE-WordCount.md
+               green before its block built
+    PREPASSED  70aeac05-2a87-5cba-bab6-bdf894b7fc89  word-count  FEATURE-WordCount.md
+               green before its block built
+    PREPASSED  b63c7352-b6c5-54db-82bb-13f00c164886  word-count  FEATURE-WordCount.md
+               green before its block built
+    PREPASSED  15383b83-1039-5b7a-a8c9-d8d722acdaba  word-count  FEATURE-WordCount.md
+               green before its block built
+    PREPASSED  063ffc91-6efe-5329-8b1b-75ae2745c80b  terminal-verification  VERIFICATION.md
+               green before its block built
+    PREPASSED  7197a8f5-cd80-5ca8-9aaf-7f0078edf10d  terminal-verification  VERIFICATION.md
+               green before its block built
+
+Soundings: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/SOUNDINGS.md
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

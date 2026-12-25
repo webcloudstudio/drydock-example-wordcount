@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/19-score-release.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/19-score-release.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/19-score-release.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-24 19:46:19 EST  Calling CLAUDE/haiku (score release)...
+  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+
+WordCount: PASSED — 2 of 2
+
+  st-001  MET       [&quot;python3&quot;, &quot;sources/baseline.py&quot;, &quot;.&quot;] exited 0; governed gate &#x27;full&#x27; PASS, return_code 0, build_identity f81ff15a2b74de7e; stdout: &#x27;PASS B01&#x27; through &#x27;PASS B08&#x27;, &#x27;8 passed, 0 failed&#x27;; stderr empty, timed_out false
+  st-002  MET       [&quot;sh&quot;, &quot;bin/test.sh&quot;] exited 0; observation st-002: `sh bin/test.sh` return_code 0 (pinned MET); output: &#x27;Ran 27 tests in 0.080s&#x27; followed by &#x27;OK&#x27;; output lists CountWordsTests (8) and MainInProcessTests (6 shown in the output as ok, with the remaining tests in the same run passing)
+
+Scorecard: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/evidence/score-release.json
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

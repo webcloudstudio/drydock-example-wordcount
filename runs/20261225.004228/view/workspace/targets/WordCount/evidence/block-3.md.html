@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/evidence/block-3.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/evidence/block-3.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/evidence/block-3.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 3 · Service (block-3)</h1>
+<ul><li>block type: block</li><li>date: 2026-12-24</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 4887</li><li>execution id: 20261225.004559.019Z-67ca6960</li></ul>
+<h2>Stories built</h2>
+<ul><li>Reject invalid UTF-8 input and unexpected command-line arguments. (input-validation) [story]</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 1490)</li><li>compass: COMPASS.md (SP 720)</li><li>implements: FEATURE-InputValidation.md (SP 1132)</li><li>context: ARCHITECTURE.md (SP 1479)</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>GREEN (prepassed): ba230423-1660-5051-beb9-e36ac22d8797 (FEATURE-InputValidation.md)</li></ul>
+<p>intent: Standard input containing bytes that are not valid UTF-8 is rejected with exit code 3 and writes nothing to standard output. return code: 0 stdout: b&#x27;&#x27; b&quot;error: standard input is not valid UTF-8: &#x27;utf-8&#x27; codec can&#x27;t decode byte 0xff in position 3: invalid start byte\n&quot;</p>
+<ul><li>GREEN (prepassed): 03b367f8-e38d-5a06-8496-6a09134869e1 (FEATURE-InputValidation.md)</li></ul>
+<p>intent: Standard input containing an encoded UTF-16 surrogate, which strict UTF-8 forbids, is rejected with exit code 3 and writes nothing to standard output. return code: 0 stdout: b&#x27;&#x27; b&quot;error: standard input is not valid UTF-8: &#x27;utf-8&#x27; codec can&#x27;t decode byte 0xed in position 3: invalid continuation byte\n&quot;</p>
+<ul><li>GREEN (prepassed): 7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5 (FEATURE-InputValidation.md)</li></ul>
+<p>intent: A command-line argument is rejected with exit code 2 and writes nothing to standard output. return code: 0 stdout: b&#x27;&#x27; b&#x27;usage: python3 wordcount.py (reads standard input; takes no arguments)\n&#x27;</p>
+<ul><li>GREEN (prepassed): 72d7dfe5-43b7-5784-9c44-19c2e7419900 (FEATURE-InputValidation.md)</li></ul>
+<p>intent: A help flag is treated as an unexpected argument, so it is rejected with exit code 2 and writes nothing to standard output. return code: 0 stdout: b&#x27;&#x27; b&#x27;usage: python3 wordcount.py (reads standard input; takes no arguments)\n&#x27;</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: ba230423-1660-5051-beb9-e36ac22d8797 (FEATURE-InputValidation.md)</li></ul>
+<p>intent: Standard input containing bytes that are not valid UTF-8 is rejected with exit code 3 and writes nothing to standard output. target interpreter: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/build/.drydock-candidates/38d996e9-9d26-4f52-89c9-09f73ffa13ad/0c1bb3d7-e5cc-462c-b1b8-f66fff578b69/application/.venv/bin/python provisioning: not required return code: 0 stdout: b&#x27;&#x27; b&quot;error: standard input is not valid UTF-8: &#x27;utf-8&#x27; codec can&#x27;t decode byte 0xff in position 3: invalid start byte\n&quot;</p>
+<ul><li>PASS: 03b367f8-e38d-5a06-8496-6a09134869e1 (FEATURE-InputValidation.md)</li></ul>
+<p>intent: Standard input containing an encoded UTF-16 surrogate, which strict UTF-8 forbids, is rejected with exit code 3 and writes nothing to standard output. target interpreter: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/build/.drydock-candidates/38d996e9-9d26-4f52-89c9-09f73ffa13ad/0c1bb3d7-e5cc-462c-b1b8-f66fff578b69/application/.venv/bin/python provisioning: not required return code: 0 stdout: b&#x27;&#x27; b&quot;error: standard input is not valid UTF-8: &#x27;utf-8&#x27; codec can&#x27;t decode byte 0xed in position 3: invalid continuation byte\n&quot;</p>
+<ul><li>UNVERIFIED: 7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5 (FEATURE-InputValidation.md)</li></ul>
+<p>intent: A command-line argument is rejected with exit code 2 and writes nothing to standard output. provisioning: not required error: excluded check: PREBUILD_PASSES empty-tree</p>
+<ul><li>UNVERIFIED: 72d7dfe5-43b7-5784-9c44-19c2e7419900 (FEATURE-InputValidation.md)</li></ul>
+<p>intent: A help flag is treated as an unexpected argument, so it is rejected with exit code 2 and writes nothing to standard output. provisioning: not required error: excluded check: PREBUILD_PASSES empty-tree</p>
+<h2>Build summary</h2>
+<p>The implementation and tests for this block already exist in the working tree. I&#x27;ll run the project&#x27;s test runner and the four declared acceptance checks to confirm they pass as-is.The block&#x27;s behavior was already implemented and tested in this working tree, so I made no changes.</p>
+<p>Checks I ran:</p>
+<ul><li><code>sh bin/test.sh</code>: 27 unittest tests, all passed, exit 0.</li><li>Manual runs of the four declared acceptance scenarios, each read back by exit code and stdout:<ul><li>Invalid UTF-8 <code>ok \xff\xfe</code>: exit 3, empty stdout, diagnostic on stderr only.</li><li>Encoded surrogate <code>ok \xed\xa0\x80</code>: exit 3, empty stdout.</li><li>Argument <code>extra</code>: exit 2, empty stdout.</li><li>Argument <code>--help</code>: exit 2, empty stdout.</li></ul></li><li><code>python3 sources/baseline.py .</code>: 8 passed, 0 failed, exit 0.</li><li><code>git status</code> is clean, so <code>sources/</code> is untouched.</li></ul>
+<p>I ran the four acceptance scenarios by hand, not through Drydock&#x27;s acceptance runner, so the runner&#x27;s own verdict is still to come.</p>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>(none)</li></ul>
+<p>SUMMARY: <code>wordcount.py</code> already rejects any command-line argument with exit 2 and empty stdout before reading stdin. It decodes stdin with strict UTF-8 and returns exit 3 with empty stdout on failure, writing the diagnostic to stderr only. Strict decoding rejects encoded surrogates, so no special case is needed. The existing <code>tests/test_wordcount.py</code> already covers these paths by exit code and by read-back stdout, and it passes under <code>sh bin/test.sh</code>. No files needed changing for this block.</p>
+<p>BLOCKERS:</p>
+<ul><li>None.</li></ul></article>
+</main>
+</body>
+</html>

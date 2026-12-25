@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/console.log</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/console.log</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../evidence/console.log">Raw file</a></div></header>
+<article class="doc"><pre class="console full">
+<span class="c34">── DRYDOCK INIT WORDCOUNT ────────────────────────────────────────────────────────── 19:42:28 ──</span>
+<span class="d">   drydock init WordCount
+</span><span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount
+<span class="d"> │ </span>  CREATED  METADATA.md
+<span class="d"> │ </span>  CREATED  QuarterDeck/console.yaml
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/.claude/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/.agents/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="c32">── DRYDOCK INIT WORDCOUNT ───────────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK IMPORT WORDCOUNT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT/RUNS/20261225.004228/SOURCES ─ 19:42:28 ──</span>
+<span class="d">   drydock import WordCount /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/sources --format markdown
+</span><span class="d"> │ </span>Source: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/sources
+<span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/blueprint/sources/
+<span class="d"> │ </span>INSTRUCTIONS.md
+<span class="d"> │ </span>baseline.py
+<span class="d"> │ </span>cases.py
+<span class="d"> │ </span>harness.py
+<span class="c32">── DRYDOCK IMPORT WORDCOUNT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT/RUNS/20261225.004228/SOURCES ─ OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK ANALYZE WORDCOUNT ─────────────────────────────────────────────────────── 19:42:28 ──</span>
+<span class="d">   drydock analyze WordCount
+</span><span class="d"> │ </span>Analyzing Blueprint: WordCount
+<span class="d"> │ </span>Running analysis...
+<span class="d"> │ </span>2026-12-24 19:42:28 EST  Calling CLAUDE/haiku (analyze)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (analyze)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ANALYSIS.md   →  ANALYSIS.md
+<span class="d"> │ </span>  SEA_TRIALS.md →  SEA_TRIALS.md
+<span class="d"> │ </span>  commanders_chair  →  QuarterDeck/commanders_chair.html  (lifecycle: analyzed)
+<span class="d"> │ </span>
+<span class="d"> │ </span>Quality: ✓  Ready  (2 features · 6 stories · 0 questionnaires · 0 blockers)
+<span class="d"> │ </span>
+<span class="d"> │ </span>Next step: drydock plan WordCount
+<span class="c32">── DRYDOCK ANALYZE WORDCOUNT ───────────────────────────────────────────────────── OK   14.5s ──</span>
+
+<span class="c34">── DRYDOCK PLAN WORDCOUNT ────────────────────────────────────────────────────────── 19:42:42 ──</span>
+<span class="d">   drydock plan WordCount --override
+</span><span class="d"> │ </span>2026-12-24 19:42:42 EST  Calling CLAUDE/haiku (plan · topology)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (plan · topology)  rc=0
+<span class="d"> │ </span><span class="c34">Plan: STAGE 1 · TOPOLOGY | Blueprints 0 / 4 | Topology accepted
+</span><span class="d c34"> │ </span>[plan] blueprint prompt: 46,673 estimated tokens (target 50,000)
+<span class="d"> │ </span>2026-12-24 19:42:47 EST  Calling CLAUDE/haiku (plan · blueprint batch 1)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (plan · blueprint batch 1)  rc=0
+<span class="d"> │ </span><span class="c34">Plan: STAGE 2 · BLUEPRINT BATCH 1 | Blueprints 4 / 4 | Accepted 4 Blueprint(s)
+</span><span class="d c34"> │ </span><span class="c34">Plan: STAGE 3 · MANIFEST | Blueprints 4 / 4 | Manifest validated and serialized
+</span><span class="d c34"> │ </span>2026-12-24 19:44:26 EST  Calling CLAUDE/haiku (lineage_attribute)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+<span class="d"> │ </span>2026-12-24 19:44:34 EST  Calling CLAUDE/haiku (lineage_attribute)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+<span class="d"> │ </span>2026-12-24 19:44:38 EST  Calling CLAUDE/haiku (lineage_attribute)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+<span class="d"> │ </span>2026-12-24 19:44:45 EST  Calling CLAUDE/haiku (lineage_attribute)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>Mode: OVERWRITE (Blueprint specs regenerated from analysis)
+<span class="d"> │ </span>Provider: claude / haiku
+<span class="d"> │ </span>Graph: 0 features, 4 stories, 0 spikes, 0 acceptance gates
+<span class="d"> │ </span>Warnings: 4
+<span class="d"> │ </span>Outcome: updated
+<span class="d"> │ </span>Execution: 20261225.004242.913Z-0c29c448
+<span class="d"> │ </span>Elapsed: 2 minutes 12 seconds
+<span class="d"> │ </span>Review: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/QuarterDeck
+<span class="d"> │ </span>
+<span class="d"> │ </span>Planning warnings:
+<span class="d"> │ </span>  - ARCHITECTURE.md [arch-test-runner] uses undeclared executable=sh; no per-criterion Requires declaration; project selection in Rigging or TECHNOLOGY_STACK.md is separate
+<span class="d"> │ </span>  - VERIFICATION.md [verify-bin-test] uses undeclared executable=sh; no per-criterion Requires declaration; project selection in Rigging or TECHNOLOGY_STACK.md is separate
+<span class="d"> │ </span>  - word-count: covers 4 analyzed stories (WORD-001, WORD-002, WORD-003, WORD-004); confirm they are one behavior, or decompose the story
+<span class="d"> │ </span>  - input-validation: covers 2 analyzed stories (VALID-001, VALID-002); confirm they are one behavior, or decompose the story
+<span class="c32">── DRYDOCK PLAN WORDCOUNT ───────────────────────────────────────────────────── OK   2m 12.9s ──</span>
+
+<span class="c34">── DRYDOCK PLAN VERIFY WORDCOUNT ─────────────────────────────────────────────────── 19:44:55 ──</span>
+<span class="d">   drydock plan verify WordCount
+</span><span class="d"> │ </span>plan verify: WordCount
+<span class="d"> │ </span>  15 acceptance criteria in 4 files: every one can run
+<span class="c32">── DRYDOCK PLAN VERIFY WORDCOUNT ────────────────────────────────────────────────── OK   0.2s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS WORDCOUNT ────────────────────────────────────────────────── 19:44:55 ──</span>
+<span class="d">   drydock build status WordCount
+</span><span class="d"> │ </span>  <span class="d">· pending</span> story  Establish the Python 3.11 standard-library project root and environment contract.  [foundation]  &lt;- next
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Count whitespace-delimited words from standard input.  [word-count]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Reject invalid UTF-8 input and unexpected command-line arguments.  [input-validation]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Run the full baseline suite as the terminal release gate.  [terminal-verification]
+<span class="d"> │ </span>Steps: 4 total — 0 done, 0 built (await verify), 0 in review, 4 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: block-1
+<span class="c32">── DRYDOCK BUILD STATUS WORDCOUNT ───────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS WORDCOUNT ──────────────────────────────────────────────────────── 19:44:56 ──</span>
+<span class="d">   drydock status WordCount --ready
+</span><span class="d"> │ </span>READY TO BUILD: WordCount  (frontier: block-1)
+<span class="c32">── DRYDOCK STATUS WORDCOUNT ─────────────────────────────────────────── READY TO BUILD   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD WORDCOUNT ───────────────────────────────────────────────────────── 19:44:56 ──</span>
+<span class="d">   drydock build WordCount --override --repair-attempts 6
+</span><span class="d"> │ </span>Build: WordCount
+<span class="d"> │ </span>scope: entire project
+<span class="d"> │ </span>frontier: foundation
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-1  name=&quot;Block 1 · Foundational&quot;  calls_max=7
+<span class="d"> │ </span>  story=foundation  &quot;Establish the Python 3.11 standard-library project root and environment contract.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261225.004457.810Z-ffb54ba6
+<span class="d"> │ </span>    status  2/2 checks passed
+<span class="d"> │ </span>      story=foundation  2/2 checks passed
+<span class="d"> │ </span>        check=09d75be0-bbd1-5c84-8f6b-944079d89051  PASS
+<span class="d"> │ </span>        check=56434734-408e-5ee2-9663-0701495264d4  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=foundation  state=closed/implemented  execution=20261225.004457.810Z-ffb54ba6  elapsed=53.6s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=word-count  state=closed/implemented  elapsed=6.6s
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-3  name=&quot;Block 3 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=input-validation  &quot;Reject invalid UTF-8 input and unexpected command-line arguments.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261225.004559.019Z-67ca6960
+<span class="d"> │ </span>    status  2/4 checks passed
+<span class="d"> │ </span>      story=input-validation  2/4 checks passed
+<span class="d"> │ </span>        check=ba230423-1660-5051-beb9-e36ac22d8797  PASS
+<span class="d"> │ </span>        check=03b367f8-e38d-5a06-8496-6a09134869e1  PASS
+<span class="d"> │ </span>        check=7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5  UNVERIFIED
+<span class="d"> │ </span>        check=72d7dfe5-43b7-5784-9c44-19c2e7419900  UNVERIFIED
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=input-validation  state=closed/implemented  execution=20261225.004559.019Z-67ca6960  elapsed=13.2s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=terminal-verification  state=closed/implemented  elapsed=3.7s
+<span class="d"> │ </span>cleanup: removed 1 temporary build working copy
+<span class="d"> │ </span>
+<span class="d"> │ </span>result: 4 built, 0 failed, 0 unchanged
+<span class="d"> │ </span>elapsed: 1 minute 19 seconds
+<span class="d"> │ </span>time: agent 1m03s (2 calls) · checks 15s (13 runs, 45 checks) · other 1s
+<span class="c32">── DRYDOCK BUILD WORDCOUNT ──────────────────────────────────────────────────── OK   1m 19.3s ──</span>
+
+<span class="c34">── DRYDOCK STATUS WORDCOUNT [2] ──────────────────────────────────────────────────── 19:46:15 ──</span>
+<span class="d">   drydock status WordCount --ready
+</span><span class="d"> │ </span>NOT READY: WordCount  (no buildable frontier)
+<span class="c32">── DRYDOCK STATUS WORDCOUNT [2] ──────────────────────────────────────────── NOT READY   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS WORDCOUNT [3] ──────────────────────────────────────────────────── 19:46:15 ──</span>
+<span class="d">   drydock status WordCount --check
+</span><span class="d"> │ </span>INCOMPLETE: WordCount  (4 closed/implemented)
+<span class="c32">── DRYDOCK STATUS WORDCOUNT [3] ─────────────────────────────────────────── INCOMPLETE   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS WORDCOUNT [2] ────────────────────────────────────────────── 19:46:15 ──</span>
+<span class="d">   drydock build status WordCount
+</span><span class="d"> │ </span>Block: Build Block 1 · Foundational  [block-1]   — <span class="c32">✓ built</span> story Establish the Python 3.11 standard-library project root and environment contract.  [foundation] — complete
+<span class="d"> │ </span>Block: Build Block 2 · Service  [block-2]   — <span class="c32">✓ built</span> story Count whitespace-delimited words from standard input.  [word-count] — complete
+<span class="d"> │ </span>Block: Build Block 3 · Service  [block-3]   — <span class="c32">✓ built</span> story Reject invalid UTF-8 input and unexpected command-line arguments.  [input-validation] — complete
+<span class="d"> │ </span>Block: Build Block 4 · Feature  [block-4]   — <span class="c32">✓ built</span> story Run the full baseline suite as the terminal release gate.  [terminal-verification] — complete
+<span class="d"> │ </span>Steps: 4 total — 0 done, 4 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: (none)
+<span class="c32">── DRYDOCK BUILD STATUS WORDCOUNT [2] ───────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── PYTHON3 SOURCES/BASELINE.PY . ─────────────────────────────────────────────────── 19:46:16 ──</span>
+<span class="d">   python3 sources/baseline.py .
+</span><span class="d"> │ </span>PASS B01
+<span class="d"> │ </span>PASS B02
+<span class="d"> │ </span>PASS B03
+<span class="d"> │ </span>PASS B04
+<span class="d"> │ </span>PASS B05
+<span class="d"> │ </span>PASS B06
+<span class="d"> │ </span>PASS B07
+<span class="d"> │ </span>PASS B08
+<span class="d"> │ </span>8 passed, 0 failed
+<span class="c32">── PYTHON3 SOURCES/BASELINE.PY . ────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE AC WORDCOUNT ────────────────────────────────────────────────────── 19:46:16 ──</span>
+<span class="d">   drydock score ac WordCount
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Acceptance verification: WordCount  (2026-12-25T00:46:16+00:00)
+<span class="d"> │ </span>  PASS 2   FAIL 0   UNVERIFIED 0   PREPASSED 13   (15 AC)
+<span class="d"> │ </span>  Recorded passing commit 5f97739ea4bb for Refit
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   ba230423-1660-5051-beb9-e36ac22d8797  input-validation       FEATURE-InputValidation.md
+<span class="d"> │ </span>  ~ PREPASSED   03b367f8-e38d-5a06-8496-6a09134869e1  input-validation       FEATURE-InputValidation.md
+<span class="d"> │ </span>  ~ PREPASSED   7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5  input-validation       FEATURE-InputValidation.md
+<span class="d"> │ </span>  ~ PREPASSED   72d7dfe5-43b7-5784-9c44-19c2e7419900  input-validation       FEATURE-InputValidation.md
+<span class="d"> │ </span>  ✓ PASS        09d75be0-bbd1-5c84-8f6b-944079d89051  foundation             ARCHITECTURE.md
+<span class="d"> │ </span>  ✓ PASS        56434734-408e-5ee2-9663-0701495264d4  foundation             ARCHITECTURE.md
+<span class="d"> │ </span>  ~ PREPASSED   efa26976-f217-5536-95da-83bc9acc752b  word-count             FEATURE-WordCount.md
+<span class="d"> │ </span>  ~ PREPASSED   172bed22-e11b-5d03-bb51-89c1b6cfb73c  word-count             FEATURE-WordCount.md
+<span class="d"> │ </span>  ~ PREPASSED   0a42b522-f331-5c60-8068-ca8e8496a1f3  word-count             FEATURE-WordCount.md
+<span class="d"> │ </span>  ~ PREPASSED   08c08d57-a3a0-57d9-b720-536c7f8d0aab  word-count             FEATURE-WordCount.md
+<span class="d"> │ </span>  ~ PREPASSED   70aeac05-2a87-5cba-bab6-bdf894b7fc89  word-count             FEATURE-WordCount.md
+<span class="d"> │ </span>  ~ PREPASSED   b63c7352-b6c5-54db-82bb-13f00c164886  word-count             FEATURE-WordCount.md
+<span class="d"> │ </span>  ~ PREPASSED   15383b83-1039-5b7a-a8c9-d8d722acdaba  word-count             FEATURE-WordCount.md
+<span class="d"> │ </span>  ~ PREPASSED   063ffc91-6efe-5329-8b1b-75ae2745c80b  terminal-verification  VERIFICATION.md
+<span class="d"> │ </span>  ~ PREPASSED   7197a8f5-cd80-5ca8-9aaf-7f0078edf10d  terminal-verification  VERIFICATION.md
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   ba230423-1660-5051-beb9-e36ac22d8797
+<span class="d"> │ </span>        intent: Standard input containing bytes that are not valid UTF-8 is rejected with exit code 3 and writes nothing to standard output.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   03b367f8-e38d-5a06-8496-6a09134869e1
+<span class="d"> │ </span>        intent: Standard input containing an encoded UTF-16 surrogate, which strict UTF-8 forbids, is rejected with exit code 3 and writes nothing to standard output.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5
+<span class="d"> │ </span>        intent: A command-line argument is rejected with exit code 2 and writes nothing to standard output.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   72d7dfe5-43b7-5784-9c44-19c2e7419900
+<span class="d"> │ </span>        intent: A help flag is treated as an unexpected argument, so it is rejected with exit code 2 and writes nothing to standard output.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   efa26976-f217-5536-95da-83bc9acc752b
+<span class="d"> │ </span>        intent: Runs separated by each of the six ASCII separators are counted as separate words, and the count is written with one trailing LF.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   172bed22-e11b-5d03-bb51-89c1b6cfb73c
+<span class="d"> │ </span>        intent: A nonbreaking space does not separate words, so the two words joined by it are counted as one.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   0a42b522-f331-5c60-8068-ca8e8496a1f3
+<span class="d"> │ </span>        intent: Empty standard input yields a count of zero.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   08c08d57-a3a0-57d9-b720-536c7f8d0aab
+<span class="d"> │ </span>        intent: Input made only of the six separators yields a count of zero.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   70aeac05-2a87-5cba-bab6-bdf894b7fc89
+<span class="d"> │ </span>        intent: Valid multibyte UTF-8 text is counted by character runs, so accented words and a symbol each count as one word.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   b63c7352-b6c5-54db-82bb-13f00c164886
+<span class="d"> │ </span>        intent: A trailing newline does not change the word count.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   15383b83-1039-5b7a-a8c9-d8d722acdaba
+<span class="d"> │ </span>        intent: The program reads standard input and opens no file, so it contains no call to open a named file.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   063ffc91-6efe-5329-8b1b-75ae2745c80b
+<span class="d"> │ </span>        intent: The complete baseline conformance suite runs unfiltered against the application and reports the result of every case.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   7197a8f5-cd80-5ca8-9aaf-7f0078edf10d
+<span class="d"> │ </span>        intent: The project&#x27;s own automated tests run through the POSIX test runner and pass.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Run `drydock score ac WordCount --full` for untruncated output per failure.
+<span class="d"> │ </span>
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Proof coverage: 2 of 15 criteria are proof — green here, and observed red before the work that turned them green.
+<span class="d"> │ </span>    13 are not. Each names a story whose acceptance did not test it.
+<span class="d"> │ </span>
+<span class="d"> │ </span>    PREPASSED  ba230423-1660-5051-beb9-e36ac22d8797  input-validation  FEATURE-InputValidation.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  03b367f8-e38d-5a06-8496-6a09134869e1  input-validation  FEATURE-InputValidation.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5  input-validation  FEATURE-InputValidation.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  72d7dfe5-43b7-5784-9c44-19c2e7419900  input-validation  FEATURE-InputValidation.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  efa26976-f217-5536-95da-83bc9acc752b  word-count  FEATURE-WordCount.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  172bed22-e11b-5d03-bb51-89c1b6cfb73c  word-count  FEATURE-WordCount.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  0a42b522-f331-5c60-8068-ca8e8496a1f3  word-count  FEATURE-WordCount.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  08c08d57-a3a0-57d9-b720-536c7f8d0aab  word-count  FEATURE-WordCount.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  70aeac05-2a87-5cba-bab6-bdf894b7fc89  word-count  FEATURE-WordCount.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  b63c7352-b6c5-54db-82bb-13f00c164886  word-count  FEATURE-WordCount.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  15383b83-1039-5b7a-a8c9-d8d722acdaba  word-count  FEATURE-WordCount.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  063ffc91-6efe-5329-8b1b-75ae2745c80b  terminal-verification  VERIFICATION.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>    PREPASSED  7197a8f5-cd80-5ca8-9aaf-7f0078edf10d  terminal-verification  VERIFICATION.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>
+<span class="d"> │ </span>Soundings: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/SOUNDINGS.md
+<span class="c32">── DRYDOCK SCORE AC WORDCOUNT ───────────────────────────────────────────────────── OK   3.0s ──</span>
+
+<span class="c34">── DRYDOCK SCORE BUILD WORDCOUNT ─────────────────────────────────────────────────── 19:46:19 ──</span>
+<span class="d">   drydock score build WordCount
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Build report: WordCount
+<span class="d"> │ </span>  evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/evidence
+<span class="d"> │ </span>  usage:    /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/logs/llm.jsonl
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blueprint acceptance (last `score ac`): PASS 2  FAIL 0  UNVERIFIED 0  PREPASSED 13  (15 AC)
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Block                     Build AC  Calls   Cached  Uncached     Hit  Output    Time
+<span class="d"> │ </span>  ────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  ✓ Block 2 · Service            7/7      1        0         0       —       0      0s
+<span class="d"> │ </span>  ✓ Block 4 · Feature            2/2      1        0         0       —       0      0s
+<span class="d"> │ </span>  ✓ Block 1 · Foundational       2/2      1  174,357        14  100.0%  12,946     52s
+<span class="d"> │ </span>  ✓ Block 3 · Service            2/2      1   68,659         8  100.0%   2,020     10s
+<span class="d"> │ </span>  ────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  TOTAL                        13/13      4  243,016        22  100.0%  14,966  1m 02s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blocks: 4/4 verified · 4 on first call · 0 repaired
+<span class="d"> │ </span>  Model:  haiku
+<span class="d"> │ </span>  Tokens: 243,016 cached · 22 uncached · 14,966 out
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Note: 1 execution(s) have no usage record; their tokens read as zero.
+<span class="d"> │ </span>
+<span class="c32">── DRYDOCK SCORE BUILD WORDCOUNT ────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE RELEASE WORDCOUNT ───────────────────────────────────────────────── 19:46:19 ──</span>
+<span class="d">   drydock score release WordCount
+</span><span class="d"> │ </span>2026-12-24 19:46:19 EST  Calling CLAUDE/haiku (score release)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>WordCount: PASSED — 2 of 2
+<span class="d"> │ </span>
+<span class="d"> │ </span>  st-001  MET       [&quot;python3&quot;, &quot;sources/baseline.py&quot;, &quot;.&quot;] exited 0; governed gate &#x27;full&#x27; PASS, return_code 0, build_identity f81ff15a2b74de7e; stdout: &#x27;PASS B01&#x27; through &#x27;PASS B08&#x27;, &#x27;8 passed, 0 failed&#x27;; stderr empty, timed_out false
+<span class="d"> │ </span>  st-002  MET       [&quot;sh&quot;, &quot;bin/test.sh&quot;] exited 0; observation st-002: `sh bin/test.sh` return_code 0 (pinned MET); output: &#x27;Ran 27 tests in 0.080s&#x27; followed by &#x27;OK&#x27;; output lists CountWordsTests (8) and MainInProcessTests (6 shown in the output as ok, with the remaining tests in the same run passing)
+<span class="d"> │ </span>
+<span class="d"> │ </span>Scorecard: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/SCORECARD.md
+<span class="d"> │ </span>Evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/evidence/score-release.json
+<span class="c32">── DRYDOCK SCORE RELEASE WORDCOUNT ──────────────────────────────────────────────── OK   4.6s ──</span>
+
+<span class="c32">╭─ UAT PASSED: WordCount ───────────────────────────────────╮</span>
+<span class="c32">│ Run: 20261225.004228 | Execution: PASS | Acceptance: PASS │</span>
+<span class="c32">│ Verdict: expected PASSED, observed PASSED                 │</span>
+<span class="c32">╰───────────────────────────────────────────────────────────╯</span>
+</pre></article>
+</main>
+</body>
+</html>

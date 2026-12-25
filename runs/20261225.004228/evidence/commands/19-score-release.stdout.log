@@ -1,0 +1,12 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-24 19:46:19 EST  Calling CLAUDE/haiku (score release)...
+  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+
+WordCount: PASSED — 2 of 2
+
+  st-001  MET       ["python3", "sources/baseline.py", "."] exited 0; governed gate 'full' PASS, return_code 0, build_identity f81ff15a2b74de7e; stdout: 'PASS B01' through 'PASS B08', '8 passed, 0 failed'; stderr empty, timed_out false
+  st-002  MET       ["sh", "bin/test.sh"] exited 0; observation st-002: `sh bin/test.sh` return_code 0 (pinned MET); output: 'Ran 27 tests in 0.080s' followed by 'OK'; output lists CountWordsTests (8) and MainInProcessTests (6 shown in the output as ok, with the remaining tests in the same run passing)
+
+Scorecard: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/evidence/score-release.json
+Target - committed project workspace git store

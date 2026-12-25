@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount/bin/test.sh</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount/bin/test.sh</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/WordCount/bin/test.sh">Raw file</a></div></header>
+<article class="doc"><pre>#!/bin/sh
+# WordCount test runner (POSIX sh).
+# Runs the unittest suite under tests/ with python3 from the application root.
+set -eu
+
+SCRIPT_DIR=$(cd &quot;$(dirname &quot;$0&quot;)&quot; &amp;&amp; pwd)
+PROJECT_DIR=$(cd &quot;$SCRIPT_DIR/..&quot; &amp;&amp; pwd)
+cd &quot;$PROJECT_DIR&quot;
+
+exec python3 -m unittest discover -s tests -t . -v
+</pre></article>
+</main>
+</body>
+</html>

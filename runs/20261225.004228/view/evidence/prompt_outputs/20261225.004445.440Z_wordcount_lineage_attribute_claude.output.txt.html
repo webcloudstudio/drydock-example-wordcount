@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261225.004445.440Z_wordcount_lineage_attribute_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261225.004445.440Z_wordcount_lineage_attribute_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261225.004445.440Z_wordcount_lineage_attribute_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>&lt;requirement name=&quot;grader-exit-codes&quot; stories=&quot;terminal-verification&quot;&gt;
+* ``0`` every case passed (or, with ``--against-baseline``, the delta failed for its intended
+  reason while every preserved case passed);
+* ``1`` at least one case failed;
+* ``2`` usage error, or the application entry point is absent. An absent or unrunnable
+  application is never a pass and never satisfies ``--against-baseline``.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;absent-app-never-passes&quot; stories=&quot;foundation&quot;&gt;
+An absent or unrunnable application is never a pass and never satisfies ``--against-baseline``.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;baseline-case-kinds&quot; stories=&quot;terminal-verification&quot;&gt;
+Case kinds steer ``--against-baseline``: every ``new`` case must produce the specified baseline rejection, every
+``preserve`` case must pass, and ``neutral`` cases are ignored.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;per-kit-harness-copy&quot; stories=&quot;foundation&quot;&gt;
+Each kit carries its own copy of this file; no kit imports from a sibling at execution time.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;run-app-with-kit-venv&quot; stories=&quot;foundation&quot;&gt;
+venv = self.app / &quot;.venv&quot; / (&quot;Scripts/python.exe&quot; if os.name == &quot;nt&quot; else &quot;bin/python&quot;)
+&lt;/requirement&gt;
+&lt;unattached story=&quot;word-count&quot;/&gt;
+&lt;unattached story=&quot;input-validation&quot;/&gt;</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/evidence/block-1.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/evidence/block-1.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/evidence/block-1.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 1 · Foundational (block-1)</h1>
+<ul><li>block type: block</li><li>date: 2026-12-24</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 6776</li><li>execution id: 20261225.004457.810Z-ffb54ba6</li></ul>
+<h2>Stories built</h2>
+<ul><li>Establish the Python 3.11 standard-library project root and environment contract. (foundation) [story]</li></ul>
+<h2>Stacked context</h2>
+<ul><li>implements: python.md (SP 1735)</li><li>compass: COMPASS.md (SP 720)</li><li>implements: ARCHITECTURE.md (SP 1479)</li><li>stack: common.md (SP 2776)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>.gitignore</li><li>bin/test.sh</li><li>tests/<strong>init</strong>.py</li><li>tests/test_wordcount.py</li><li>uv.lock</li><li>wordcount.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: 09d75be0-bbd1-5c84-8f6b-944079d89051 (ARCHITECTURE.md)</li></ul>
+<p>intent: The entry point <code>wordcount.py</code> exists at the application root and imports only standard-library modules. return code: 1 stderr: Traceback (most recent call last): File &quot;09d75be0-bbd1-5c84-8f6b-944079d89051.py&quot;, line 5, in &lt;module&gt; assert Path(&quot;wordcount.py&quot;).is_file() ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>RED: 56434734-408e-5ee2-9663-0701495264d4 (ARCHITECTURE.md)</li></ul>
+<p>intent: The POSIX test runner <code>bin/test.sh</code> exists and is a valid POSIX sh script. return code: 1 stderr: Traceback (most recent call last): File &quot;56434734-408e-5ee2-9663-0701495264d4.py&quot;, line 4, in &lt;module&gt; assert Path(&quot;bin/test.sh&quot;).is_file() ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 09d75be0-bbd1-5c84-8f6b-944079d89051 (ARCHITECTURE.md)</li></ul>
+<p>intent: The entry point <code>wordcount.py</code> exists at the application root and imports only standard-library modules. target interpreter: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/build/.drydock-candidates/38d996e9-9d26-4f52-89c9-09f73ffa13ad/0c1bb3d7-e5cc-462c-b1b8-f66fff578b69/application/.venv/bin/python provisioning: not required return code: 0 stdout: [&#x27;<strong>future</strong>&#x27;, &#x27;re&#x27;, &#x27;sys&#x27;, &#x27;typing&#x27;]</p>
+<ul><li>PASS: 56434734-408e-5ee2-9663-0701495264d4 (ARCHITECTURE.md)</li></ul>
+<p>intent: The POSIX test runner <code>bin/test.sh</code> exists and is a valid POSIX sh script. target interpreter: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/build/.drydock-candidates/38d996e9-9d26-4f52-89c9-09f73ffa13ad/0c1bb3d7-e5cc-462c-b1b8-f66fff578b69/application/.venv/bin/python provisioning: not required return code: 0 stdout: b&#x27;&#x27; b&#x27;&#x27;</p>
+<h2>Build summary</h2>
+<p>Baseline case B08 uses NBSP and U+2028 rather than the bare control characters I first read, so the six-separator rule is consistent with it. Writing the entry point, runner, tests, and ignore rules now.The NBSP/U+2028 test I just wrote has a garbled string literal. Fixing it to use explicit escapes.All 27 tests pass under Python 3.11 and the baseline grader passes 8/8. The top of the <code>sh bin/test.sh</code> output was cut off, so I&#x27;ll confirm its exit status and add the ignore file and lock file.Created the Python 3.11 standard-library project root: <code>wordcount.py</code>, the POSIX <code>bin/test.sh</code> runner, and a unittest suite. <code>sh bin/test.sh</code> exits 0 with 27 tests passing, and <code>python3 sources/baseline.py .</code> passes all 8 baseline cases.</p>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>wordcount.py</li><li>bin/test.sh</li><li>tests/<strong>init</strong>.py</li><li>tests/test_wordcount.py</li><li>.gitignore</li><li>uv.lock</li></ul>
+<p>SUMMARY:</p>
+<ul><li><code>wordcount.py</code> reads <code>sys.stdin.buffer</code>, rejects any argument with exit 2 (nothing read or written to stdout), decodes strict UTF-8 (invalid input exits 3 with diagnostics on stderr only), and prints the count plus one LF. Words are maximal runs split only on space, tab, LF, CR, VT and FF, via a regex, so NBSP and U+2028 stay inside words. It imports only the standard library.</li><li><code>bin/test.sh</code> is POSIX sh. It runs <code>python3 -m unittest discover -s tests -t . -v</code> from the application root and passes the exit status through.</li><li><code>tests/test_wordcount.py</code> covers the separator rules, boundaries (empty, one word, many words, whitespace-only), the three exit codes, and the two ARCHITECTURE acceptance checks as tests (entry point at root, stdlib-only imports). Tests run the program as a subprocess and assert on exit status and read-back bytes.</li><li><code>pyproject.toml</code> was already present with <code>requires-python = &quot;&gt;=3.11&quot;</code> and no dependencies, so I left it as is. I ran <code>uv lock</code> to produce <code>uv.lock</code>, which has no dependencies to resolve.</li><li><code>sources/</code> is unchanged (git diff is empty there). I did not run git add or commit.</li></ul>
+<p>Checks run:</p>
+<ul><li><code>sh bin/test.sh</code>: exit 0, 27 tests OK.</li><li><code>python3.11 -m unittest discover -s tests -t . -q</code>: 27 tests OK, run under Python 3.11 explicitly.</li><li><code>python3 sources/baseline.py .</code>: 8 passed, 0 failed, exit 0.</li><li><code>sh -n bin/test.sh</code>: OK.</li></ul>
+<p>Choices I made:</p>
+<ul><li><code>bin/test.sh</code> runs plain <code>python3</code>, not a <code>.venv</code> interpreter, as ARCHITECTURE.md specifies. The stack&#x27;s <code>bin/</code> logging pattern (tee to <code>data/logs</code>) is not applied because the POSIX sh requirement conflicts with the bash template. The logging can be added if you want it.</li><li><code>.gitignore</code> covers <code>__pycache__/</code>, <code>*.pyc</code>, <code>.venv/</code>, <code>.env</code> and <code>data/</code>.</li><li><code>sources/INSTRUCTIONS.md</code> is referenced by COMPASS but is not on disk. I built from ARCHITECTURE.md and the grader cases instead.</li></ul>
+<p>Note: the <code>python3</code> on PATH here is 3.12. The 3.11 run used <code>python3.11</code> directly.</p>
+<p>&lt;blueprint-decisions&gt; [{&quot;spec&quot;:&quot;ARCHITECTURE.md&quot;,&quot;severity&quot;:&quot;Low&quot;,&quot;subject&quot;:&quot;Test runner interpreter and logging&quot;,&quot;decision&quot;:&quot;bin/test.sh invokes plain python3 with no .venv selection and no tee logging to data/logs, following ARCHITECTURE.md (POSIX sh, python3) over the stack&#x27;s bash launcher template. Acceptable, or should it adopt the stack logging pattern?&quot;}] &lt;/blueprint-decisions&gt;</p>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>wordcount.py</li><li>bin/test.sh</li><li>tests/<strong>init</strong>.py</li><li>tests/test_wordcount.py</li><li>.gitignore</li><li>uv.lock</li></ul>
+<p>SUMMARY: Created the Python 3.11 standard-library project root: <code>wordcount.py</code> (entry point), the POSIX <code>bin/test.sh</code> runner, a unittest suite (27 tests), <code>.gitignore</code>, and <code>uv.lock</code>. <code>sh bin/test.sh</code> exits 0; <code>python3 sources/baseline.py .</code> passes 8/8. <code>sources/</code> is unchanged.</p></article>
+</main>
+</body>
+</html>

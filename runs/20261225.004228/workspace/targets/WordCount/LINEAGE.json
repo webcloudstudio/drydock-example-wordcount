@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "import": {
+    "root": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/sources",
+    "format": "markdown"
+  },
+  "sources": {
+    "INSTRUCTIONS.md": {
+      "state": "current",
+      "versions": [
+        {
+          "commit": "ffeef98",
+          "date": "2026-12-24",
+          "hash": "45af95611a78940b9bfc644a090e858ba6d9321f9000e0c4651459e6c9cf5820",
+          "release": "",
+          "state": "consumed",
+          "via": "plan",
+          "ticket": null,
+          "requirements": [
+            {
+              "name": "single-stdlib-program",
+              "text": "Implement a single Python 3.11 standard-library program, `wordcount.py`, at the application root.",
+              "stories": [
+                "foundation",
+                "word-count"
+              ]
+            },
+            {
+              "name": "reject-arguments",
+              "text": "Reject any command-line argument with exit code 2 and empty standard output.",
+              "stories": [
+                "input-validation"
+              ]
+            },
+            {
+              "name": "reject-invalid-utf8",
+              "text": "Read standard input as strict UTF-8. Reject invalid input with exit code 3 and empty standard output.",
+              "stories": [
+                "input-validation"
+              ]
+            },
+            {
+              "name": "count-words",
+              "text": "Count maximal nonempty runs of characters separated by ASCII space, tab, LF, CR, vertical tab\nor form feed. Only those six characters separate words. A nonbreaking space belongs to a word.",
+              "stories": [
+                "word-count"
+              ]
+            },
+            {
+              "name": "write-count-output",
+              "text": "Write the decimal count followed by one LF and exit 0. Standard error is empty on success.\nSend any diagnostics to standard error.",
+              "stories": [
+                "word-count"
+              ]
+            },
+            {
+              "name": "zero-for-empty-input",
+              "text": "Empty input and separator-only input both yield 0.",
+              "stories": [
+                "word-count"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "baseline.py": {
+      "state": "current",
+      "versions": [
+        {
+          "commit": "ffeef98",
+          "date": "2026-12-24",
+          "hash": "ad30d96ce66e186f08d3d5673c93dbafd386578213006e33b02f90663769ece2",
+          "release": "",
+          "state": "consumed",
+          "via": "plan",
+          "ticket": null,
+          "requirements": [
+            {
+              "name": "run-baseline-grader",
+              "text": "Baseline grader: python sources/baseline.py APP_DIR",
+              "stories": [
+                "terminal-verification"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "cases.py": {
+      "state": "current",
+      "versions": [
+        {
+          "commit": "ffeef98",
+          "date": "2026-12-24",
+          "hash": "15dbf277068837b39ca9f545e9ebcdcd86f30404b1c62748b86a79016b4a3899",
+          "release": "",
+          "state": "consumed",
+          "via": "plan",
+          "ticket": null,
+          "requirements": [
+            {
+              "name": "count-words-from-stdin",
+              "text": "case(\"B01\", b\"\", 0, b\"0\\n\")\ncase(\"B02\", b\" \\t\\n\\n  \\r\\n\\x0b\\x0c\", 0, b\"0\\n\")\ncase(\"B03\", MULTI, 0, b\"5\\n\")\ncase(\"B04\", b\"alpha beta\", 0, b\"2\\n\")\ncase(\"B05\", \"caf\u00e9 na\u00efve \u2615\\n\".encode(), 0, b\"3\\n\")\ncase(\"B08\", \"a b c d e\\x1cf\\x85g\\n\".encode(), 0, b\"3\\n\")",
+              "stories": [
+                "word-count"
+              ]
+            },
+            {
+              "name": "reject-invalid-utf8",
+              "text": "case(\"B06\", b\"ok \\xff\\xfe\", 3, b\"\")",
+              "stories": [
+                "input-validation"
+              ]
+            },
+            {
+              "name": "reject-extra-arguments",
+              "text": "case(\"B07\", b\"x\", 2, b\"\", args=[\"extra\"])",
+              "stories": [
+                "input-validation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "harness.py": {
+      "state": "current",
+      "versions": [
+        {
+          "commit": "ffeef98",
+          "date": "2026-12-24",
+          "hash": "a2065d59ae0c67a1419f287f25c5e717c879a26671e4b0794872c3771d975c74",
+          "release": "",
+          "state": "consumed",
+          "via": "plan",
+          "ticket": null,
+          "requirements": [
+            {
+              "name": "grader-exit-codes",
+              "text": "* ``0`` every case passed (or, with ``--against-baseline``, the delta failed for its intended\n  reason while every preserved case passed);\n* ``1`` at least one case failed;\n* ``2`` usage error, or the application entry point is absent. An absent or unrunnable\n  application is never a pass and never satisfies ``--against-baseline``.",
+              "stories": [
+                "terminal-verification"
+              ]
+            },
+            {
+              "name": "absent-app-never-passes",
+              "text": "An absent or unrunnable application is never a pass and never satisfies ``--against-baseline``.",
+              "stories": [
+                "foundation"
+              ]
+            },
+            {
+              "name": "baseline-case-kinds",
+              "text": "Case kinds steer ``--against-baseline``: every ``new`` case must produce the specified baseline rejection, every\n``preserve`` case must pass, and ``neutral`` cases are ignored.",
+              "stories": [
+                "terminal-verification"
+              ]
+            },
+            {
+              "name": "per-kit-harness-copy",
+              "text": "Each kit carries its own copy of this file; no kit imports from a sibling at execution time.",
+              "stories": [
+                "foundation"
+              ]
+            },
+            {
+              "name": "run-app-with-kit-venv",
+              "text": "venv = self.app / \".venv\" / (\"Scripts/python.exe\" if os.name == \"nt\" else \"bin/python\")",
+              "stories": [
+                "foundation"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

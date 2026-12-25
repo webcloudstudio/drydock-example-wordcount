@@ -1,0 +1,75 @@
+{
+  "blueprints": {
+    "5e4bc764-385d-47a4-beb4-966e6183ab25": {
+      "core_id": "5e4bc764-385d-47a4-beb4-966e6183ab25",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-InputValidation.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "99c0083eeb68e63710d026ab2b6113db1e77272b1f9c1b3c9d2dff301cdca561"
+    },
+    "64180e10-7c46-48cc-b54b-bb3eb685130d": {
+      "core_id": "64180e10-7c46-48cc-b54b-bb3eb685130d",
+      "lifecycle": "Active",
+      "path": "blueprint/ARCHITECTURE.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "5d553172d72dd95088c10140a7d7c97b886e20911593f0013b9a51cb45025ad4"
+    },
+    "9199137d-3cc8-4345-8af0-9e1f6c57e89d": {
+      "core_id": "9199137d-3cc8-4345-8af0-9e1f6c57e89d",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-WordCount.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "617e02120bd52a5e7af99c5b275a6dba274199d0ad12c2d7fe42ab8c8124ac1a"
+    },
+    "cf7266f3-df10-4545-86a5-0f9041ae79c6": {
+      "core_id": "cf7266f3-df10-4545-86a5-0f9041ae79c6",
+      "lifecycle": "Active",
+      "path": "blueprint/VERIFICATION.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "f6d647dea7c6e9b673a4ab4f6d0a31d59626d4076f98b8bb0a3b063d52be45df"
+    }
+  },
+  "ownership": {
+    "5e4bc764-385d-47a4-beb4-966e6183ab25": {
+      "consumes": [],
+      "description": "Reject invalid UTF-8 standard input and any command-line argument without writing to standard output.",
+      "path": "blueprint/FEATURE-InputValidation.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "64180e10-7c46-48cc-b54b-bb3eb685130d": {
+      "consumes": [],
+      "description": "Single-file Python 3.11 standard-library command-line word counter with a POSIX test runner.",
+      "path": "blueprint/ARCHITECTURE.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "9199137d-3cc8-4345-8af0-9e1f6c57e89d": {
+      "consumes": [],
+      "description": "Count whitespace-delimited words read from standard input and write the decimal count.",
+      "path": "blueprint/FEATURE-WordCount.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "cf7266f3-df10-4545-86a5-0f9041ae79c6": {
+      "consumes": [],
+      "description": "Terminal release gate that runs the complete baseline suite and the project test runner against the finished application.",
+      "path": "blueprint/VERIFICATION.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    }
+  },
+  "schema_version": 1
+}

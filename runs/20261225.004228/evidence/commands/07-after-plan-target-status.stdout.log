@@ -1,0 +1,21 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount
+  Name            drydock WordCount UAT Case
+  Description     Drydock uat - WordCount builds a Python command-line word counter from a native Drydock brief. Eight
+                  cases check exact output and exit codes for UTF-8 input, the six ASCII separators, invalid bytes and…
+  Phase           Implement
+  State           4 pending
+  Metadata        planned · approved
+  Sources         4 imported · 4 authored blueprint files
+  Analysis        Ready · 6 stories · 0 questions · 0 blockers
+  Blueprint       ✓  0 errors · 0 warnings
+  Plan            4 pending
+  Frontier        foundation: Establish the Python 3.11 standard-library project root and environment contract.
+  Workflow        4 steps
+                  Initialize         complete at 2026-12-25T00:42:28.128+00:00
+                  Import             complete at 2026-12-25T00:42:28.237+00:00
+                  Analyze            complete at 2026-12-25T00:42:42.758+00:00
+                  Plan               complete at 2026-12-25T00:44:55.643+00:00
+  Next step       drydock build WordCount  (frontier: Establish the Python 3.11 standard-library project root and environment contract.)

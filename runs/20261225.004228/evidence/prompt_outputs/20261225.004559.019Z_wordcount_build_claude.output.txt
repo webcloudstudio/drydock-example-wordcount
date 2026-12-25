@@ -1,0 +1,24 @@
+The implementation and tests for this block already exist in the working tree. I'll run the project's test runner and the four declared acceptance checks to confirm they pass as-is.The block's behavior was already implemented and tested in this working tree, so I made no changes.
+
+Checks I ran:
+- `sh bin/test.sh`: 27 unittest tests, all passed, exit 0.
+- Manual runs of the four declared acceptance scenarios, each read back by exit code and stdout:
+  - Invalid UTF-8 `ok \xff\xfe`: exit 3, empty stdout, diagnostic on stderr only.
+  - Encoded surrogate `ok \xed\xa0\x80`: exit 3, empty stdout.
+  - Argument `extra`: exit 2, empty stdout.
+  - Argument `--help`: exit 2, empty stdout.
+- `python3 sources/baseline.py .`: 8 passed, 0 failed, exit 0.
+- `git status` is clean, so `sources/` is untouched.
+
+I ran the four acceptance scenarios by hand, not through Drydock's acceptance runner, so the runner's own verdict is still to come.
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- (none)
+
+SUMMARY:
+`wordcount.py` already rejects any command-line argument with exit 2 and empty stdout before reading stdin. It decodes stdin with strict UTF-8 and returns exit 3 with empty stdout on failure, writing the diagnostic to stderr only. Strict decoding rejects encoded surrogates, so no special case is needed. The existing `tests/test_wordcount.py` already covers these paths by exit code and by read-back stdout, and it passes under `sh bin/test.sh`. No files needed changing for this block.
+
+BLOCKERS:
+- None.

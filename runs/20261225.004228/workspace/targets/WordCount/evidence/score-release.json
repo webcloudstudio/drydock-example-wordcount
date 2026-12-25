@@ -1,0 +1,90 @@
+{
+  "schema_version": 5,
+  "recorded_at": "2026-12-25T00:46:23+00:00",
+  "target": "WordCount",
+  "verdict": "PASSED",
+  "verdict_line": "WordCount: PASSED \u2014 2 of 2",
+  "statement": "WordCount: PASSED \u2014 2 of 2\n\n  st-001  MET       [\"python3\", \"sources/baseline.py\", \".\"] exited 0; governed gate 'full' PASS, return_code 0, build_identity f81ff15a2b74de7e; stdout: 'PASS B01' through 'PASS B08', '8 passed, 0 failed'; stderr empty, timed_out false\n  st-002  MET       [\"sh\", \"bin/test.sh\"] exited 0; observation st-002: `sh bin/test.sh` return_code 0 (pinned MET); output: 'Ran 27 tests in 0.080s' followed by 'OK'; output lists CountWordsTests (8) and MainInProcessTests (6 shown in the output as ok, with the remaining tests in the same run passing)",
+  "complete": true,
+  "governed_gate": {
+    "name": "full",
+    "outcome": "PASS",
+    "argv": [
+      "python3",
+      "sources/baseline.py",
+      "."
+    ],
+    "return_code": 0,
+    "duration_ms": 154,
+    "detail": "",
+    "timed_out": false,
+    "build_identity": "f81ff15a2b74de7e",
+    "stdout": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed\n",
+    "stderr": ""
+  },
+  "criteria": [
+    {
+      "criterion_id": "st-001",
+      "verdict": "MET",
+      "rationale": "The governed command `python3 sources/baseline.py .` exited 0 with 8 of 8 checks passing (B01\u2013B08) and no failures.",
+      "evidence": [
+        "[\"python3\", \"sources/baseline.py\", \".\"] exited 0",
+        "governed gate 'full' PASS, return_code 0, build_identity f81ff15a2b74de7e",
+        "stdout: 'PASS B01' through 'PASS B08', '8 passed, 0 failed'",
+        "stderr empty, timed_out false"
+      ]
+    },
+    {
+      "criterion_id": "st-002",
+      "verdict": "MET",
+      "rationale": "The command `sh bin/test.sh` exited 0 and its output reports 27 tests run with OK status.",
+      "evidence": [
+        "[\"sh\", \"bin/test.sh\"] exited 0",
+        "observation st-002: `sh bin/test.sh` return_code 0 (pinned MET)",
+        "output: 'Ran 27 tests in 0.080s' followed by 'OK'",
+        "output lists CountWordsTests (8) and MainInProcessTests (6 shown in the output as ok, with the remaining tests in the same run passing)"
+      ]
+    }
+  ],
+  "guardrail_ids": [],
+  "observations": [
+    {
+      "criterion_id": "st-001",
+      "kind": "command",
+      "source": "[\"python3\", \"sources/baseline.py\", \".\"]",
+      "return_code": 0,
+      "pinned": "MET",
+      "detail": "[\"python3\", \"sources/baseline.py\", \".\"] exited 0",
+      "output": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed"
+    },
+    {
+      "criterion_id": "st-002",
+      "kind": "command",
+      "source": "[\"sh\", \"bin/test.sh\"]",
+      "return_code": 0,
+      "pinned": "MET",
+      "detail": "[\"sh\", \"bin/test.sh\"] exited 0",
+      "output": "test_leading_and_trailing_separators_are_ignored (tests.test_wordcount.CountWordsTests.test_leading_and_trailing_separators_are_ignored) ... ok\ntest_nbsp_is_part_of_a_word (tests.test_wordcount.CountWordsTests.test_nbsp_is_part_of_a_word) ... ok\ntest_non_ascii_letters_form_words (tests.test_wordcount.CountWordsTests.test_non_ascii_letters_form_words) ... ok\ntest_only_separators_has_no_words (tests.test_wordcount.CountWordsTests.test_only_separators_has_no_words) ... ok\ntest_repeated_separators_do_not_create_empty_words (tests.test_wordcount.CountWordsTests.test_repeated_separators_do_not_create_empty_words) ... ok\ntest_single_word_counts_one (tests.test_wordcount.CountWordsTests.test_single_word_counts_one) ... ok\ntest_unicode_line_separator_is_part_of_a_word (tests.test_wordcount.CountWordsTests.test_unicode_line_separator_is_part_of_a_word) ... ok\ntest_words_separated_by_single_space (tests.test_wordcount.CountWordsTests.test_words_separated_by_single_space) ... ok\ntest_argument_is_rejected_with_usage_code (tests.test_wordcount.MainInProcessTests.test_argument_is_rejected_with_usage_code) ... ok\ntest_empty_input_writes_zero (tests.test_wordcount.MainInProcessTests.test_empty_input_writes_zero) ... ok\ntest_exactly_one_word (tests.test_wordcount.MainInProcessTests.test_exactly_one_word) ... ok\ntest_invalid_utf8_is_rejected_with_decode_code (tests.test_wordcount.MainInProcessTests.test_invalid_utf8_is_rejected_with_decode_code) ... ok\ntest_many_words_across_lines (tests.test_wordcount.MainInProcessTests.test_many_words_across_lines) ... ok\ntest_output_is_decimal_with_single_lf (tests.test_wordcount.MainInProcessTests.test_output_is_decimal_with_single_lf) ... ok\ntest_truncated_utf8_sequence_is_rejected (tests.test_wordcount.MainInProcessTests.test_truncated_utf8_sequence_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 0.080s\n\nOK"
+    }
+  ],
+  "blockers": [],
+  "attestations": [],
+  "kit_faults": [],
+  "warnings": [],
+  "improvements": [
+    "Both trials are command-backed and deterministic, so no MANUAL verdicts were needed; keep this pattern for future trials.",
+    "st-002 says 'all automated tests pass' but names no test count; a criterion that states a minimum count or a required test set would make a silently shrunk suite detectable.",
+    "st-001 'eight supplied checks' ties the criterion to a count of eight; if the supplied check set changes, the criterion text should be updated to name the checks it covers."
+  ],
+  "identities": {
+    "code": "5f97739ea4bb84615bc2e97ab9f716c7e19610c7",
+    "sea_trials": "4afbf1e1cb46a9ad6f95ee44f9641187386ff960dd50f022e0d7d962821bd3c6",
+    "blueprint": {
+      "ARCHITECTURE.md": "ab1675736f05671538b3f881697f0e34bb29d96b49a7a235cfa93a6b0f3163aa",
+      "FEATURE-InputValidation.md": "7e30a0704b292c176383394b40de3ba78d26b81187045688516d2967d03b8623",
+      "FEATURE-WordCount.md": "7ce6f7de55a69997c207f6407e75508e39b597e6dfa5b30d07069dd16101fecc",
+      "VERIFICATION.md": "f7a7557e37ba6ae6ac543cdb7556390680be850cd2737ebe5a4d8351fb936e23"
+    }
+  },
+  "execution_id": "20261225.004619.910Z-e640d537"
+}

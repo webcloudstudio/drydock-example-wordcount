@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/10-initial-build-1.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/10-initial-build-1.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/10-initial-build-1.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: WordCount
+scope: entire project
+frontier: foundation
+git: baseline application 5e29faca9042
+git: baseline WordCount 4406a4331748
+
+BLOCK block-1  name=&quot;Block 1 · Foundational&quot;  calls_max=7
+  story=foundation  &quot;Establish the Python 3.11 standard-library project root and environment contract.&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-1 | python.md, ARCHITECTURE.md | call=1 | app=33b857c7a24c target=feeb5926a765
+    result=ok  rc=0  execution=20261225.004457.810Z-ffb54ba6
+    status  2/2 checks passed
+      story=foundation  2/2 checks passed
+        check=09d75be0-bbd1-5c84-8f6b-944079d89051  PASS
+        check=56434734-408e-5ee2-9663-0701495264d4  PASS
+git: block-1 | python.md, ARCHITECTURE.md | call=1 | app=unchanged target=be466b9530f4
+
+  DONE  story=foundation  state=closed/implemented  execution=20261225.004457.810Z-ffb54ba6  elapsed=53.6s
+git: block-1 | python.md, ARCHITECTURE.md | step_completed | app=unchanged target=ae6f1fe67eed
+git: block-2 | FEATURE-WordCount.md | presatisfied | app=unchanged target=3cb5f3516836
+
+  DONE  story=word-count  state=closed/implemented  elapsed=6.6s
+git: block-2 | FEATURE-WordCount.md | step_completed | app=unchanged target=41d0f60b9ced
+
+BLOCK block-3  name=&quot;Block 3 · Service&quot;  calls_max=7
+  story=input-validation  &quot;Reject invalid UTF-8 input and unexpected command-line arguments.&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-3 | FEATURE-InputValidation.md | call=1 | app=unchanged target=70056568d193
+    result=ok  rc=0  execution=20261225.004559.019Z-67ca6960
+    status  2/4 checks passed
+      story=input-validation  2/4 checks passed
+        check=ba230423-1660-5051-beb9-e36ac22d8797  PASS
+        check=03b367f8-e38d-5a06-8496-6a09134869e1  PASS
+        check=7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5  UNVERIFIED
+        check=72d7dfe5-43b7-5784-9c44-19c2e7419900  UNVERIFIED
+git: block-3 | FEATURE-InputValidation.md | call=1 | app=unchanged target=34474fa2963e
+
+  DONE  story=input-validation  state=closed/implemented  execution=20261225.004559.019Z-67ca6960  elapsed=13.2s
+git: block-3 | FEATURE-InputValidation.md | step_completed | app=unchanged target=7f26fd5c913c
+git: block-4 | VERIFICATION.md | presatisfied | app=unchanged target=0b4f14875757
+
+  DONE  story=terminal-verification  state=closed/implemented  elapsed=3.7s
+git: block-4 | VERIFICATION.md | step_completed | app=unchanged target=f19c1d71df63
+git: build complete application 5f97739ea4bb
+git: build complete WordCount 0de5c91bfcf6
+cleanup: removed 1 temporary build working copy
+
+result: 4 built, 0 failed, 0 unchanged
+elapsed: 1 minute 19 seconds
+time: agent 1m03s (2 calls) · checks 15s (13 runs, 45 checks) · other 1s
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

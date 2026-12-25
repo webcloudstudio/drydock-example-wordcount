@@ -1,0 +1,64 @@
+{
+  "stories": [
+    {
+      "id": "WORD-001",
+      "provenance": "plan",
+      "gate": [
+        "python3",
+        "sources/harness.py",
+        "B03"
+      ],
+      "note": "sources/cases.py baseline cases B01\u2013B08; WORD-001 covers the counting rule exercised by B03, B04, B08"
+    },
+    {
+      "id": "WORD-002",
+      "provenance": "plan",
+      "gate": [
+        "python3",
+        "sources/harness.py",
+        "B01"
+      ],
+      "note": "sources/cases.py B01 and B02 (empty and separator-only input)"
+    },
+    {
+      "id": "WORD-003",
+      "provenance": "plan",
+      "gate": [
+        "python3",
+        "sources/harness.py",
+        "B05"
+      ],
+      "note": "sources/cases.py B05 (UTF-8 multibyte example)"
+    },
+    {
+      "id": "WORD-004",
+      "provenance": "plan",
+      "gate": [
+        "python3",
+        "sources/harness.py",
+        "B03"
+      ],
+      "note": "sources/cases.py B03 (final newline does not change the count)"
+    },
+    {
+      "id": "VALID-001",
+      "provenance": "plan",
+      "gate": [
+        "python3",
+        "sources/harness.py",
+        "B06"
+      ],
+      "note": "sources/cases.py B06 (invalid UTF-8 rejected with exit 3)"
+    },
+    {
+      "id": "VALID-002",
+      "provenance": "plan",
+      "gate": [
+        "python3",
+        "sources/harness.py",
+        "B07"
+      ],
+      "note": "sources/cases.py B07 (unexpected argument rejected with exit 2)"
+    }
+  ]
+}

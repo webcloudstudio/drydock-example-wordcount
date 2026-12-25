@@ -1,0 +1,44 @@
+[
+  {
+    "id": "build-architecture.md-test-runner-interpreter-and-logging",
+    "type": "text",
+    "severity": "low",
+    "origin": "build",
+    "blueprint": "ARCHITECTURE.md",
+    "story": null,
+    "status": "recommended",
+    "archived": false,
+    "title": "Test runner interpreter and logging",
+    "description": "bin/test.sh invokes plain python3 with no .venv selection and no tee logging to data/logs, following ARCHITECTURE.md (POSIX sh, python3) over the stack's bash launcher template. Acceptable, or should it adopt the stack logging pattern?",
+    "options": [],
+    "system_choice": "bin/test.sh invokes plain python3 with no .venv selection and no tee logging to data/logs, following ARCHITECTURE.md (POSIX sh, python3) over the stack's bash launcher template. Acceptable, or should it adopt the stack logging pattern?"
+  },
+  {
+    "id": "build-skip-feature-inputvalidation.md-72d7dfe5-43b7-5784-9c44-19c2e7419900",
+    "type": "text",
+    "severity": "low",
+    "origin": "build",
+    "blueprint": "FEATURE-InputValidation.md",
+    "story": "input-validation",
+    "status": "recommended",
+    "archived": false,
+    "title": "Acceptance skipped: 72d7dfe5-43b7-5784-9c44-19c2e7419900",
+    "description": "excluded check: PREBUILD_PASSES empty-tree",
+    "options": [],
+    "system_choice": "Leave 72d7dfe5-43b7-5784-9c44-19c2e7419900 untested until its acceptance setup is repaired; do not treat it as passed."
+  },
+  {
+    "id": "build-skip-feature-inputvalidation.md-7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5",
+    "type": "text",
+    "severity": "low",
+    "origin": "build",
+    "blueprint": "FEATURE-InputValidation.md",
+    "story": "input-validation",
+    "status": "recommended",
+    "archived": false,
+    "title": "Acceptance skipped: 7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5",
+    "description": "excluded check: PREBUILD_PASSES empty-tree",
+    "options": [],
+    "system_choice": "Leave 7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5 untested until its acceptance setup is repaired; do not treat it as passed."
+  }
+]

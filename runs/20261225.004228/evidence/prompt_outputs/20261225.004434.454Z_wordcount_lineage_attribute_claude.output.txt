@@ -1,0 +1,6 @@
+<requirement name="run-baseline-grader" stories="terminal-verification">
+Baseline grader: python sources/baseline.py APP_DIR
+</requirement>
+<unattached story="foundation"/>
+<unattached story="word-count"/>
+<unattached story="input-validation"/>

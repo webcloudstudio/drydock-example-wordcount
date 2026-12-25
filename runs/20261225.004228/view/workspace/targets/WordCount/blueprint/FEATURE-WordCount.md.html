@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/blueprint/FEATURE-WordCount.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/blueprint/FEATURE-WordCount.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/blueprint/FEATURE-WordCount.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 9199137d-3cc8-4345-8af0-9e1f6c57e89d drydock_core_id: 9199137d-3cc8-4345-8af0-9e1f6c57e89d</p>
+<hr>
+<h1>FEATURE: Word Counting</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Count whitespace-delimited words read from standard input and write the decimal count.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Read standard input as strict UTF-8, split it on the six ASCII separators (space, tab, LF, CR, VT, FF), and write the number of nonempty runs followed by one LF. Empty and separator-only input yield 0. A final newline does not change the count. Nonbreaking space and all other characters belong to words.</p>
+<h2>Trigger</h2>
+<p>A user pipes text to <code>python3 wordcount.py</code>.</p>
+<h2>Behavior</h2>
+<ul><li>Success: standard output is the decimal count and one LF; standard error is empty; exit code 0.</li><li>Input that passes UTF-8 validation is counted by character runs, so <code>café naïve ☕</code> yields 3.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC word-separators-count ===<br>Intent: Runs separated by each of the six ASCII separators are counted as separate words, and the count is written with one trailing LF.</p>
+<p>import subprocess import sys</p>
+<p>payload = b&quot;one two\tthree\nfour\rfive\x0bsix\x0cseven\n&quot; expected = 7 result = subprocess.run([sys.executable, &quot;wordcount.py&quot;], input=payload, capture_output=True) print(result.stdout, result.stderr) assert result.returncode == 0 assert result.stderr == b&quot;&quot; text = result.stdout.decode(&quot;ascii&quot;) lf = &quot;\n&quot; assert text[-1:] == lf assert int(text[:-1]) == expected === END AC word-separators-count ===</p>
+<p>=== AC word-nbsp-in-word ===<br>Intent: A nonbreaking space does not separate words, so the two words joined by it are counted as one.</p>
+<p>import subprocess import sys</p>
+<p>payload = &quot;a\u00a0b c\n&quot;.encode(&quot;utf-8&quot;) expected = 2 result = subprocess.run([sys.executable, &quot;wordcount.py&quot;], input=payload, capture_output=True) print(result.stdout, result.stderr) assert result.returncode == 0 text = result.stdout.decode(&quot;ascii&quot;) lf = &quot;\n&quot; assert text[-1:] == lf assert int(text[:-1]) == expected === END AC word-nbsp-in-word ===</p>
+<p>=== AC word-empty-input ===<br>Intent: Empty standard input yields a count of zero.</p>
+<p>import subprocess import sys</p>
+<p>payload = b&quot;&quot; expected = 0 result = subprocess.run([sys.executable, &quot;wordcount.py&quot;], input=payload, capture_output=True) print(result.stdout, result.stderr) assert result.returncode == 0 assert result.stderr == b&quot;&quot; text = result.stdout.decode(&quot;ascii&quot;) lf = &quot;\n&quot; assert text[-1:] == lf assert int(text[:-1]) == expected === END AC word-empty-input ===</p>
+<p>=== AC word-separator-only-input ===<br>Intent: Input made only of the six separators yields a count of zero.</p>
+<p>import subprocess import sys</p>
+<p>payload = b&quot; \t\r\n\x0b\x0c &quot; expected = 0 result = subprocess.run([sys.executable, &quot;wordcount.py&quot;], input=payload, capture_output=True) print(result.stdout, result.stderr) assert result.returncode == 0 assert result.stderr == b&quot;&quot; text = result.stdout.decode(&quot;ascii&quot;) lf = &quot;\n&quot; assert text[-1:] == lf assert int(text[:-1]) == expected === END AC word-separator-only-input ===</p>
+<p>=== AC word-utf8-multibyte ===<br>Intent: Valid multibyte UTF-8 text is counted by character runs, so accented words and a symbol each count as one word.</p>
+<p>import subprocess import sys</p>
+<p>payload = &quot;café naïve ☕\n&quot;.encode(&quot;utf-8&quot;) expected = 3 result = subprocess.run([sys.executable, &quot;wordcount.py&quot;], input=payload, capture_output=True) print(result.stdout, result.stderr) assert result.returncode == 0 text = result.stdout.decode(&quot;ascii&quot;) lf = &quot;\n&quot; assert text[-1:] == lf assert int(text[:-1]) == expected === END AC word-utf8-multibyte ===</p>
+<p>=== AC word-final-newline ===<br>Intent: A trailing newline does not change the word count.</p>
+<p>import subprocess import sys</p>
+<p>lf = &quot;\n&quot; expected = 2</p>
+<p>def run_count(payload): result = subprocess.run([sys.executable, &quot;wordcount.py&quot;], input=payload, capture_output=True) print(result.stdout, result.stderr) assert result.returncode == 0 text = result.stdout.decode(&quot;ascii&quot;) assert text[-1:] == lf return int(text[:-1])</p>
+<p>with_newline = run_count(b&quot;one two\n&quot;) without_newline = run_count(b&quot;one two&quot;) assert with_newline == expected assert without_newline == expected === END AC word-final-newline ===</p>
+<p>=== AC word-stdin-only ===<br>Intent: The program reads standard input and opens no file, so it contains no call to open a named file.</p>
+<p>import ast from pathlib import Path</p>
+<p>tree = ast.parse(Path(&quot;wordcount.py&quot;).read_text(encoding=&quot;utf-8&quot;)) opens = [] for node in ast.walk(tree): if isinstance(node, ast.Call): func = node.func if isinstance(func, ast.Name) and func.id == &quot;open&quot;: opens.append(node.lineno) elif isinstance(func, ast.Attribute) and func.attr == &quot;open&quot;: opens.append(node.lineno) print(opens) assert opens == [] === END AC word-stdin-only ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Application code must not import, read, or consult anything under <code>sources/</code>, the grader, or its cases.</li><li>Standard input is the only input source; the program must not accept file arguments.</li><li>Use Python 3.11 standard library only.</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount
+  Name            drydock WordCount UAT Case
+  Description     Drydock uat - WordCount builds a Python command-line word counter from a native Drydock brief. Eight
+                  cases check exact output and exit codes for UTF-8 input, the six ASCII separators, invalid bytes and…
+  Phase           Loop
+  State           4 closed/implemented
+  Build evidence  Build 38d996e9-9d26-4f52-89c9-09f73ffa13ad: passing=5f97739ea4bb84615bc2e97ab9f716c7e19610c7 applied=4 superseded=0 workspace=/home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/build/WordCount
+  Build evidence  Criteria: terminal=0; executions=8
+  Build evidence  Measurement: 30 criterion runs; unknown=0; coverage is a lower bound
+  Build evidence  Coverage dimensions: child_processes=partial, file_writes=partial, native=unavailable, python=observed, services=unknown, threads=observed
+  Build evidence  Core 5e4bc764-385d-47a4-beb4-966e6183ab25: active measured radius=35; build=38d996e9-9d26-4f52-89c9-09f73ffa13ad
+  Build evidence  Core 64180e10-7c46-48cc-b54b-bb3eb685130d: active measured radius=0; build=38d996e9-9d26-4f52-89c9-09f73ffa13ad
+  Build evidence  Core 9199137d-3cc8-4345-8af0-9e1f6c57e89d: active measured radius=34; build=38d996e9-9d26-4f52-89c9-09f73ffa13ad
+  Build evidence  Core cf7266f3-df10-4545-86a5-0f9041ae79c6: active measured radius=305; build=38d996e9-9d26-4f52-89c9-09f73ffa13ad
+  Metadata        built · complete
+  Sources         4 imported · 4 authored blueprint files
+  Analysis        Ready · 6 stories · 0 questions · 0 blockers
+  Blueprint       ✓  0 errors · 0 warnings
+  Plan            4 closed/implemented
+  Frontier        (none)
+  Workflow        5 steps
+                  Initialize         complete at 2026-12-25T00:42:28.128+00:00
+                  Import             complete at 2026-12-25T00:42:28.237+00:00
+                  Analyze            complete at 2026-12-25T00:42:42.758+00:00
+                  Plan               complete at 2026-12-25T00:44:55.643+00:00
+                  Build              complete at 2026-12-25T00:46:15.581+00:00
+  Next step       drydock refit WordCount BOTH <Scope> <Change>

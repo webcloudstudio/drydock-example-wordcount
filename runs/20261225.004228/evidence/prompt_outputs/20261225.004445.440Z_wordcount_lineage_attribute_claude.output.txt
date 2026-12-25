@@ -1,0 +1,22 @@
+<requirement name="grader-exit-codes" stories="terminal-verification">
+* ``0`` every case passed (or, with ``--against-baseline``, the delta failed for its intended
+  reason while every preserved case passed);
+* ``1`` at least one case failed;
+* ``2`` usage error, or the application entry point is absent. An absent or unrunnable
+  application is never a pass and never satisfies ``--against-baseline``.
+</requirement>
+<requirement name="absent-app-never-passes" stories="foundation">
+An absent or unrunnable application is never a pass and never satisfies ``--against-baseline``.
+</requirement>
+<requirement name="baseline-case-kinds" stories="terminal-verification">
+Case kinds steer ``--against-baseline``: every ``new`` case must produce the specified baseline rejection, every
+``preserve`` case must pass, and ``neutral`` cases are ignored.
+</requirement>
+<requirement name="per-kit-harness-copy" stories="foundation">
+Each kit carries its own copy of this file; no kit imports from a sibling at execution time.
+</requirement>
+<requirement name="run-app-with-kit-venv" stories="foundation">
+venv = self.app / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+</requirement>
+<unattached story="word-count"/>
+<unattached story="input-validation"/>

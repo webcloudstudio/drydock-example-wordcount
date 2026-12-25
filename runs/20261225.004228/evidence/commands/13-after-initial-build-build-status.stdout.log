@@ -1,0 +1,13 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Next: (no actionable steps — all done or blocked)
+
+Blueprint: WordCount
+Target: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount
+Rows: <state> <type>  <Name>  [<id>]   — pass [<id>] to --step
+Block: Build Block 1 · Foundational  [block-1]   — [built] story Establish the Python 3.11 standard-library project root and environment contract.  [foundation] — complete
+Block: Build Block 2 · Service  [block-2]   — [built] story Count whitespace-delimited words from standard input.  [word-count] — complete
+Block: Build Block 3 · Service  [block-3]   — [built] story Reject invalid UTF-8 input and unexpected command-line arguments.  [input-validation] — complete
+Block: Build Block 4 · Feature  [block-4]   — [built] story Run the full baseline suite as the terminal release gate.  [terminal-verification] — complete
+
+Steps: 4 total — 0 done, 4 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+Buildable now: (none)

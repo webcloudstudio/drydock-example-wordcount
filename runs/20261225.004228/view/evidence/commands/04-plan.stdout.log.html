@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/04-plan.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/04-plan.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/04-plan.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-24 19:42:42 EST  Calling CLAUDE/haiku (plan · topology)...
+  Claude session: start id=7ebbda20-679e-4529-bbbb-38a0fbb51f9e
+  Completed CLAUDE/claude-haiku-5-5 (plan · topology)  rc=0
+========================================================================
+PLAN PROGRESS  ·  STAGE 1 · TOPOLOGY
+========================================================================
+Topology Created:  True
+Blueprints Created: 0 / 4
+Manifest Created:  False
+Blueprints Remaining: 4
+Batch Result:       Topology accepted
+========================================================================
+[plan] blueprint prompt: 46,673 estimated tokens (target 50,000)
+2026-12-24 19:42:47 EST  Calling CLAUDE/haiku (plan · blueprint batch 1)...
+  Claude session: start id=0c00c508-2f6d-4ccd-8fa5-d4a9d4bd1b18
+  Completed CLAUDE/claude-haiku-5-5 (plan · blueprint batch 1)  rc=0
+========================================================================
+PLAN PROGRESS  ·  STAGE 2 · BLUEPRINT BATCH 1
+========================================================================
+Topology Created:  True
+Blueprints Created: 4 / 4
+Manifest Created:  False
+Blueprints Remaining: 0
+Batch Result:       Accepted 4 Blueprint(s)
+========================================================================
+========================================================================
+PLAN PROGRESS  ·  STAGE 3 · MANIFEST
+========================================================================
+Topology Created:  True
+Blueprints Created: 4 / 4
+Manifest Created:  True
+Blueprints Remaining: 0
+Batch Result:       Manifest validated and serialized
+========================================================================
+2026-12-24 19:44:26 EST  Calling CLAUDE/haiku (lineage_attribute)...
+  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+2026-12-24 19:44:34 EST  Calling CLAUDE/haiku (lineage_attribute)...
+  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+2026-12-24 19:44:38 EST  Calling CLAUDE/haiku (lineage_attribute)...
+  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+2026-12-24 19:44:45 EST  Calling CLAUDE/haiku (lineage_attribute)...
+  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+
+Mode: OVERWRITE (Blueprint specs regenerated from analysis)
+Provider: claude / haiku
+Graph: 0 features, 4 stories, 0 spikes, 0 acceptance gates
+Warnings: 4
+Outcome: updated
+Execution: 20261225.004242.913Z-0c29c448
+Elapsed: 2 minutes 12 seconds
+Review: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/QuarterDeck
+
+Planning warnings:
+  - ARCHITECTURE.md [arch-test-runner] uses undeclared executable=sh; no per-criterion Requires declaration; project selection in Rigging or TECHNOLOGY_STACK.md is separate
+  - VERIFICATION.md [verify-bin-test] uses undeclared executable=sh; no per-criterion Requires declaration; project selection in Rigging or TECHNOLOGY_STACK.md is separate
+  - word-count: covers 4 analyzed stories (WORD-001, WORD-002, WORD-003, WORD-004); confirm they are one behavior, or decompose the story
+  - input-validation: covers 2 analyzed stories (VALID-001, VALID-002); confirm they are one behavior, or decompose the story
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

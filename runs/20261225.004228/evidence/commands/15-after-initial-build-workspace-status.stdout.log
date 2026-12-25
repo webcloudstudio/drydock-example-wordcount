@@ -1,0 +1,16 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status — workspace
+
+Target: WordCount
+   Phase:     Loop
+   State:     4 closed/implemented
+   Detail:    4 imported · 4 authored · metadata built
+   Analysis:  Ready · 6 stories · 0 questions · 0 blockers
+   Plan:      4 closed/implemented
+   Next Step: drydock refit WordCount BOTH <Scope> <Change>
+   12-25:     ✅  drydock build status WordCount
+   12-25:     ✅  drydock build WordCount --override --repair-attempts 6
+   12-25:     ✅  drydock build status WordCount
+   12-25:     ✅  drydock plan verify WordCount
+   12-25:     ✅  drydock plan WordCount --override
+

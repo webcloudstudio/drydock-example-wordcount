@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/LINEAGE.json</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/LINEAGE.json</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/WordCount/LINEAGE.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;version&quot;: 1,
+  &quot;import&quot;: {
+    &quot;root&quot;: &quot;/home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/sources&quot;,
+    &quot;format&quot;: &quot;markdown&quot;
+  },
+  &quot;sources&quot;: {
+    &quot;INSTRUCTIONS.md&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;ffeef98&quot;,
+          &quot;date&quot;: &quot;2026-12-24&quot;,
+          &quot;hash&quot;: &quot;45af95611a78940b9bfc644a090e858ba6d9321f9000e0c4651459e6c9cf5820&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: [
+            {
+              &quot;name&quot;: &quot;single-stdlib-program&quot;,
+              &quot;text&quot;: &quot;Implement a single Python 3.11 standard-library program, `wordcount.py`, at the application root.&quot;,
+              &quot;stories&quot;: [
+                &quot;foundation&quot;,
+                &quot;word-count&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;reject-arguments&quot;,
+              &quot;text&quot;: &quot;Reject any command-line argument with exit code 2 and empty standard output.&quot;,
+              &quot;stories&quot;: [
+                &quot;input-validation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;reject-invalid-utf8&quot;,
+              &quot;text&quot;: &quot;Read standard input as strict UTF-8. Reject invalid input with exit code 3 and empty standard output.&quot;,
+              &quot;stories&quot;: [
+                &quot;input-validation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;count-words&quot;,
+              &quot;text&quot;: &quot;Count maximal nonempty runs of characters separated by ASCII space, tab, LF, CR, vertical tab\nor form feed. Only those six characters separate words. A nonbreaking space belongs to a word.&quot;,
+              &quot;stories&quot;: [
+                &quot;word-count&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;write-count-output&quot;,
+              &quot;text&quot;: &quot;Write the decimal count followed by one LF and exit 0. Standard error is empty on success.\nSend any diagnostics to standard error.&quot;,
+              &quot;stories&quot;: [
+                &quot;word-count&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;zero-for-empty-input&quot;,
+              &quot;text&quot;: &quot;Empty input and separator-only input both yield 0.&quot;,
+              &quot;stories&quot;: [
+                &quot;word-count&quot;
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    &quot;baseline.py&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;ffeef98&quot;,
+          &quot;date&quot;: &quot;2026-12-24&quot;,
+          &quot;hash&quot;: &quot;ad30d96ce66e186f08d3d5673c93dbafd386578213006e33b02f90663769ece2&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: [
+            {
+              &quot;name&quot;: &quot;run-baseline-grader&quot;,
+              &quot;text&quot;: &quot;Baseline grader: python sources/baseline.py APP_DIR&quot;,
+              &quot;stories&quot;: [
+                &quot;terminal-verification&quot;
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    &quot;cases.py&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;ffeef98&quot;,
+          &quot;date&quot;: &quot;2026-12-24&quot;,
+          &quot;hash&quot;: &quot;15dbf277068837b39ca9f545e9ebcdcd86f30404b1c62748b86a79016b4a3899&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: [
+            {
+              &quot;name&quot;: &quot;count-words-from-stdin&quot;,
+              &quot;text&quot;: &quot;case(\&quot;B01\&quot;, b\&quot;\&quot;, 0, b\&quot;0\\n\&quot;)\ncase(\&quot;B02\&quot;, b\&quot; \\t\\n\\n  \\r\\n\\x0b\\x0c\&quot;, 0, b\&quot;0\\n\&quot;)\ncase(\&quot;B03\&quot;, MULTI, 0, b\&quot;5\\n\&quot;)\ncase(\&quot;B04\&quot;, b\&quot;alpha beta\&quot;, 0, b\&quot;2\\n\&quot;)\ncase(\&quot;B05\&quot;, \&quot;caf\u00e9 na\u00efve \u2615\\n\&quot;.encode(), 0, b\&quot;3\\n\&quot;)\ncase(\&quot;B08\&quot;, \&quot;a b c d e\\x1cf\\x85g\\n\&quot;.encode(), 0, b\&quot;3\\n\&quot;)&quot;,
+              &quot;stories&quot;: [
+                &quot;word-count&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;reject-invalid-utf8&quot;,
+              &quot;text&quot;: &quot;case(\&quot;B06\&quot;, b\&quot;ok \\xff\\xfe\&quot;, 3, b\&quot;\&quot;)&quot;,
+              &quot;stories&quot;: [
+                &quot;input-validation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;reject-extra-arguments&quot;,
+              &quot;text&quot;: &quot;case(\&quot;B07\&quot;, b\&quot;x\&quot;, 2, b\&quot;\&quot;, args=[\&quot;extra\&quot;])&quot;,
+              &quot;stories&quot;: [
+                &quot;input-validation&quot;
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    &quot;harness.py&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;ffeef98&quot;,
+          &quot;date&quot;: &quot;2026-12-24&quot;,
+          &quot;hash&quot;: &quot;a2065d59ae0c67a1419f287f25c5e717c879a26671e4b0794872c3771d975c74&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: [
+            {
+              &quot;name&quot;: &quot;grader-exit-codes&quot;,
+              &quot;text&quot;: &quot;* ``0`` every case passed (or, with ``--against-baseline``, the delta failed for its intended\n  reason while every preserved case passed);\n* ``1`` at least one case failed;\n* ``2`` usage error, or the application entry point is absent. An absent or unrunnable\n  application is never a pass and never satisfies ``--against-baseline``.&quot;,
+              &quot;stories&quot;: [
+                &quot;terminal-verification&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;absent-app-never-passes&quot;,
+              &quot;text&quot;: &quot;An absent or unrunnable application is never a pass and never satisfies ``--against-baseline``.&quot;,
+              &quot;stories&quot;: [
+                &quot;foundation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;baseline-case-kinds&quot;,
+              &quot;text&quot;: &quot;Case kinds steer ``--against-baseline``: every ``new`` case must produce the specified baseline rejection, every\n``preserve`` case must pass, and ``neutral`` cases are ignored.&quot;,
+              &quot;stories&quot;: [
+                &quot;terminal-verification&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;per-kit-harness-copy&quot;,
+              &quot;text&quot;: &quot;Each kit carries its own copy of this file; no kit imports from a sibling at execution time.&quot;,
+              &quot;stories&quot;: [
+                &quot;foundation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;run-app-with-kit-venv&quot;,
+              &quot;text&quot;: &quot;venv = self.app / \&quot;.venv\&quot; / (\&quot;Scripts/python.exe\&quot; if os.name == \&quot;nt\&quot; else \&quot;bin/python\&quot;)&quot;,
+              &quot;stories&quot;: [
+                &quot;foundation&quot;
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

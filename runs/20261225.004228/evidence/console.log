@@ -1,0 +1,324 @@
+
+[34m── DRYDOCK INIT WORDCOUNT ────────────────────────────────────────────────────────── 19:42:28 ──[0m
+[2m   drydock init WordCount
+[0m[2m │ [0mTarget: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount
+[2m │ [0m  CREATED  METADATA.md
+[2m │ [0m  CREATED  QuarterDeck/console.yaml
+[2m │ [0mSkills: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/.claude/skills
+[2m │ [0m  INSTALLED  ddk-refit
+[2m │ [0mSkills: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/.agents/skills
+[2m │ [0m  INSTALLED  ddk-refit
+[32m── DRYDOCK INIT WORDCOUNT ───────────────────────────────────────────────────────── OK   0.1s ──[0m
+
+[34m── DRYDOCK IMPORT WORDCOUNT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT/RUNS/20261225.004228/SOURCES ─ 19:42:28 ──[0m
+[2m   drydock import WordCount /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/sources --format markdown
+[0m[2m │ [0mSource: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/sources
+[2m │ [0mTarget: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/blueprint/sources/
+[2m │ [0mINSTRUCTIONS.md
+[2m │ [0mbaseline.py
+[2m │ [0mcases.py
+[2m │ [0mharness.py
+[32m── DRYDOCK IMPORT WORDCOUNT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT/RUNS/20261225.004228/SOURCES ─ OK   0.1s ──[0m
+
+[34m── DRYDOCK ANALYZE WORDCOUNT ─────────────────────────────────────────────────────── 19:42:28 ──[0m
+[2m   drydock analyze WordCount
+[0m[2m │ [0mAnalyzing Blueprint: WordCount
+[2m │ [0mRunning analysis...
+[2m │ [0m2026-12-24 19:42:28 EST  Calling CLAUDE/haiku (analyze)...
+[2m │ [0m  Completed CLAUDE/claude-haiku-5-5 (analyze)  rc=0
+[2m │ [0m
+[2m │ [0m  ANALYSIS.md   →  ANALYSIS.md
+[2m │ [0m  SEA_TRIALS.md →  SEA_TRIALS.md
+[2m │ [0m  commanders_chair  →  QuarterDeck/commanders_chair.html  (lifecycle: analyzed)
+[2m │ [0m
+[2m │ [0mQuality: ✓  Ready  (2 features · 6 stories · 0 questionnaires · 0 blockers)
+[2m │ [0m
+[2m │ [0mNext step: drydock plan WordCount
+[32m── DRYDOCK ANALYZE WORDCOUNT ───────────────────────────────────────────────────── OK   14.5s ──[0m
+
+[34m── DRYDOCK PLAN WORDCOUNT ────────────────────────────────────────────────────────── 19:42:42 ──[0m
+[2m   drydock plan WordCount --override
+[0m[2m │ [0m2026-12-24 19:42:42 EST  Calling CLAUDE/haiku (plan · topology)...
+[2m │ [0m  Completed CLAUDE/claude-haiku-5-5 (plan · topology)  rc=0
+[2m │ [0m[34mPlan: STAGE 1 · TOPOLOGY | Blueprints 0 / 4 | Topology accepted
+[2m │ [0m[0m[plan] blueprint prompt: 46,673 estimated tokens (target 50,000)
+[2m │ [0m2026-12-24 19:42:47 EST  Calling CLAUDE/haiku (plan · blueprint batch 1)...
+[2m │ [0m  Completed CLAUDE/claude-haiku-5-5 (plan · blueprint batch 1)  rc=0
+[2m │ [0m[34mPlan: STAGE 2 · BLUEPRINT BATCH 1 | Blueprints 4 / 4 | Accepted 4 Blueprint(s)
+[2m │ [0m[0m[34mPlan: STAGE 3 · MANIFEST | Blueprints 4 / 4 | Manifest validated and serialized
+[2m │ [0m[0m2026-12-24 19:44:26 EST  Calling CLAUDE/haiku (lineage_attribute)...
+[2m │ [0m  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+[2m │ [0m2026-12-24 19:44:34 EST  Calling CLAUDE/haiku (lineage_attribute)...
+[2m │ [0m  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+[2m │ [0m2026-12-24 19:44:38 EST  Calling CLAUDE/haiku (lineage_attribute)...
+[2m │ [0m  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+[2m │ [0m2026-12-24 19:44:45 EST  Calling CLAUDE/haiku (lineage_attribute)...
+[2m │ [0m  Completed CLAUDE/claude-haiku-5-5 (lineage_attribute)  rc=0
+[2m │ [0m
+[2m │ [0mMode: OVERWRITE (Blueprint specs regenerated from analysis)
+[2m │ [0mProvider: claude / haiku
+[2m │ [0mGraph: 0 features, 4 stories, 0 spikes, 0 acceptance gates
+[2m │ [0mWarnings: 4
+[2m │ [0mOutcome: updated
+[2m │ [0mExecution: 20261225.004242.913Z-0c29c448
+[2m │ [0mElapsed: 2 minutes 12 seconds
+[2m │ [0mReview: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/QuarterDeck
+[2m │ [0m
+[2m │ [0mPlanning warnings:
+[2m │ [0m  - ARCHITECTURE.md [arch-test-runner] uses undeclared executable=sh; no per-criterion Requires declaration; project selection in Rigging or TECHNOLOGY_STACK.md is separate
+[2m │ [0m  - VERIFICATION.md [verify-bin-test] uses undeclared executable=sh; no per-criterion Requires declaration; project selection in Rigging or TECHNOLOGY_STACK.md is separate
+[2m │ [0m  - word-count: covers 4 analyzed stories (WORD-001, WORD-002, WORD-003, WORD-004); confirm they are one behavior, or decompose the story
+[2m │ [0m  - input-validation: covers 2 analyzed stories (VALID-001, VALID-002); confirm they are one behavior, or decompose the story
+[32m── DRYDOCK PLAN WORDCOUNT ───────────────────────────────────────────────────── OK   2m 12.9s ──[0m
+
+[34m── DRYDOCK PLAN VERIFY WORDCOUNT ─────────────────────────────────────────────────── 19:44:55 ──[0m
+[2m   drydock plan verify WordCount
+[0m[2m │ [0mplan verify: WordCount
+[2m │ [0m  15 acceptance criteria in 4 files: every one can run
+[32m── DRYDOCK PLAN VERIFY WORDCOUNT ────────────────────────────────────────────────── OK   0.2s ──[0m
+
+[34m── DRYDOCK BUILD STATUS WORDCOUNT ────────────────────────────────────────────────── 19:44:55 ──[0m
+[2m   drydock build status WordCount
+[0m[2m │ [0m  [2m· pending[0m story  Establish the Python 3.11 standard-library project root and environment contract.  [foundation]  <- next
+[2m │ [0m  [2m· pending[0m story  Count whitespace-delimited words from standard input.  [word-count]
+[2m │ [0m  [2m· pending[0m story  Reject invalid UTF-8 input and unexpected command-line arguments.  [input-validation]
+[2m │ [0m  [2m· pending[0m story  Run the full baseline suite as the terminal release gate.  [terminal-verification]
+[2m │ [0mSteps: 4 total — 0 done, 0 built (await verify), 0 in review, 4 pending, 0 blocked by questions, 0 failed (0% complete)
+[2m │ [0mBuildable now: block-1
+[32m── DRYDOCK BUILD STATUS WORDCOUNT ───────────────────────────────────────────────── OK   0.1s ──[0m
+
+[34m── DRYDOCK STATUS WORDCOUNT ──────────────────────────────────────────────────────── 19:44:56 ──[0m
+[2m   drydock status WordCount --ready
+[0m[2m │ [0mREADY TO BUILD: WordCount  (frontier: block-1)
+[32m── DRYDOCK STATUS WORDCOUNT ─────────────────────────────────────────── READY TO BUILD   0.1s ──[0m
+
+[34m── DRYDOCK BUILD WORDCOUNT ───────────────────────────────────────────────────────── 19:44:56 ──[0m
+[2m   drydock build WordCount --override --repair-attempts 6
+[0m[2m │ [0mBuild: WordCount
+[2m │ [0mscope: entire project
+[2m │ [0mfrontier: foundation
+[2m │ [0m
+[2m │ [0mBLOCK block-1  name="Block 1 · Foundational"  calls_max=7
+[2m │ [0m  story=foundation  "Establish the Python 3.11 standard-library project root and environment contract."
+[2m │ [0m
+[2m │ [0m  [call 1/7]  kind=initial  llm=claude/haiku
+[2m │ [0m    result=ok  rc=0  execution=20261225.004457.810Z-ffb54ba6
+[2m │ [0m    status  2/2 checks passed
+[2m │ [0m      story=foundation  2/2 checks passed
+[2m │ [0m        check=09d75be0-bbd1-5c84-8f6b-944079d89051  PASS
+[2m │ [0m        check=56434734-408e-5ee2-9663-0701495264d4  PASS
+[2m │ [0m
+[2m │ [0m  DONE  story=foundation  state=closed/implemented  execution=20261225.004457.810Z-ffb54ba6  elapsed=53.6s
+[2m │ [0m
+[2m │ [0m  DONE  story=word-count  state=closed/implemented  elapsed=6.6s
+[2m │ [0m
+[2m │ [0mBLOCK block-3  name="Block 3 · Service"  calls_max=7
+[2m │ [0m  story=input-validation  "Reject invalid UTF-8 input and unexpected command-line arguments."
+[2m │ [0m
+[2m │ [0m  [call 1/7]  kind=initial  llm=claude/haiku
+[2m │ [0m    result=ok  rc=0  execution=20261225.004559.019Z-67ca6960
+[2m │ [0m    status  2/4 checks passed
+[2m │ [0m      story=input-validation  2/4 checks passed
+[2m │ [0m        check=ba230423-1660-5051-beb9-e36ac22d8797  PASS
+[2m │ [0m        check=03b367f8-e38d-5a06-8496-6a09134869e1  PASS
+[2m │ [0m        check=7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5  UNVERIFIED
+[2m │ [0m        check=72d7dfe5-43b7-5784-9c44-19c2e7419900  UNVERIFIED
+[2m │ [0m
+[2m │ [0m  DONE  story=input-validation  state=closed/implemented  execution=20261225.004559.019Z-67ca6960  elapsed=13.2s
+[2m │ [0m
+[2m │ [0m  DONE  story=terminal-verification  state=closed/implemented  elapsed=3.7s
+[2m │ [0mcleanup: removed 1 temporary build working copy
+[2m │ [0m
+[2m │ [0mresult: 4 built, 0 failed, 0 unchanged
+[2m │ [0melapsed: 1 minute 19 seconds
+[2m │ [0mtime: agent 1m03s (2 calls) · checks 15s (13 runs, 45 checks) · other 1s
+[32m── DRYDOCK BUILD WORDCOUNT ──────────────────────────────────────────────────── OK   1m 19.3s ──[0m
+
+[34m── DRYDOCK STATUS WORDCOUNT [2] ──────────────────────────────────────────────────── 19:46:15 ──[0m
+[2m   drydock status WordCount --ready
+[0m[2m │ [0mNOT READY: WordCount  (no buildable frontier)
+[32m── DRYDOCK STATUS WORDCOUNT [2] ──────────────────────────────────────────── NOT READY   0.1s ──[0m
+
+[34m── DRYDOCK STATUS WORDCOUNT [3] ──────────────────────────────────────────────────── 19:46:15 ──[0m
+[2m   drydock status WordCount --check
+[0m[2m │ [0mINCOMPLETE: WordCount  (4 closed/implemented)
+[32m── DRYDOCK STATUS WORDCOUNT [3] ─────────────────────────────────────────── INCOMPLETE   0.1s ──[0m
+
+[34m── DRYDOCK BUILD STATUS WORDCOUNT [2] ────────────────────────────────────────────── 19:46:15 ──[0m
+[2m   drydock build status WordCount
+[0m[2m │ [0mBlock: Build Block 1 · Foundational  [block-1]   — [32m✓ built[0m story Establish the Python 3.11 standard-library project root and environment contract.  [foundation] — complete
+[2m │ [0mBlock: Build Block 2 · Service  [block-2]   — [32m✓ built[0m story Count whitespace-delimited words from standard input.  [word-count] — complete
+[2m │ [0mBlock: Build Block 3 · Service  [block-3]   — [32m✓ built[0m story Reject invalid UTF-8 input and unexpected command-line arguments.  [input-validation] — complete
+[2m │ [0mBlock: Build Block 4 · Feature  [block-4]   — [32m✓ built[0m story Run the full baseline suite as the terminal release gate.  [terminal-verification] — complete
+[2m │ [0mSteps: 4 total — 0 done, 4 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+[2m │ [0mBuildable now: (none)
+[32m── DRYDOCK BUILD STATUS WORDCOUNT [2] ───────────────────────────────────────────── OK   0.1s ──[0m
+
+[34m── PYTHON3 SOURCES/BASELINE.PY . ─────────────────────────────────────────────────── 19:46:16 ──[0m
+[2m   python3 sources/baseline.py .
+[0m[2m │ [0mPASS B01
+[2m │ [0mPASS B02
+[2m │ [0mPASS B03
+[2m │ [0mPASS B04
+[2m │ [0mPASS B05
+[2m │ [0mPASS B06
+[2m │ [0mPASS B07
+[2m │ [0mPASS B08
+[2m │ [0m8 passed, 0 failed
+[32m── PYTHON3 SOURCES/BASELINE.PY . ────────────────────────────────────────────────── OK   0.1s ──[0m
+
+[34m── DRYDOCK SCORE AC WORDCOUNT ────────────────────────────────────────────────────── 19:46:16 ──[0m
+[2m   drydock score ac WordCount
+[0m[2m │ [0m
+[2m │ [0mAcceptance verification: WordCount  (2026-12-25T00:46:16+00:00)
+[2m │ [0m  PASS 2   FAIL 0   UNVERIFIED 0   PREPASSED 13   (15 AC)
+[2m │ [0m  Recorded passing commit 5f97739ea4bb for Refit
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   ba230423-1660-5051-beb9-e36ac22d8797  input-validation       FEATURE-InputValidation.md
+[2m │ [0m  ~ PREPASSED   03b367f8-e38d-5a06-8496-6a09134869e1  input-validation       FEATURE-InputValidation.md
+[2m │ [0m  ~ PREPASSED   7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5  input-validation       FEATURE-InputValidation.md
+[2m │ [0m  ~ PREPASSED   72d7dfe5-43b7-5784-9c44-19c2e7419900  input-validation       FEATURE-InputValidation.md
+[2m │ [0m  ✓ PASS        09d75be0-bbd1-5c84-8f6b-944079d89051  foundation             ARCHITECTURE.md
+[2m │ [0m  ✓ PASS        56434734-408e-5ee2-9663-0701495264d4  foundation             ARCHITECTURE.md
+[2m │ [0m  ~ PREPASSED   efa26976-f217-5536-95da-83bc9acc752b  word-count             FEATURE-WordCount.md
+[2m │ [0m  ~ PREPASSED   172bed22-e11b-5d03-bb51-89c1b6cfb73c  word-count             FEATURE-WordCount.md
+[2m │ [0m  ~ PREPASSED   0a42b522-f331-5c60-8068-ca8e8496a1f3  word-count             FEATURE-WordCount.md
+[2m │ [0m  ~ PREPASSED   08c08d57-a3a0-57d9-b720-536c7f8d0aab  word-count             FEATURE-WordCount.md
+[2m │ [0m  ~ PREPASSED   70aeac05-2a87-5cba-bab6-bdf894b7fc89  word-count             FEATURE-WordCount.md
+[2m │ [0m  ~ PREPASSED   b63c7352-b6c5-54db-82bb-13f00c164886  word-count             FEATURE-WordCount.md
+[2m │ [0m  ~ PREPASSED   15383b83-1039-5b7a-a8c9-d8d722acdaba  word-count             FEATURE-WordCount.md
+[2m │ [0m  ~ PREPASSED   063ffc91-6efe-5329-8b1b-75ae2745c80b  terminal-verification  VERIFICATION.md
+[2m │ [0m  ~ PREPASSED   7197a8f5-cd80-5ca8-9aaf-7f0078edf10d  terminal-verification  VERIFICATION.md
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   ba230423-1660-5051-beb9-e36ac22d8797
+[2m │ [0m        intent: Standard input containing bytes that are not valid UTF-8 is rejected with exit code 3 and writes nothing to standard output.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   03b367f8-e38d-5a06-8496-6a09134869e1
+[2m │ [0m        intent: Standard input containing an encoded UTF-16 surrogate, which strict UTF-8 forbids, is rejected with exit code 3 and writes nothing to standard output.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5
+[2m │ [0m        intent: A command-line argument is rejected with exit code 2 and writes nothing to standard output.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   72d7dfe5-43b7-5784-9c44-19c2e7419900
+[2m │ [0m        intent: A help flag is treated as an unexpected argument, so it is rejected with exit code 2 and writes nothing to standard output.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   efa26976-f217-5536-95da-83bc9acc752b
+[2m │ [0m        intent: Runs separated by each of the six ASCII separators are counted as separate words, and the count is written with one trailing LF.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   172bed22-e11b-5d03-bb51-89c1b6cfb73c
+[2m │ [0m        intent: A nonbreaking space does not separate words, so the two words joined by it are counted as one.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   0a42b522-f331-5c60-8068-ca8e8496a1f3
+[2m │ [0m        intent: Empty standard input yields a count of zero.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   08c08d57-a3a0-57d9-b720-536c7f8d0aab
+[2m │ [0m        intent: Input made only of the six separators yields a count of zero.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   70aeac05-2a87-5cba-bab6-bdf894b7fc89
+[2m │ [0m        intent: Valid multibyte UTF-8 text is counted by character runs, so accented words and a symbol each count as one word.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   b63c7352-b6c5-54db-82bb-13f00c164886
+[2m │ [0m        intent: A trailing newline does not change the word count.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   15383b83-1039-5b7a-a8c9-d8d722acdaba
+[2m │ [0m        intent: The program reads standard input and opens no file, so it contains no call to open a named file.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   063ffc91-6efe-5329-8b1b-75ae2745c80b
+[2m │ [0m        intent: The complete baseline conformance suite runs unfiltered against the application and reports the result of every case.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  ~ PREPASSED   7197a8f5-cd80-5ca8-9aaf-7f0078edf10d
+[2m │ [0m        intent: The project's own automated tests run through the POSIX test runner and pass.
+[2m │ [0m        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+[2m │ [0m
+[2m │ [0m  Run `drydock score ac WordCount --full` for untruncated output per failure.
+[2m │ [0m
+[2m │ [0m
+[2m │ [0m  Proof coverage: 2 of 15 criteria are proof — green here, and observed red before the work that turned them green.
+[2m │ [0m    13 are not. Each names a story whose acceptance did not test it.
+[2m │ [0m
+[2m │ [0m    PREPASSED  ba230423-1660-5051-beb9-e36ac22d8797  input-validation  FEATURE-InputValidation.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  03b367f8-e38d-5a06-8496-6a09134869e1  input-validation  FEATURE-InputValidation.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  7b0978d5-6f0b-51af-8e89-d1e6c8fc95b5  input-validation  FEATURE-InputValidation.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  72d7dfe5-43b7-5784-9c44-19c2e7419900  input-validation  FEATURE-InputValidation.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  efa26976-f217-5536-95da-83bc9acc752b  word-count  FEATURE-WordCount.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  172bed22-e11b-5d03-bb51-89c1b6cfb73c  word-count  FEATURE-WordCount.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  0a42b522-f331-5c60-8068-ca8e8496a1f3  word-count  FEATURE-WordCount.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  08c08d57-a3a0-57d9-b720-536c7f8d0aab  word-count  FEATURE-WordCount.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  70aeac05-2a87-5cba-bab6-bdf894b7fc89  word-count  FEATURE-WordCount.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  b63c7352-b6c5-54db-82bb-13f00c164886  word-count  FEATURE-WordCount.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  15383b83-1039-5b7a-a8c9-d8d722acdaba  word-count  FEATURE-WordCount.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  063ffc91-6efe-5329-8b1b-75ae2745c80b  terminal-verification  VERIFICATION.md
+[2m │ [0m               green before its block built
+[2m │ [0m    PREPASSED  7197a8f5-cd80-5ca8-9aaf-7f0078edf10d  terminal-verification  VERIFICATION.md
+[2m │ [0m               green before its block built
+[2m │ [0m
+[2m │ [0mSoundings: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/SOUNDINGS.md
+[32m── DRYDOCK SCORE AC WORDCOUNT ───────────────────────────────────────────────────── OK   3.0s ──[0m
+
+[34m── DRYDOCK SCORE BUILD WORDCOUNT ─────────────────────────────────────────────────── 19:46:19 ──[0m
+[2m   drydock score build WordCount
+[0m[2m │ [0m
+[2m │ [0mBuild report: WordCount
+[2m │ [0m  evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/evidence
+[2m │ [0m  usage:    /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/logs/llm.jsonl
+[2m │ [0m
+[2m │ [0m  Blueprint acceptance (last `score ac`): PASS 2  FAIL 0  UNVERIFIED 0  PREPASSED 13  (15 AC)
+[2m │ [0m
+[2m │ [0m  Block                     Build AC  Calls   Cached  Uncached     Hit  Output    Time
+[2m │ [0m  ────────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m  ✓ Block 2 · Service            7/7      1        0         0       —       0      0s
+[2m │ [0m  ✓ Block 4 · Feature            2/2      1        0         0       —       0      0s
+[2m │ [0m  ✓ Block 1 · Foundational       2/2      1  174,357        14  100.0%  12,946     52s
+[2m │ [0m  ✓ Block 3 · Service            2/2      1   68,659         8  100.0%   2,020     10s
+[2m │ [0m  ────────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m  TOTAL                        13/13      4  243,016        22  100.0%  14,966  1m 02s
+[2m │ [0m
+[2m │ [0m  Blocks: 4/4 verified · 4 on first call · 0 repaired
+[2m │ [0m  Model:  haiku
+[2m │ [0m  Tokens: 243,016 cached · 22 uncached · 14,966 out
+[2m │ [0m
+[2m │ [0m  Note: 1 execution(s) have no usage record; their tokens read as zero.
+[2m │ [0m
+[32m── DRYDOCK SCORE BUILD WORDCOUNT ────────────────────────────────────────────────── OK   0.1s ──[0m
+
+[34m── DRYDOCK SCORE RELEASE WORDCOUNT ───────────────────────────────────────────────── 19:46:19 ──[0m
+[2m   drydock score release WordCount
+[0m[2m │ [0m2026-12-24 19:46:19 EST  Calling CLAUDE/haiku (score release)...
+[2m │ [0m  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+[2m │ [0m
+[2m │ [0mWordCount: PASSED — 2 of 2
+[2m │ [0m
+[2m │ [0m  st-001  MET       ["python3", "sources/baseline.py", "."] exited 0; governed gate 'full' PASS, return_code 0, build_identity f81ff15a2b74de7e; stdout: 'PASS B01' through 'PASS B08', '8 passed, 0 failed'; stderr empty, timed_out false
+[2m │ [0m  st-002  MET       ["sh", "bin/test.sh"] exited 0; observation st-002: `sh bin/test.sh` return_code 0 (pinned MET); output: 'Ran 27 tests in 0.080s' followed by 'OK'; output lists CountWordsTests (8) and MainInProcessTests (6 shown in the output as ok, with the remaining tests in the same run passing)
+[2m │ [0m
+[2m │ [0mScorecard: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/SCORECARD.md
+[2m │ [0mEvidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.004228/workspace/targets/WordCount/evidence/score-release.json
+[32m── DRYDOCK SCORE RELEASE WORDCOUNT ──────────────────────────────────────────────── OK   4.6s ──[0m
+
+[32m╭─ UAT PASSED: WordCount ───────────────────────────────────╮[0m
+[32m│ Run: 20261225.004228 | Execution: PASS | Acceptance: PASS │[0m
+[32m│ Verdict: expected PASSED, observed PASSED                 │[0m
+[32m╰───────────────────────────────────────────────────────────╯[0m

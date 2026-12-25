@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/evidence/score-release.json</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/evidence/score-release.json</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/evidence/score-release.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 5,
+  &quot;recorded_at&quot;: &quot;2026-12-25T00:46:23+00:00&quot;,
+  &quot;target&quot;: &quot;WordCount&quot;,
+  &quot;verdict&quot;: &quot;PASSED&quot;,
+  &quot;verdict_line&quot;: &quot;WordCount: PASSED \u2014 2 of 2&quot;,
+  &quot;statement&quot;: &quot;WordCount: PASSED \u2014 2 of 2\n\n  st-001  MET       [\&quot;python3\&quot;, \&quot;sources/baseline.py\&quot;, \&quot;.\&quot;] exited 0; governed gate &#x27;full&#x27; PASS, return_code 0, build_identity f81ff15a2b74de7e; stdout: &#x27;PASS B01&#x27; through &#x27;PASS B08&#x27;, &#x27;8 passed, 0 failed&#x27;; stderr empty, timed_out false\n  st-002  MET       [\&quot;sh\&quot;, \&quot;bin/test.sh\&quot;] exited 0; observation st-002: `sh bin/test.sh` return_code 0 (pinned MET); output: &#x27;Ran 27 tests in 0.080s&#x27; followed by &#x27;OK&#x27;; output lists CountWordsTests (8) and MainInProcessTests (6 shown in the output as ok, with the remaining tests in the same run passing)&quot;,
+  &quot;complete&quot;: true,
+  &quot;governed_gate&quot;: {
+    &quot;name&quot;: &quot;full&quot;,
+    &quot;outcome&quot;: &quot;PASS&quot;,
+    &quot;argv&quot;: [
+      &quot;python3&quot;,
+      &quot;sources/baseline.py&quot;,
+      &quot;.&quot;
+    ],
+    &quot;return_code&quot;: 0,
+    &quot;duration_ms&quot;: 154,
+    &quot;detail&quot;: &quot;&quot;,
+    &quot;timed_out&quot;: false,
+    &quot;build_identity&quot;: &quot;f81ff15a2b74de7e&quot;,
+    &quot;stdout&quot;: &quot;PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  &quot;criteria&quot;: [
+    {
+      &quot;criterion_id&quot;: &quot;st-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The governed command `python3 sources/baseline.py .` exited 0 with 8 of 8 checks passing (B01\u2013B08) and no failures.&quot;,
+      &quot;evidence&quot;: [
+        &quot;[\&quot;python3\&quot;, \&quot;sources/baseline.py\&quot;, \&quot;.\&quot;] exited 0&quot;,
+        &quot;governed gate &#x27;full&#x27; PASS, return_code 0, build_identity f81ff15a2b74de7e&quot;,
+        &quot;stdout: &#x27;PASS B01&#x27; through &#x27;PASS B08&#x27;, &#x27;8 passed, 0 failed&#x27;&quot;,
+        &quot;stderr empty, timed_out false&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The command `sh bin/test.sh` exited 0 and its output reports 27 tests run with OK status.&quot;,
+      &quot;evidence&quot;: [
+        &quot;[\&quot;sh\&quot;, \&quot;bin/test.sh\&quot;] exited 0&quot;,
+        &quot;observation st-002: `sh bin/test.sh` return_code 0 (pinned MET)&quot;,
+        &quot;output: &#x27;Ran 27 tests in 0.080s&#x27; followed by &#x27;OK&#x27;&quot;,
+        &quot;output lists CountWordsTests (8) and MainInProcessTests (6 shown in the output as ok, with the remaining tests in the same run passing)&quot;
+      ]
+    }
+  ],
+  &quot;guardrail_ids&quot;: [],
+  &quot;observations&quot;: [
+    {
+      &quot;criterion_id&quot;: &quot;st-001&quot;,
+      &quot;kind&quot;: &quot;command&quot;,
+      &quot;source&quot;: &quot;[\&quot;python3\&quot;, \&quot;sources/baseline.py\&quot;, \&quot;.\&quot;]&quot;,
+      &quot;return_code&quot;: 0,
+      &quot;pinned&quot;: &quot;MET&quot;,
+      &quot;detail&quot;: &quot;[\&quot;python3\&quot;, \&quot;sources/baseline.py\&quot;, \&quot;.\&quot;] exited 0&quot;,
+      &quot;output&quot;: &quot;PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed&quot;
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-002&quot;,
+      &quot;kind&quot;: &quot;command&quot;,
+      &quot;source&quot;: &quot;[\&quot;sh\&quot;, \&quot;bin/test.sh\&quot;]&quot;,
+      &quot;return_code&quot;: 0,
+      &quot;pinned&quot;: &quot;MET&quot;,
+      &quot;detail&quot;: &quot;[\&quot;sh\&quot;, \&quot;bin/test.sh\&quot;] exited 0&quot;,
+      &quot;output&quot;: &quot;test_leading_and_trailing_separators_are_ignored (tests.test_wordcount.CountWordsTests.test_leading_and_trailing_separators_are_ignored) ... ok\ntest_nbsp_is_part_of_a_word (tests.test_wordcount.CountWordsTests.test_nbsp_is_part_of_a_word) ... ok\ntest_non_ascii_letters_form_words (tests.test_wordcount.CountWordsTests.test_non_ascii_letters_form_words) ... ok\ntest_only_separators_has_no_words (tests.test_wordcount.CountWordsTests.test_only_separators_has_no_words) ... ok\ntest_repeated_separators_do_not_create_empty_words (tests.test_wordcount.CountWordsTests.test_repeated_separators_do_not_create_empty_words) ... ok\ntest_single_word_counts_one (tests.test_wordcount.CountWordsTests.test_single_word_counts_one) ... ok\ntest_unicode_line_separator_is_part_of_a_word (tests.test_wordcount.CountWordsTests.test_unicode_line_separator_is_part_of_a_word) ... ok\ntest_words_separated_by_single_space (tests.test_wordcount.CountWordsTests.test_words_separated_by_single_space) ... ok\ntest_argument_is_rejected_with_usage_code (tests.test_wordcount.MainInProcessTests.test_argument_is_rejected_with_usage_code) ... ok\ntest_empty_input_writes_zero (tests.test_wordcount.MainInProcessTests.test_empty_input_writes_zero) ... ok\ntest_exactly_one_word (tests.test_wordcount.MainInProcessTests.test_exactly_one_word) ... ok\ntest_invalid_utf8_is_rejected_with_decode_code (tests.test_wordcount.MainInProcessTests.test_invalid_utf8_is_rejected_with_decode_code) ... ok\ntest_many_words_across_lines (tests.test_wordcount.MainInProcessTests.test_many_words_across_lines) ... ok\ntest_output_is_decimal_with_single_lf (tests.test_wordcount.MainInProcessTests.test_output_is_decimal_with_single_lf) ... ok\ntest_truncated_utf8_sequence_is_rejected (tests.test_wordcount.MainInProcessTests.test_truncated_utf8_sequence_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 0.080s\n\nOK&quot;
+    }
+  ],
+  &quot;blockers&quot;: [],
+  &quot;attestations&quot;: [],
+  &quot;kit_faults&quot;: [],
+  &quot;warnings&quot;: [],
+  &quot;improvements&quot;: [
+    &quot;Both trials are command-backed and deterministic, so no MANUAL verdicts were needed; keep this pattern for future trials.&quot;,
+    &quot;st-002 says &#x27;all automated tests pass&#x27; but names no test count; a criterion that states a minimum count or a required test set would make a silently shrunk suite detectable.&quot;,
+    &quot;st-001 &#x27;eight supplied checks&#x27; ties the criterion to a count of eight; if the supplied check set changes, the criterion text should be updated to name the checks it covers.&quot;
+  ],
+  &quot;identities&quot;: {
+    &quot;code&quot;: &quot;5f97739ea4bb84615bc2e97ab9f716c7e19610c7&quot;,
+    &quot;sea_trials&quot;: &quot;4afbf1e1cb46a9ad6f95ee44f9641187386ff960dd50f022e0d7d962821bd3c6&quot;,
+    &quot;blueprint&quot;: {
+      &quot;ARCHITECTURE.md&quot;: &quot;ab1675736f05671538b3f881697f0e34bb29d96b49a7a235cfa93a6b0f3163aa&quot;,
+      &quot;FEATURE-InputValidation.md&quot;: &quot;7e30a0704b292c176383394b40de3ba78d26b81187045688516d2967d03b8623&quot;,
+      &quot;FEATURE-WordCount.md&quot;: &quot;7ce6f7de55a69997c207f6407e75508e39b597e6dfa5b30d07069dd16101fecc&quot;,
+      &quot;VERIFICATION.md&quot;: &quot;f7a7557e37ba6ae6ac543cdb7556390680be850cd2737ebe5a4d8351fb936e23&quot;
+    }
+  },
+  &quot;execution_id&quot;: &quot;20261225.004619.910Z-e640d537&quot;
+}
+</pre></article>
+</main>
+</body>
+</html>

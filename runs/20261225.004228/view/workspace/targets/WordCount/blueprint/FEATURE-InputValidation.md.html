@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/blueprint/FEATURE-InputValidation.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/blueprint/FEATURE-InputValidation.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/blueprint/FEATURE-InputValidation.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 5e4bc764-385d-47a4-beb4-966e6183ab25 drydock_core_id: 5e4bc764-385d-47a4-beb4-966e6183ab25</p>
+<hr>
+<h1>FEATURE: Input Validation</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261224 V1</td></tr><tr><td>Description</td><td>Reject invalid UTF-8 standard input and any command-line argument without writing to standard output.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Guard the counter against undecodable input and unexpected arguments. Rejections write nothing to standard output and report the declared exit code.</p>
+<h2>Trigger</h2>
+<p>A user runs <code>python3 wordcount.py</code> with any argument, or pipes bytes that are not strict UTF-8.</p>
+<h2>Behavior</h2>
+<ul><li>Any command-line argument: exit code 2, empty standard output.</li><li>Standard input that is not strict UTF-8: exit code 3, empty standard output, diagnostics on standard error only.</li><li>The wording of diagnostics is not specified and is not asserted.</li></ul>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC valid-invalid-utf8 ===<br>Intent: Standard input containing bytes that are not valid UTF-8 is rejected with exit code 3 and writes nothing to standard output.</p>
+<p>import subprocess import sys</p>
+<p>payload = b&quot;ok \xff\xfe&quot; rejection = 3 result = subprocess.run([sys.executable, &quot;wordcount.py&quot;], input=payload, capture_output=True) print(result.stdout, result.stderr) assert result.returncode == rejection assert result.stdout == b&quot;&quot; === END AC valid-invalid-utf8 ===</p>
+<p>=== AC valid-surrogate-utf8 ===<br>Intent: Standard input containing an encoded UTF-16 surrogate, which strict UTF-8 forbids, is rejected with exit code 3 and writes nothing to standard output.</p>
+<p>import subprocess import sys</p>
+<p>payload = b&quot;ok \xed\xa0\x80&quot; rejection = 3 result = subprocess.run([sys.executable, &quot;wordcount.py&quot;], input=payload, capture_output=True) print(result.stdout, result.stderr) assert result.returncode == rejection assert result.stdout == b&quot;&quot; === END AC valid-surrogate-utf8 ===</p>
+<p>=== AC valid-argument-rejected ===<br>Intent: A command-line argument is rejected with exit code 2 and writes nothing to standard output.</p>
+<p>import subprocess import sys</p>
+<p>payload = b&quot;x&quot; rejection = 2 result = subprocess.run([sys.executable, &quot;wordcount.py&quot;, &quot;extra&quot;], input=payload, capture_output=True) print(result.stdout, result.stderr) assert result.returncode == rejection assert result.stdout == b&quot;&quot; === END AC valid-argument-rejected ===</p>
+<p>=== AC valid-help-argument ===<br>Intent: A help flag is treated as an unexpected argument, so it is rejected with exit code 2 and writes nothing to standard output.</p>
+<p>import subprocess import sys</p>
+<p>payload = b&quot;x&quot; rejection = 2 result = subprocess.run([sys.executable, &quot;wordcount.py&quot;, &quot;--help&quot;], input=payload, capture_output=True) print(result.stdout, result.stderr) assert result.returncode == rejection assert result.stdout == b&quot;&quot; === END AC valid-help-argument ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Rejections must never write to standard output.</li><li>Diagnostics go to standard error only.</li><li>Use Python 3.11 standard library only.</li></ul></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount/wordcount.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount/wordcount.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/WordCount/wordcount.py">Raw file</a></div></header>
+<article class="doc"><pre>#!/usr/bin/env python3
+&quot;&quot;&quot;Count words read from standard input.
+
+Usage: ``python3 wordcount.py`` with no arguments; the input is read from standard input.
+
+A word is a maximal run of characters that are not one of the six ASCII separators:
+space, tab, LF, CR, VT, and FF. Other Unicode whitespace (for example NBSP or U+2028)
+is part of a word.
+
+Exit codes:
+
+* ``0`` success; standard output is the decimal count and one LF.
+* ``2`` any command-line argument was given; nothing is read or written to standard output.
+* ``3`` standard input is not valid UTF-8; nothing is written to standard output.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import re
+import sys
+from typing import BinaryIO, Sequence
+
+EXIT_OK = 0
+EXIT_USAGE = 2
+EXIT_DECODE = 3
+
+_WORD = re.compile(r&quot;[^ \t\n\r\x0b\x0c]+&quot;)
+
+
+def count_words(text: str) -&gt; int:
+    &quot;&quot;&quot;Return the number of words in ``text`` using the six ASCII separators.&quot;&quot;&quot;
+    return sum(1 for _ in _WORD.finditer(text))
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    stdin: BinaryIO | None = None,
+    stdout: BinaryIO | None = None,
+    stderr: BinaryIO | None = None,
+) -&gt; int:
+    &quot;&quot;&quot;Run the word counter and return the process exit code.&quot;&quot;&quot;
+    args = list(sys.argv[1:] if argv is None else argv)
+    in_stream = sys.stdin.buffer if stdin is None else stdin
+    out_stream = sys.stdout.buffer if stdout is None else stdout
+    err_stream = sys.stderr.buffer if stderr is None else stderr
+
+    if args:
+        err_stream.write(b&quot;usage: python3 wordcount.py (reads standard input; takes no arguments)\n&quot;)
+        err_stream.flush()
+        return EXIT_USAGE
+
+    data = in_stream.read()
+    try:
+        text = data.decode(&quot;utf-8&quot;)
+    except UnicodeDecodeError as exc:
+        err_stream.write(f&quot;error: standard input is not valid UTF-8: {exc}\n&quot;.encode(&quot;utf-8&quot;))
+        err_stream.flush()
+        return EXIT_DECODE
+
+    out_stream.write(f&quot;{count_words(text)}\n&quot;.encode(&quot;ascii&quot;))
+    out_stream.flush()
+    return EXIT_OK
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount/wordcount.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount/wordcount.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/WordCount/wordcount.py">Raw file</a></div></header>
+<article class="doc"><pre>#!/usr/bin/env python3
+&quot;&quot;&quot;Count words separated by the six ASCII whitespace characters.&quot;&quot;&quot;
+
+import sys
+
+
+def main() -&gt; int:
+    if len(sys.argv) != 1:
+        print(&quot;wordcount.py accepts no arguments&quot;, file=sys.stderr)
+        return 2
+
+    try:
+        text = sys.stdin.buffer.read().decode(&quot;utf-8&quot;, errors=&quot;strict&quot;)
+    except UnicodeDecodeError:
+        print(&quot;standard input is not valid UTF-8&quot;, file=sys.stderr)
+        return 3
+
+    separators = &quot; \t\n\r\v\f&quot;
+    count = 0
+    in_word = False
+    for character in text:
+        if character in separators:
+            in_word = False
+        elif not in_word:
+            count += 1
+            in_word = True
+
+    sys.stdout.write(f&quot;{count}\n&quot;)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- wordcount.py
+- bin/test.sh
+
+SUMMARY:
+Implemented the strict UTF-8 stdin word counter with the specified ASCII separators, argument rejection, and error codes. `sh bin/test.sh` and `python3 sources/baseline.py .` both passed all 8 cases.
+
+BLOCKERS:
+- None

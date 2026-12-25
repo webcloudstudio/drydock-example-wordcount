@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/console.log</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/console.log</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../evidence/console.log">Raw file</a></div></header>
+<article class="doc"><pre class="console full">
+<span class="c34">── DRYDOCK INIT WORDCOUNT ────────────────────────────────────────────────────────── 13:12:41 ──</span>
+<span class="d">   drydock init WordCount
+</span><span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount
+<span class="d"> │ </span>  CREATED  METADATA.md
+<span class="d"> │ </span>  CREATED  QuarterDeck/console.yaml
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/.claude/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/.agents/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="c32">── DRYDOCK INIT WORDCOUNT ───────────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK IMPORT WORDCOUNT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT/RUNS/20261225.181241/SOURCES ─ 13:12:41 ──</span>
+<span class="d">   drydock import WordCount /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/sources --format markdown
+</span><span class="d"> │ </span>Source: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/sources
+<span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/blueprint/sources/
+<span class="d"> │ </span>INSTRUCTIONS.md
+<span class="d"> │ </span>baseline.py
+<span class="d"> │ </span>cases.py
+<span class="d"> │ </span>harness.py
+<span class="c32">── DRYDOCK IMPORT WORDCOUNT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT/RUNS/20261225.181241/SOURCES ─ OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK ANALYZE WORDCOUNT ─────────────────────────────────────────────────────── 13:12:41 ──</span>
+<span class="d">   drydock analyze WordCount
+</span><span class="d"> │ </span>Analyzing Blueprint: WordCount
+<span class="d"> │ </span>Running analysis...
+<span class="d"> │ </span>2026-12-25 13:12:41 EST  Calling CODEX/gpt-6-luna (analyze)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (analyze)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ANALYSIS.md   →  ANALYSIS.md
+<span class="d"> │ </span>  SEA_TRIALS.md →  SEA_TRIALS.md
+<span class="d"> │ </span>  commanders_chair  →  QuarterDeck/commanders_chair.html  (lifecycle: analyzed)
+<span class="d"> │ </span>
+<span class="d"> │ </span>Quality: ✓  Ready  (2 features · 3 stories · 0 questionnaires · 0 blockers)
+<span class="d"> │ </span>
+<span class="d"> │ </span>Next step: drydock plan WordCount
+<span class="c32">── DRYDOCK ANALYZE WORDCOUNT ───────────────────────────────────────────────────── OK   29.4s ──</span>
+
+<span class="c34">── DRYDOCK PLAN WORDCOUNT ────────────────────────────────────────────────────────── 13:13:11 ──</span>
+<span class="d">   drydock plan WordCount --override
+</span><span class="d"> │ </span>2026-12-25 13:13:11 EST  Calling CODEX/gpt-6-luna (plan · topology)...
+<span class="d"> │ </span>[output] artifacts repaired: DECISIONS.json: completed final `=== END ARTIFACT` as `=== END ARTIFACT ===`
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (plan · topology)  rc=0
+<span class="d"> │ </span>2026-12-25 13:13:27 EST  Calling CODEX/gpt-6-luna (plan · declaration repair)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (plan · declaration repair)  rc=0
+<span class="d"> │ </span>2026-12-25 13:13:38 EST  Calling CODEX/gpt-6-luna (plan · declaration repair)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (plan · declaration repair)  rc=0
+<span class="d"> │ </span><span class="c34">Plan: STAGE 1 · TOPOLOGY | Blueprints 0 / 2 | Topology accepted
+</span><span class="d c34"> │ </span>[plan] blueprint prompt: 28,220 estimated tokens (target 50,000)
+<span class="d"> │ </span>2026-12-25 13:13:48 EST  Calling CODEX/gpt-6-luna (plan · blueprint batch 1)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (plan · blueprint batch 1)  rc=0
+<span class="d"> │ </span><span class="c34">Plan: STAGE 2 · BLUEPRINT BATCH 1 | Blueprints 2 / 2 | Accepted 2 Blueprint(s)
+</span><span class="d c34"> │ </span><span class="c34">Plan: STAGE 3 · MANIFEST | Blueprints 2 / 2 | Manifest validated and serialized
+</span><span class="d c34"> │ </span>2026-12-25 13:14:03 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+<span class="d"> │ </span>2026-12-25 13:14:11 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+<span class="d"> │ </span>2026-12-25 13:14:14 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+<span class="d"> │ </span>2026-12-25 13:14:17 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>Mode: OVERWRITE (Blueprint specs regenerated from analysis)
+<span class="d"> │ </span>Provider: codex / gpt-6-luna
+<span class="d"> │ </span>Graph: 0 features, 2 stories, 0 spikes, 0 acceptance gates
+<span class="d"> │ </span>Warnings: 3
+<span class="d"> │ </span>Outcome: updated
+<span class="d"> │ </span>Execution: 20261225.181311.394Z-e133379e
+<span class="d"> │ </span>Elapsed: 1 minute 8 seconds
+<span class="d"> │ </span>Review: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/QuarterDeck
+<span class="d"> │ </span>
+<span class="d"> │ </span>Planning warnings:
+<span class="d"> │ </span>  - word_count: is the first user of stack file &#x27;python.md&#x27; but is a service story; the story that stands a stack up is foundational, or an edge to the founding story is missing
+<span class="d"> │ </span>  - FEATURE-AutomatedTests.md [automated-test-command] uses undeclared executable=sh; no per-criterion Requires declaration; project selection in Rigging or TECHNOLOGY_STACK.md is separate
+<span class="d"> │ </span>  - word_count: covers 3 analyzed stories (IV-001, IV-002, WC-001); confirm they are one behavior, or decompose the story
+<span class="c32">── DRYDOCK PLAN WORDCOUNT ────────────────────────────────────────────────────── OK   1m 8.7s ──</span>
+
+<span class="c34">── DRYDOCK PLAN VERIFY WORDCOUNT ─────────────────────────────────────────────────── 13:14:19 ──</span>
+<span class="d">   drydock plan verify WordCount
+</span><span class="d"> │ </span>plan verify: WordCount
+<span class="d"> │ </span>  2 acceptance criteria in 2 files: every one can run
+<span class="c32">── DRYDOCK PLAN VERIFY WORDCOUNT ────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS WORDCOUNT ────────────────────────────────────────────────── 13:14:20 ──</span>
+<span class="d">   drydock build status WordCount
+</span><span class="d"> │ </span>  <span class="d">· pending</span> story  Count words from UTF-8 standard input using the specified ASCII separators.  [word_count]  &lt;- next
+<span class="d"> │ </span>  <span class="d">· pending</span> story  Provide the POSIX automated test command for the project.  [automated_tests]
+<span class="d"> │ </span>Steps: 2 total — 0 done, 0 built (await verify), 0 in review, 2 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: block-1
+<span class="c32">── DRYDOCK BUILD STATUS WORDCOUNT ───────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS WORDCOUNT ──────────────────────────────────────────────────────── 13:14:20 ──</span>
+<span class="d">   drydock status WordCount --ready
+</span><span class="d"> │ </span>READY TO BUILD: WordCount  (frontier: block-1)
+<span class="c32">── DRYDOCK STATUS WORDCOUNT ─────────────────────────────────────────── READY TO BUILD   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD WORDCOUNT ───────────────────────────────────────────────────────── 13:14:20 ──</span>
+<span class="d">   drydock build WordCount --override --repair-attempts 6
+</span><span class="d"> │ </span>Build: WordCount
+<span class="d"> │ </span>scope: entire project
+<span class="d"> │ </span>frontier: word_count
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-1  name=&quot;Block 1 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=word_count  &quot;Count words from UTF-8 standard input using the specified ASCII separators.&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261225.181422.070Z-e62a25fd
+<span class="d"> │ </span>    status  1/1 checks passed
+<span class="d"> │ </span>      story=word_count  1/1 checks passed
+<span class="d"> │ </span>        check=553d61f4-ce03-5b40-8f09-cbba5f596cae  PASS  cases=8/8 passed
+<span class="d"> │ </span>      Case counts are per check; scopes may overlap and are not additive.
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=word_count  state=closed/implemented  execution=20261225.181422.070Z-e62a25fd  elapsed=23.6s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=automated_tests  state=closed/implemented  elapsed=0.9s
+<span class="d"> │ </span>cleanup: removed 1 temporary build working copy
+<span class="d"> │ </span>
+<span class="d"> │ </span>result: 2 built, 0 failed, 0 unchanged
+<span class="d"> │ </span>elapsed: 25 seconds
+<span class="d"> │ </span>time: agent 22s (1 calls) · checks 3s (7 runs, 7 checks) · other 1s
+<span class="c32">── DRYDOCK BUILD WORDCOUNT ─────────────────────────────────────────────────────── OK   25.3s ──</span>
+
+<span class="c34">── DRYDOCK STATUS WORDCOUNT [2] ──────────────────────────────────────────────────── 13:14:45 ──</span>
+<span class="d">   drydock status WordCount --ready
+</span><span class="d"> │ </span>NOT READY: WordCount  (no buildable frontier)
+<span class="c32">── DRYDOCK STATUS WORDCOUNT [2] ──────────────────────────────────────────── NOT READY   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS WORDCOUNT [3] ──────────────────────────────────────────────────── 13:14:45 ──</span>
+<span class="d">   drydock status WordCount --check
+</span><span class="d"> │ </span>INCOMPLETE: WordCount  (2 closed/implemented)
+<span class="c32">── DRYDOCK STATUS WORDCOUNT [3] ─────────────────────────────────────────── INCOMPLETE   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS WORDCOUNT [2] ────────────────────────────────────────────── 13:14:46 ──</span>
+<span class="d">   drydock build status WordCount
+</span><span class="d"> │ </span>Block: Build Block 1 · Service  [block-1]   — <span class="c32">✓ built</span> story Count words from UTF-8 standard input using the specified ASCII separators.  [word_count] — complete
+<span class="d"> │ </span>Block: Build Block 2 · Service  [block-2]   — <span class="c32">✓ built</span> story Provide the POSIX automated test command for the project.  [automated_tests] — complete
+<span class="d"> │ </span>Steps: 2 total — 0 done, 2 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: (none)
+<span class="c32">── DRYDOCK BUILD STATUS WORDCOUNT [2] ───────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── PYTHON3 SOURCES/BASELINE.PY . ─────────────────────────────────────────────────── 13:14:46 ──</span>
+<span class="d">   python3 sources/baseline.py .
+</span><span class="d"> │ </span>PASS B01
+<span class="d"> │ </span>PASS B02
+<span class="d"> │ </span>PASS B03
+<span class="d"> │ </span>PASS B04
+<span class="d"> │ </span>PASS B05
+<span class="d"> │ </span>PASS B06
+<span class="d"> │ </span>PASS B07
+<span class="d"> │ </span>PASS B08
+<span class="d"> │ </span>8 passed, 0 failed
+<span class="c32">── PYTHON3 SOURCES/BASELINE.PY . ────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE AC WORDCOUNT ────────────────────────────────────────────────────── 13:14:46 ──</span>
+<span class="d">   drydock score ac WordCount
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Acceptance verification: WordCount  (2026-12-25T18:14:46+00:00)
+<span class="d"> │ </span>  PASS 1   FAIL 0   UNVERIFIED 0   PREPASSED 1   (2 AC)
+<span class="d"> │ </span>  Recorded passing commit d6848355b65d for Refit
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ✓ PASS        553d61f4-ce03-5b40-8f09-cbba5f596cae  word_count       FEATURE-WordCount.md
+<span class="d"> │ </span>  ~ PREPASSED   271501c1-362d-5670-9209-7f1cab74bc3a  automated_tests  FEATURE-AutomatedTests.md
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   271501c1-362d-5670-9209-7f1cab74bc3a
+<span class="d"> │ </span>        intent: The POSIX test command runs the project&#x27;s automated tests successfully.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Run `drydock score ac WordCount --full` for untruncated output per failure.
+<span class="d"> │ </span>
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Proof coverage: 1 of 2 criteria are proof — green here, and observed red before the work that turned them green.
+<span class="d"> │ </span>    1 are not. Each names a story whose acceptance did not test it.
+<span class="d"> │ </span>
+<span class="d"> │ </span>    PREPASSED  271501c1-362d-5670-9209-7f1cab74bc3a  automated_tests  FEATURE-AutomatedTests.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>
+<span class="d"> │ </span>Soundings: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/SOUNDINGS.md
+<span class="c32">── DRYDOCK SCORE AC WORDCOUNT ───────────────────────────────────────────────────── OK   0.6s ──</span>
+
+<span class="c34">── DRYDOCK SCORE BUILD WORDCOUNT ─────────────────────────────────────────────────── 13:14:47 ──</span>
+<span class="d">   drydock score build WordCount
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Build report: WordCount
+<span class="d"> │ </span>  evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/evidence
+<span class="d"> │ </span>  usage:    /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/logs/llm.jsonl
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blueprint acceptance (last `score ac`): PASS 1  FAIL 0  UNVERIFIED 0  PREPASSED 1  (2 AC)
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Block                Build AC  Calls   Cached  Uncached    Hit  Output  Time
+<span class="d"> │ </span>  ────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  ✓ Block 2 · Service       1/1      1        0         0      —       0    0s
+<span class="d"> │ </span>  ✓ Block 1 · Service       1/1      1  107,290    22,920  82.4%     926   21s
+<span class="d"> │ </span>  ────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  TOTAL                     2/2      2  107,290    22,920  82.4%     926   21s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blocks: 2/2 verified · 2 on first call · 0 repaired
+<span class="d"> │ </span>  Model:  gpt-6-luna
+<span class="d"> │ </span>  Tokens: 107,290 cached · 22,920 uncached · 926 out
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Note: 1 execution(s) have no usage record; their tokens read as zero.
+<span class="d"> │ </span>
+<span class="c32">── DRYDOCK SCORE BUILD WORDCOUNT ────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE RELEASE WORDCOUNT ───────────────────────────────────────────────── 13:14:47 ──</span>
+<span class="d">   drydock score release WordCount
+</span><span class="d"> │ </span>2026-12-25 13:14:47 EST  Calling CODEX/gpt-6-luna (score release)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (score release)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>WordCount: PASSED — 2 of 2
+<span class="d"> │ </span>
+<span class="d"> │ </span>  st-001  MET       [&quot;python3&quot;, &quot;sources/baseline.py&quot;, &quot;.&quot;] exited 0; python3 sources/baseline.py . exited 0; Output: PASS B01 through PASS B08; 8 passed, 0 failed
+<span class="d"> │ </span>  st-002  MET       [&quot;sh&quot;, &quot;bin/test.sh&quot;] exited 0; sh bin/test.sh exited 0; Output: PASS B01 through PASS B08; 8 passed, 0 failed
+<span class="d"> │ </span>
+<span class="d"> │ </span>Scorecard: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/SCORECARD.md
+<span class="d"> │ </span>Evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/evidence/score-release.json
+<span class="c32">── DRYDOCK SCORE RELEASE WORDCOUNT ──────────────────────────────────────────────── OK   8.2s ──</span>
+
+<span class="c32">╭─ UAT PASSED: WordCount ───────────────────────────────────╮</span>
+<span class="c32">│ Run: 20261225.181241 | Execution: PASS | Acceptance: PASS │</span>
+<span class="c32">│ Verdict: expected PASSED, observed PASSED                 │</span>
+<span class="c32">╰───────────────────────────────────────────────────────────╯</span>
+</pre></article>
+</main>
+</body>
+</html>

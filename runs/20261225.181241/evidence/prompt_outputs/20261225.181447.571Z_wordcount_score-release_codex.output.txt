@@ -1,0 +1,23 @@
+{
+  "criteria": [
+    {
+      "id": "st-001",
+      "verdict": "MET",
+      "rationale": "The supplied baseline command exited 0 and reported all eight word count, UTF-8, and argument checks passing.",
+      "evidence": [
+        "python3 sources/baseline.py . exited 0",
+        "Output: PASS B01 through PASS B08; 8 passed, 0 failed"
+      ]
+    },
+    {
+      "id": "st-002",
+      "verdict": "MET",
+      "rationale": "The supplied POSIX test command exited zero and reported all eight automated checks passing.",
+      "evidence": [
+        "sh bin/test.sh exited 0",
+        "Output: PASS B01 through PASS B08; 8 passed, 0 failed"
+      ]
+    }
+  ],
+  "improvements": []
+}

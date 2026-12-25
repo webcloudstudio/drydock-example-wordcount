@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261225.181338.303Z_wordcount_plan_codex.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261225.181338.303Z_wordcount_plan_codex.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261225.181338.303Z_wordcount_plan_codex.prompt.md">Raw file</a></div></header>
+<article class="doc"><p>&lt;pblock label=&quot;Plan topology repair&quot; kind=&quot;repair&quot;&gt;</p>
+<h1>Plan Topology Repair</h1>
+<p>Drydock rejected this TOPOLOGY.md declaration. Repair only the deterministic defects reported below. Preserve every story ID, implements assignment, and story field the defects do not require you to change. Dependencies must name exact story IDs declared in this topology.</p>
+<p>Emit each artifact below in exactly this form, and emit no other text:</p>
+<p>=== BEGIN ARTIFACT &lt;FILENAME&gt; === &lt;the complete file body&gt; === END ARTIFACT ===</p>
+<p>The filename appears once, in the opening delimiter. The closing delimiter is the constant token above and never carries a name. Before sending, count opening and closing artifact lines: the counts must match. Finish every body before writing its complete closing line; reserve room for it. The final nonblank line of the response is exactly &#x27;=== END ARTIFACT ===&#x27;, including all trailing equals signs.</p>
+<p>Emit exactly one such block for each of: TOPOLOGY.md.</p>
+<p>Repair pass: 2</p>
+<p>Deterministic validation defect: analyzed stories are not delivered by any Manifest story: WC-001 — name each analyzed Story ID in the covers: field of the story that delivers it. A foundational story and the story implementing DATABASE.md own no analyzed story; their covers: is dropped, so name the Feature or Screen instead</p>
+<p>Original TOPOLOGY.md, in the same form your reply must use: === BEGIN ARTIFACT TOPOLOGY.md ===</p>
+<h2>Declarations</h2>
+<h2>story word_count</h2>
+<p>summary:      Count words from UTF-8 standard input using the specified ASCII separators. type:         service kind:         capability phase:        1 implements:   FEATURE-WordCount.md covers:       IV-001, IV-002 accepts:      st-001 context:      sources/cases.py, sources/harness.py context_roles: | sources/cases.py: normative specification and conformance test suite sources/harness.py: conformance harness stack:        python.md, common.md provides:     python3 wordcount.py instructions: | Implement the root <code>wordcount.py</code> CLI. Read standard input as bytes and decode it as strict UTF-8. Count maximal nonempty runs separated only by ASCII space, tab, LF, CR, vertical tab, and form feed; all other characters, including nonbreaking space, belong to words. Write the decimal count followed by one LF. Return exit 0 with empty stderr on success.</p>
+<p>Reject any command-line argument before reading or processing standard input, with exit code 2 and empty stdout. Reject invalid UTF-8 with exit code 3 and empty stdout. Send diagnostics to stderr.</p>
+<p>Preserve the supplied B01–B08 cases as the authoritative CLI conformance corpus. This is the completed behavior story and terminal suite gate. acceptance:   yes depends: state:        pending</p>
+<h2>story automated_tests</h2>
+<p>summary:      Provide the POSIX automated test command for the project. type:         service kind:         test harness phase:        1 implements:   FEATURE-AutomatedTests.md accepts:      st-002 stack:        python.md, common.md provides:     sh bin/test.sh instructions: | Provide a POSIX <code>bin/test.sh</code> that runs the project automated tests and exits zero when they pass. Keep the test command within the Python 3.11 standard-library-only project constraints. acceptance:   yes depends: state:        pending === END ARTIFACT === &lt;/pblock&gt;</p></article>
+</main>
+</body>
+</html>

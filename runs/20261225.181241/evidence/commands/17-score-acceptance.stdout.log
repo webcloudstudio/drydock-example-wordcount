@@ -1,0 +1,24 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Acceptance verification: WordCount  (2026-12-25T18:14:46+00:00)
+  PASS 1   FAIL 0   UNVERIFIED 0   PREPASSED 1   (2 AC)
+  Recorded passing commit d6848355b65d for Refit
+
+  ✓ PASS        553d61f4-ce03-5b40-8f09-cbba5f596cae  word_count       FEATURE-WordCount.md
+  ~ PREPASSED   271501c1-362d-5670-9209-7f1cab74bc3a  automated_tests  FEATURE-AutomatedTests.md
+
+  ~ PREPASSED   271501c1-362d-5670-9209-7f1cab74bc3a
+        intent: The POSIX test command runs the project's automated tests successfully.
+        green at this block's baseline too, before its code existed — confirm the criterion exercises the story's work
+
+  Run `drydock score ac WordCount --full` for untruncated output per failure.
+
+
+  Proof coverage: 1 of 2 criteria are proof — green here, and observed red before the work that turned them green.
+    1 are not. Each names a story whose acceptance did not test it.
+
+    PREPASSED  271501c1-362d-5670-9209-7f1cab74bc3a  automated_tests  FEATURE-AutomatedTests.md
+               green before its block built
+
+Soundings: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/SOUNDINGS.md
+Target - committed project workspace git store

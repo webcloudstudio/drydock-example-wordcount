@@ -1,0 +1,24 @@
+<requirement name="single-python-program" stories="word_count">
+Implement a single Python 3.11 standard-library program, `wordcount.py`, at the application root.
+</requirement>
+<requirement name="reject-command-line-arguments" stories="word_count">
+Reject any command-line argument with exit code 2 and empty standard output.
+</requirement>
+<requirement name="strict-utf8-input" stories="word_count">
+Read standard input as strict UTF-8. Reject invalid input with exit code 3 and empty standard output.
+</requirement>
+<requirement name="count-ascii-separated-runs" stories="word_count">
+Count maximal nonempty runs of characters separated by ASCII space, tab, LF, CR, vertical tab
+  or form feed. Only those six characters separate words. A nonbreaking space belongs to a word.
+</requirement>
+<requirement name="write-count-and-handle-errors" stories="word_count">
+Write the decimal count followed by one LF and exit 0. Standard error is empty on success.
+  Send any diagnostics to standard error.
+</requirement>
+<requirement name="empty-and-separator-only-input" stories="word_count">
+Empty input and separator-only input both yield 0. The text `café naïve ☕` yields 3.
+</requirement>
+<requirement name="final-newline-does-not-change-count" stories="word_count">
+A final newline does not change the count.
+</requirement>
+<unattached story="automated_tests"/>

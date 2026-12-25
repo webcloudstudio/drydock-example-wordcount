@@ -1,0 +1,48 @@
+[
+  {
+    "id": "Q-001",
+    "type": "choice",
+    "severity": "low",
+    "origin": "plan",
+    "blueprint": "FEATURE-WordCount.md",
+    "story": "word_count",
+    "status": "recommended",
+    "archived": false,
+    "title": "Invalid input and argument rejection diagnostics",
+    "description": "The source requires diagnostics to standard error but does not prescribe their wording.",
+    "options": [
+      {
+        "value": "brief-diagnostic",
+        "label": "Write a concise diagnostic to standard error"
+      },
+      {
+        "value": "silent",
+        "label": "Write no diagnostic"
+      }
+    ],
+    "system_choice": "brief-diagnostic"
+  },
+  {
+    "id": "Q-002",
+    "type": "choice",
+    "severity": "low",
+    "origin": "plan",
+    "blueprint": "FEATURE-WordCount.md",
+    "story": "word_count",
+    "status": "recommended",
+    "archived": false,
+    "title": "Unspecified response channel for failures",
+    "description": "The source specifies failure exit codes and empty stdout, and requests diagnostics on stderr, without explicitly requiring empty stderr for every failure.",
+    "options": [
+      {
+        "value": "stderr-diagnostic",
+        "label": "Send a concise diagnostic to stderr"
+      },
+      {
+        "value": "empty-stderr",
+        "label": "Leave stderr empty"
+      }
+    ],
+    "system_choice": "stderr-diagnostic"
+  }
+]

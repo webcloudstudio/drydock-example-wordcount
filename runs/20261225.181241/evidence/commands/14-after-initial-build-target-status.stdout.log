@@ -1,0 +1,29 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount
+  Name            drydock WordCount UAT Case
+  Description     Drydock uat - WordCount builds a Python command-line word counter from a native Drydock brief. Eight
+                  cases check exact output and exit codes for UTF-8 input, the six ASCII separators, invalid bytes and…
+  Phase           Loop
+  State           2 closed/implemented
+  Build evidence  Build a932b78c-2d25-4a20-bd4c-c93322e3c7c5: passing=d6848355b65d96c47a104f40bcc87775808cd486 applied=2 superseded=0 workspace=/home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/build/WordCount
+  Build evidence  Criteria: terminal=0; executions=2
+  Build evidence  Measurement: 5 criterion runs; unknown=0; coverage is a lower bound
+  Build evidence  Coverage dimensions: child_processes=partial, file_writes=partial, native=unavailable, python=observed, services=unknown, threads=observed
+  Build evidence  Core a58fd934-cf87-4112-a8f0-50ed0afa01db: active measured radius=114; build=a932b78c-2d25-4a20-bd4c-c93322e3c7c5
+  Build evidence  Core ffe9e8a8-e3b3-431b-99cf-6c3068f2536b: active measured radius=110; build=a932b78c-2d25-4a20-bd4c-c93322e3c7c5
+  Metadata        built · complete
+  Sources         4 imported · 2 authored blueprint files
+  Analysis        Ready · 3 stories · 0 questions · 0 blockers
+  Blueprint       ✗  1 errors · 0 warnings
+    ✗  Required files: ARCHITECTURE.md is missing
+  Plan            2 closed/implemented
+  Frontier        (none)
+  Workflow        5 steps
+                  Initialize         complete at 2026-12-25T18:12:41.722+00:00
+                  Import             complete at 2026-12-25T18:12:41.835+00:00
+                  Analyze            complete at 2026-12-25T18:13:11.229+00:00
+                  Plan               complete at 2026-12-25T18:14:19.924+00:00
+                  Build              complete at 2026-12-25T18:14:45.782+00:00
+  Next step       drydock refit WordCount BOTH <Scope> <Change>

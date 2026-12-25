@@ -1,0 +1,74 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "ffe9e8a8-e3b3-431b-99cf-6c3068f2536b",
+        "core_id": "ffe9e8a8-e3b3-431b-99cf-6c3068f2536b",
+        "criteria": [
+          {
+            "criterion_id": "271501c1-362d-5670-9209-7f1cab74bc3a",
+            "local_id": "automated-test-command",
+            "revision_sha256": "2348b8c76cc8c05f9e8120562034b9042a08c67d205b9e9f31176167255f53fe"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "619c1f86-ac0e-49a5-9884-1e2e378732e0:0",
+        "operation_id": "619c1f86-ac0e-49a5-9884-1e2e378732e0",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-AutomatedTests.md",
+        "source_sha256": "8adf1788f5e0289d488074f2a42c18bf4de242163e38f5fd55f10988c4f724ca"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "a58fd934-cf87-4112-a8f0-50ed0afa01db",
+        "core_id": "a58fd934-cf87-4112-a8f0-50ed0afa01db",
+        "criteria": [
+          {
+            "criterion_id": "553d61f4-ce03-5b40-8f09-cbba5f596cae",
+            "local_id": "wordcount-cli-conformance",
+            "revision_sha256": "b3b0ea6c180e3b61ca0f3ad32e69202ea46dca5f95f5c2f5a7b4c5c480b9108e"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "619c1f86-ac0e-49a5-9884-1e2e378732e0:1",
+        "operation_id": "619c1f86-ac0e-49a5-9884-1e2e378732e0",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/FEATURE-WordCount.md",
+        "source_sha256": "763226c425b5bb2bea50279ef5689afc27a64c30bdaa2f9613d1f88aa3e39226"
+      }
+    }
+  ],
+  "expected_head": "260e4fb0fa98d0f447b5f19372970e80a5148fe2",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "619c1f86-ac0e-49a5-9884-1e2e378732e0",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "4d4495da9788817b2312d169db36b6a14987b079",
+  "writes": {
+    "blueprint/FEATURE-AutomatedTests.md": {
+      "post_sha256": "a0be38648458fe92e94b8cabf117423c2cac1fbc370ef60097670e3147ac6347",
+      "pre_sha256": "8adf1788f5e0289d488074f2a42c18bf4de242163e38f5fd55f10988c4f724ca"
+    },
+    "blueprint/FEATURE-WordCount.md": {
+      "post_sha256": "83cf43e19d6d38220b9ea481a6653d741437ba0666c0b9ebb316483968bc6676",
+      "pre_sha256": "763226c425b5bb2bea50279ef5689afc27a64c30bdaa2f9613d1f88aa3e39226"
+    }
+  }
+}

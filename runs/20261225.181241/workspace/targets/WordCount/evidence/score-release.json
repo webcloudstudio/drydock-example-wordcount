@@ -1,0 +1,82 @@
+{
+  "schema_version": 5,
+  "recorded_at": "2026-12-25T18:14:55+00:00",
+  "target": "WordCount",
+  "verdict": "PASSED",
+  "verdict_line": "WordCount: PASSED \u2014 2 of 2",
+  "statement": "WordCount: PASSED \u2014 2 of 2\n\n  st-001  MET       [\"python3\", \"sources/baseline.py\", \".\"] exited 0; python3 sources/baseline.py . exited 0; Output: PASS B01 through PASS B08; 8 passed, 0 failed\n  st-002  MET       [\"sh\", \"bin/test.sh\"] exited 0; sh bin/test.sh exited 0; Output: PASS B01 through PASS B08; 8 passed, 0 failed",
+  "complete": true,
+  "governed_gate": {
+    "name": "full",
+    "outcome": "PASS",
+    "argv": [
+      "python3",
+      "sources/baseline.py",
+      "."
+    ],
+    "return_code": 0,
+    "duration_ms": 103,
+    "detail": "",
+    "timed_out": false,
+    "build_identity": "10cfef81089e973b",
+    "stdout": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed\n",
+    "stderr": ""
+  },
+  "criteria": [
+    {
+      "criterion_id": "st-001",
+      "verdict": "MET",
+      "rationale": "The supplied baseline command exited 0 and reported all eight word count, UTF-8, and argument checks passing.",
+      "evidence": [
+        "[\"python3\", \"sources/baseline.py\", \".\"] exited 0",
+        "python3 sources/baseline.py . exited 0",
+        "Output: PASS B01 through PASS B08; 8 passed, 0 failed"
+      ]
+    },
+    {
+      "criterion_id": "st-002",
+      "verdict": "MET",
+      "rationale": "The supplied POSIX test command exited zero and reported all eight automated checks passing.",
+      "evidence": [
+        "[\"sh\", \"bin/test.sh\"] exited 0",
+        "sh bin/test.sh exited 0",
+        "Output: PASS B01 through PASS B08; 8 passed, 0 failed"
+      ]
+    }
+  ],
+  "guardrail_ids": [],
+  "observations": [
+    {
+      "criterion_id": "st-001",
+      "kind": "command",
+      "source": "[\"python3\", \"sources/baseline.py\", \".\"]",
+      "return_code": 0,
+      "pinned": "MET",
+      "detail": "[\"python3\", \"sources/baseline.py\", \".\"] exited 0",
+      "output": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed"
+    },
+    {
+      "criterion_id": "st-002",
+      "kind": "command",
+      "source": "[\"sh\", \"bin/test.sh\"]",
+      "return_code": 0,
+      "pinned": "MET",
+      "detail": "[\"sh\", \"bin/test.sh\"] exited 0",
+      "output": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed"
+    }
+  ],
+  "blockers": [],
+  "attestations": [],
+  "kit_faults": [],
+  "warnings": [],
+  "improvements": [],
+  "identities": {
+    "code": "d6848355b65d96c47a104f40bcc87775808cd486",
+    "sea_trials": "4afbf1e1cb46a9ad6f95ee44f9641187386ff960dd50f022e0d7d962821bd3c6",
+    "blueprint": {
+      "FEATURE-AutomatedTests.md": "a0be38648458fe92e94b8cabf117423c2cac1fbc370ef60097670e3147ac6347",
+      "FEATURE-WordCount.md": "83cf43e19d6d38220b9ea481a6653d741437ba0666c0b9ebb316483968bc6676"
+    }
+  },
+  "execution_id": "20261225.181447.571Z-a3a61651"
+}

@@ -1,0 +1,48 @@
+=== BEGIN ARTIFACT TOPOLOGY.md ===
+## Declarations
+
+## story word_count
+summary:      Count words from UTF-8 standard input using the specified ASCII separators.
+type:         service
+kind:         capability
+phase:        1
+implements:   FEATURE-WordCount.md
+covers:       IV-001, IV-002
+accepts:      st-001
+context:      sources/cases.py, sources/harness.py
+context_roles: |
+  sources/cases.py: normative specification and conformance test suite
+  sources/harness.py: conformance harness
+stack:        python.md, common.md
+provides:     python3 wordcount.py
+instructions: |
+  Implement the root `wordcount.py` CLI. Read standard input as bytes and decode it as strict UTF-8.
+  Count maximal nonempty runs separated only by ASCII space, tab, LF, CR, vertical tab, and form feed;
+  all other characters, including nonbreaking space, belong to words. Write the decimal count followed
+  by one LF. Return exit 0 with empty stderr on success.
+
+  Reject any command-line argument before reading or processing standard input, with exit code 2 and
+  empty stdout. Reject invalid UTF-8 with exit code 3 and empty stdout. Send diagnostics to stderr.
+
+  Preserve the supplied B01–B08 cases as the authoritative CLI conformance corpus. This is the
+  completed behavior story and terminal suite gate.
+acceptance:   yes
+depends:
+state:        pending
+
+## story automated_tests
+summary:      Provide the POSIX automated test command for the project.
+type:         service
+kind:         test harness
+phase:        1
+implements:   FEATURE-AutomatedTests.md
+accepts:      st-002
+stack:        python.md, common.md
+provides:     sh bin/test.sh
+instructions: |
+  Provide a POSIX `bin/test.sh` that runs the project automated tests and exits zero when they pass.
+  Keep the test command within the Python 3.11 standard-library-only project constraints.
+acceptance:   yes
+depends:
+state:        pending
+=== END ARTIFACT ===

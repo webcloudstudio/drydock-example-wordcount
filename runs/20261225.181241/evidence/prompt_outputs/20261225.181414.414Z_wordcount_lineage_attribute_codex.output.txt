@@ -1,0 +1,4 @@
+<requirement name="count-words-from-stdin" stories="word_count">
+Count words from UTF-8 standard input using the specified ASCII separators.
+</requirement>
+<unattached story="automated_tests"/>

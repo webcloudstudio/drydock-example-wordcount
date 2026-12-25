@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompts/20261225.181417.410Z_wordcount_lineage_attribute_codex.prompt.md</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompts/20261225.181417.410Z_wordcount_lineage_attribute_codex.prompt.md</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompts/20261225.181417.410Z_wordcount_lineage_attribute_codex.prompt.md">Raw file</a></div></header>
+<article class="doc"><h1>Attribute Stories to Source Requirements</h1>
+<p>You are the lineage attribution agent. You are given one imported source file and the complete list of stories that already exist for this Target. Identify the distinct requirements the source states, and for each one name the stories that implement it.</p>
+<p>This is a matching task against a closed set. Every story you may name is listed in <code>&lt;stories&gt;</code>. You are not decomposing work, proposing new stories, or judging whether the existing stories are correct.</p>
+<h2>Method</h2>
+<ol><li>Read the source and identify each distinct requirement it states. A requirement is a thing the</li></ol>
+<p>system must do, at whatever granularity the author wrote it. One sentence may state one requirement that several stories implement — for example &quot;add a table and show it on screen&quot; is one requirement implemented by a schema story, a route story, and a view story. Do not split a requirement to make the mapping tidier, and do not merge two requirements that a reader would act on separately.</p>
+<ol><li>Give each requirement a short kebab-case name that describes it. The name is an identifier, not</li></ol>
+<p>a summary: <code>mark-book-read</code>, not <code>the-reader-can-mark-a-book-as-read</code>.</p>
+<ol><li>For each requirement, list every story that implements any part of it. A story may implement</li></ol>
+<p>more than one requirement; a requirement may need more than one story.</p>
+<ol><li>List any story that implements no requirement in the source as <code>&lt;unattached&gt;</code>. This is expected</li></ol>
+<p>and correct for foundational work — application scaffolding, configuration, shared UI framing, test harnesses — that the author never asked for by name. Do not force such a story onto an unrelated requirement.</p>
+<h2>Rules</h2>
+<ul><li>Copy story ids byte-for-byte from <code>&lt;stories&gt;</code>, preserving underscores, hyphens, and case; never invent or normalize one.</li><li>Every story appears in one or more requirement <code>stories</code> attributes, or once as <code>&lt;unattached&gt;</code>, never both.</li><li>Quote the requirement text verbatim from the source in the tag body. Do not paraphrase it.</li><li>Emit nothing but the tags below. No preamble, no commentary, no explanation.</li></ul>
+<h2>Output</h2>
+<pre><code>&lt;requirement name=&quot;add-remove-books&quot; stories=&quot;add-book,remove-book,database&quot;&gt;
+The reader can add a book with a title and author, view the books in the order added, and remove a book.
+&lt;/requirement&gt;
+&lt;requirement name=&quot;reject-empty-fields&quot; stories=&quot;validate-book&quot;&gt;
+An empty title or author is rejected with a clear error message.
+&lt;/requirement&gt;
+&lt;unattached story=&quot;architecture&quot;/&gt;
+&lt;unattached story=&quot;ui-general&quot;/&gt;</code></pre>
+<h1>Attribution job</h1>
+<p>&lt;source name=&quot;harness.py&quot;&gt; &quot;&quot;&quot;Black-box CLI oracle harness for a Drydock UAT kit. Hand-authored.</p>
+<p>Each kit carries its own copy of this file; no kit imports from a sibling at execution time.</p>
+<p>Entry points (<code>baseline.py</code> / <code>delta.py</code>) call :func:<code>main</code> with a suite function that registers cases on an :class:<code>Oracle</code>. Grader exit codes:</p>
+<ul><li><code>0</code> every case passed (or, with <code>--against-baseline</code>, the delta failed for its intended</li></ul>
+<p>reason while every preserved case passed);</p>
+<ul><li><code>1</code> at least one case failed;</li><li><code>2</code> usage error, or the application entry point is absent. An absent or unrunnable</li></ul>
+<p>application is never a pass and never satisfies <code>--against-baseline</code>.</p>
+<p>Case kinds steer <code>--against-baseline</code>: every <code>new</code> case must produce the specified baseline rejection, every <code>preserve</code> case must pass, and <code>neutral</code> cases are ignored. &quot;&quot;&quot;</p>
+<p>from <strong>future</strong> import annotations</p>
+<p>import os import shutil import subprocess import sys import tempfile from pathlib import Path</p>
+<p>TIMEOUT_SECONDS = 30 #: new: must fail on the baseline; preserve: must pass on it; neutral: either (not discriminating) NEW, PRESERVE, NEUTRAL = &quot;new&quot;, &quot;preserve&quot;, &quot;neutral&quot;</p>
+<p>class AppMissing(Exception): pass</p>
+<p>class Oracle: def <strong>init</strong>(self, app_dir: Path, entry: str, *, listing: bool = False, against_baseline: bool = False, rejection_codes: tuple[int, ...] = ()) -&gt; None: self.app = Path(app_dir).resolve() self.entry = self.app / entry self.listing = listing self.against_baseline = against_baseline self.rejection_codes = rejection_codes if not listing and not self.entry.is_file(): raise AppMissing(f&quot;application entry point not found: {self.entry}&quot;) venv = self.app / &quot;.venv&quot; / (&quot;Scripts/python.exe&quot; if os.name == &quot;nt&quot; else &quot;bin/python&quot;) self.python = str(venv) if venv.is_file() else sys.executable self.results: list[tuple[str, str, bool]] = [] self._work = Path(tempfile.mkdtemp(prefix=&quot;ddk-oracle-&quot;))</p>
+<p>def close(self) -&gt; None: shutil.rmtree(self._work, ignore_errors=True)</p>
+<p>def scratch(self, name: str) -&gt; Path: path = self._work / name path.mkdir(parents=True, exist_ok=False) return path</p>
+<p>def run(self, args, *, cwd: Path, stdin: bytes = b&quot;&quot;, env: dict | None = None): full_env = {**os.environ, &quot;PYTHONIOENCODING&quot;: &quot;utf-8&quot;, **(env or {})} full_env.pop(&quot;PYTHONPATH&quot;, None) try: return subprocess.run( [self.python, str(self.entry), *map(str, args)], input=stdin, capture_output=True, cwd=cwd, env=full_env, timeout=TIMEOUT_SECONDS, ) except subprocess.TimeoutExpired as exc: return subprocess.CompletedProcess(exc.cmd, -9, exc.stdout or b&quot;&quot;, b&quot;TIMEOUT&quot;)</p>
+<p>def record(self, case_id: str, ok: bool, detail: str, *, kind: str = NEW) -&gt; None: self.results.append((case_id, kind, ok)) print(f&quot;{&#x27;PASS&#x27; if ok else &#x27;FAIL&#x27;} {case_id}{&#x27;&#x27; if ok else &#x27;: &#x27; + detail}&quot;)</p>
+<p>def expect(self, case_id: str, args, *, cwd: Path, code: int, stdout: bytes, stdin: bytes = b&quot;&quot;, env: dict | None = None, kind: str = NEW) -&gt; None: &quot;&quot;&quot;Exit code and stdout bytes must match. On success stderr must be empty.&quot;&quot;&quot; if self.listing: self.results.append((case_id, kind, True)) return result = self.run(args, cwd=cwd, stdin=stdin, env=env) ok = ( result.returncode == code and result.stdout == stdout and (code != 0 or result.stderr == b&quot;&quot;) ) crashed = b&quot;Traceback (most recent call last)&quot; in result.stderr or result.returncode &lt; 0 expected = f&quot;exit {code}, stdout {stdout!r}&quot; if self.against_baseline and kind == NEW: ok = result.returncode in self.rejection_codes and result.stdout == b&quot;&quot; expected = f&quot;baseline rejection exit {self.rejection_codes}, empty stdout&quot; detail = ( f&quot;argv={list(map(str, args))} exit={result.returncode} stdout={result.stdout!r} &quot; f&quot;stderr={result.stderr[-300:]!r}; expected {expected}&quot; ) self.record(case_id, ok and not crashed, detail, kind=kind)</p>
+<p>def _usage(prog: str) -&gt; int: print(f&quot;usage: python {prog} [--list | --against-baseline] APP_DIR&quot;, file=sys.stderr) return 2</p>
+<p>def main(suite, entry: str, *, rejection_codes: tuple[int, ...] = ()) -&gt; int: prog = Path(sys.argv[0]).name args = sys.argv[1:] if args == [&quot;--list&quot;]: oracle = Oracle(Path(&quot;.&quot;), entry, listing=True) try: suite(oracle) finally: oracle.close() for case_id, *_ in oracle.results: print(case_id) return 0 against = False if rejection_codes and args[:1] == [&quot;--against-baseline&quot;]: against, args = True, args[1:] if len(args) != 1: return _usage(prog) try: oracle = Oracle(Path(args[0]), entry, against_baseline=against, rejection_codes=rejection_codes) except AppMissing as exc: print(f&quot;ERROR {exc}&quot;, file=sys.stderr) return 2 try: suite(oracle) finally: oracle.close() results = oracle.results if against: new = [r for r in results if r[1] == NEW] preserved = [r for r in results if r[1] == PRESERVE] wrong = [r[0] for r in new if not r[2]] broken = [r[0] for r in preserved if not r[2]] ok = bool(new) and not wrong and not broken print( f&quot;against-baseline: {len(new)} new cases, {len(wrong)} wrong rejection {wrong}; &quot; f&quot;{len(preserved)} preserved, {len(broken)} broken {broken}&quot; ) print(&quot;BASELINE REJECTS DELTA AS INTENDED&quot; if ok else &quot;BASELINE CHECK FAILED&quot;) return 0 if ok else 1 failed = [r[0] for r in results if not r[2]] print(f&quot;{len(results) - len(failed)} passed, {len(failed)} failed&quot;) return 1 if failed else 0 &lt;/source&gt;</p>
+<p>&lt;stories&gt; &lt;story id=&quot;word_count&quot; implements=&quot;FEATURE-WordCount.md&quot;&gt;Count words from UTF-8 standard input using the specified ASCII separators.&lt;/story&gt; &lt;story id=&quot;automated_tests&quot; implements=&quot;FEATURE-AutomatedTests.md&quot;&gt;Provide the POSIX automated test command for the project.&lt;/story&gt; &lt;/stories&gt;</p></article>
+</main>
+</body>
+</html>

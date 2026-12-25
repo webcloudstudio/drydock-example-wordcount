@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261225.181311.394Z_wordcount_plan_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261225.181311.394Z_wordcount_plan_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261225.181311.394Z_wordcount_plan_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>=== BEGIN ARTIFACT TOPOLOGY.md ===
+## Declarations
+
+## story word_count
+summary:      Count words from UTF-8 standard input using the specified ASCII separators.
+type:         service
+kind:         capability
+phase:        1
+implements:   FEATURE-WordCount.md
+covers:       WC-001
+accepts:      st-001
+context:      sources/cases.py, sources/harness.py
+context_roles: |
+  sources/cases.py: normative specification and conformance test suite
+  sources/harness.py: conformance harness
+stack:        python.md, common.md
+provides:     python3 wordcount.py
+instructions: |
+  Implement the root `wordcount.py` CLI. Read standard input as bytes and decode it as strict UTF-8.
+  Count maximal nonempty runs separated only by ASCII space, tab, LF, CR, vertical tab, and form feed;
+  all other characters, including nonbreaking space, belong to words. Write the decimal count followed
+  by one LF. Return exit 0 with empty stderr on success.
+
+  Reject any command-line argument before reading or processing standard input, with exit code 2 and
+  empty stdout. Reject invalid UTF-8 with exit code 3 and empty stdout. Send diagnostics to stderr.
+
+  Preserve the supplied B01–B08 cases as the authoritative CLI conformance corpus. This is the
+  completed behavior story and terminal suite gate.
+acceptance:   yes
+depends:
+state:        pending
+
+## story automated_tests
+summary:      Provide the POSIX automated test command for the project.
+type:         service
+kind:         test harness
+phase:        1
+implements:   FEATURE-AutomatedTests.md
+accepts:      st-002
+stack:        python.md, common.md
+provides:     sh bin/test.sh
+instructions: |
+  Provide a POSIX `bin/test.sh` that runs the project automated tests and exits zero when they pass.
+  Keep the test command within the Python 3.11 standard-library-only project constraints.
+acceptance:   yes
+depends:
+state:        pending
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT DECISIONS.json ===
+[
+  {
+    &quot;id&quot;: &quot;Q-001&quot;,
+    &quot;type&quot;: &quot;choice&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-WordCount.md&quot;,
+    &quot;story&quot;: &quot;word_count&quot;,
+    &quot;title&quot;: &quot;Invalid input and argument rejection diagnostics&quot;,
+    &quot;description&quot;: &quot;The source requires diagnostics to standard error but does not prescribe their wording.&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;value&quot;: &quot;brief-diagnostic&quot;,
+        &quot;label&quot;: &quot;Write a concise diagnostic to standard error&quot;
+      },
+      {
+        &quot;value&quot;: &quot;silent&quot;,
+        &quot;label&quot;: &quot;Write no diagnostic&quot;
+      }
+    ],
+    &quot;system_choice&quot;: &quot;brief-diagnostic&quot;
+  },
+  {
+    &quot;id&quot;: &quot;Q-002&quot;,
+    &quot;type&quot;: &quot;choice&quot;,
+    &quot;severity&quot;: &quot;low&quot;,
+    &quot;blueprint&quot;: &quot;FEATURE-WordCount.md&quot;,
+    &quot;story&quot;: &quot;word_count&quot;,
+    &quot;title&quot;: &quot;Unspecified response channel for failures&quot;,
+    &quot;description&quot;: &quot;The source specifies failure exit codes and empty stdout, and requests diagnostics on stderr, without explicitly requiring empty stderr for every failure.&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;value&quot;: &quot;stderr-diagnostic&quot;,
+        &quot;label&quot;: &quot;Send a concise diagnostic to stderr&quot;
+      },
+      {
+        &quot;value&quot;: &quot;empty-stderr&quot;,
+        &quot;label&quot;: &quot;Leave stderr empty&quot;
+      }
+    ],
+    &quot;system_choice&quot;: &quot;stderr-diagnostic&quot;
+  }
+]
+=== END ARTIFACT</pre></article>
+</main>
+</body>
+</html>

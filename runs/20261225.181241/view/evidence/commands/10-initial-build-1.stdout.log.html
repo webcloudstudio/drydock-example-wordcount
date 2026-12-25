@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/10-initial-build-1.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/10-initial-build-1.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/10-initial-build-1.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: WordCount
+scope: entire project
+frontier: word_count
+git: baseline application f96296cfa8b1
+git: baseline WordCount cb1625ee980c
+
+BLOCK block-1  name=&quot;Block 1 · Service&quot;  calls_max=7
+  story=word_count  &quot;Count words from UTF-8 standard input using the specified ASCII separators.&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-1 | FEATURE-WordCount.md | call=1 | app=4798479f00bf target=4ca81b43c828
+    result=ok  rc=0  execution=20261225.181422.070Z-e62a25fd
+    status  1/1 checks passed
+      story=word_count  1/1 checks passed
+        check=553d61f4-ce03-5b40-8f09-cbba5f596cae  PASS  cases=8/8 passed
+      Case counts are per check; scopes may overlap and are not additive.
+git: block-1 | FEATURE-WordCount.md | call=1 | app=unchanged target=a36da73e050d
+
+  DONE  story=word_count  state=closed/implemented  execution=20261225.181422.070Z-e62a25fd  elapsed=23.6s
+git: block-1 | FEATURE-WordCount.md | step_completed | app=unchanged target=e141b39f66a0
+git: block-2 | FEATURE-AutomatedTests.md | presatisfied | app=unchanged target=859d5b5e7cc2
+
+  DONE  story=automated_tests  state=closed/implemented  elapsed=0.9s
+git: block-2 | FEATURE-AutomatedTests.md | step_completed | app=unchanged target=cbd0846b26ba
+git: build complete application d6848355b65d
+git: build complete WordCount ce1a1321f890
+cleanup: removed 1 temporary build working copy
+
+result: 2 built, 0 failed, 0 unchanged
+elapsed: 25 seconds
+time: agent 22s (1 calls) · checks 3s (7 runs, 7 checks) · other 1s
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

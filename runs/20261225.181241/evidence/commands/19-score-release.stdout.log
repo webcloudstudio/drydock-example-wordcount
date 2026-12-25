@@ -1,0 +1,12 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-25 13:14:47 EST  Calling CODEX/gpt-6-luna (score release)...
+  Completed CODEX/gpt-6-luna (score release)  rc=0
+
+WordCount: PASSED — 2 of 2
+
+  st-001  MET       ["python3", "sources/baseline.py", "."] exited 0; python3 sources/baseline.py . exited 0; Output: PASS B01 through PASS B08; 8 passed, 0 failed
+  st-002  MET       ["sh", "bin/test.sh"] exited 0; sh bin/test.sh exited 0; Output: PASS B01 through PASS B08; 8 passed, 0 failed
+
+Scorecard: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/evidence/score-release.json
+Target - committed project workspace git store

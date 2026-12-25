@@ -1,0 +1,3 @@
+2026-12-25 13:14:17 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+    elapsed=2.5s   cached=11,776 (80% hit)   uncached=3,035   out=21   tps=8.5

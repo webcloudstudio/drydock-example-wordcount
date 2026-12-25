@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "271501c1-362d-5670-9209-7f1cab74bc3a": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "362ed9374bdd3a3e30b6a51d57b9b89b173b3369aa5db18aca3a4d04bead299b",
+      "updated_at": "2026-12-25T18:14:44+00:00",
+      "detail": ""
+    },
+    "553d61f4-ce03-5b40-8f09-cbba5f596cae": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "4ae1362db770fafd73396ef0e7c27ded9237600fa825d6f6ba9462be895bacbd",
+      "updated_at": "2026-12-25T18:14:22+00:00",
+      "detail": ""
+    }
+  }
+}

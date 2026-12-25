@@ -1,0 +1,41 @@
+{
+  "blueprints": {
+    "a58fd934-cf87-4112-a8f0-50ed0afa01db": {
+      "core_id": "a58fd934-cf87-4112-a8f0-50ed0afa01db",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-WordCount.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "763226c425b5bb2bea50279ef5689afc27a64c30bdaa2f9613d1f88aa3e39226"
+    },
+    "ffe9e8a8-e3b3-431b-99cf-6c3068f2536b": {
+      "core_id": "ffe9e8a8-e3b3-431b-99cf-6c3068f2536b",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-AutomatedTests.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "8adf1788f5e0289d488074f2a42c18bf4de242163e38f5fd55f10988c4f724ca"
+    }
+  },
+  "ownership": {
+    "a58fd934-cf87-4112-a8f0-50ed0afa01db": {
+      "consumes": [],
+      "description": "Counts words from strict UTF-8 standard input and rejects invalid invocations.",
+      "path": "blueprint/FEATURE-WordCount.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "ffe9e8a8-e3b3-431b-99cf-6c3068f2536b": {
+      "consumes": [],
+      "description": "Provides a POSIX command for running the project's automated tests.",
+      "path": "blueprint/FEATURE-AutomatedTests.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    }
+  },
+  "schema_version": 1
+}

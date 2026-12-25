@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/evidence/score-release.json</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/evidence/score-release.json</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/evidence/score-release.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 5,
+  &quot;recorded_at&quot;: &quot;2026-12-25T18:14:55+00:00&quot;,
+  &quot;target&quot;: &quot;WordCount&quot;,
+  &quot;verdict&quot;: &quot;PASSED&quot;,
+  &quot;verdict_line&quot;: &quot;WordCount: PASSED \u2014 2 of 2&quot;,
+  &quot;statement&quot;: &quot;WordCount: PASSED \u2014 2 of 2\n\n  st-001  MET       [\&quot;python3\&quot;, \&quot;sources/baseline.py\&quot;, \&quot;.\&quot;] exited 0; python3 sources/baseline.py . exited 0; Output: PASS B01 through PASS B08; 8 passed, 0 failed\n  st-002  MET       [\&quot;sh\&quot;, \&quot;bin/test.sh\&quot;] exited 0; sh bin/test.sh exited 0; Output: PASS B01 through PASS B08; 8 passed, 0 failed&quot;,
+  &quot;complete&quot;: true,
+  &quot;governed_gate&quot;: {
+    &quot;name&quot;: &quot;full&quot;,
+    &quot;outcome&quot;: &quot;PASS&quot;,
+    &quot;argv&quot;: [
+      &quot;python3&quot;,
+      &quot;sources/baseline.py&quot;,
+      &quot;.&quot;
+    ],
+    &quot;return_code&quot;: 0,
+    &quot;duration_ms&quot;: 103,
+    &quot;detail&quot;: &quot;&quot;,
+    &quot;timed_out&quot;: false,
+    &quot;build_identity&quot;: &quot;10cfef81089e973b&quot;,
+    &quot;stdout&quot;: &quot;PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  &quot;criteria&quot;: [
+    {
+      &quot;criterion_id&quot;: &quot;st-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The supplied baseline command exited 0 and reported all eight word count, UTF-8, and argument checks passing.&quot;,
+      &quot;evidence&quot;: [
+        &quot;[\&quot;python3\&quot;, \&quot;sources/baseline.py\&quot;, \&quot;.\&quot;] exited 0&quot;,
+        &quot;python3 sources/baseline.py . exited 0&quot;,
+        &quot;Output: PASS B01 through PASS B08; 8 passed, 0 failed&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;The supplied POSIX test command exited zero and reported all eight automated checks passing.&quot;,
+      &quot;evidence&quot;: [
+        &quot;[\&quot;sh\&quot;, \&quot;bin/test.sh\&quot;] exited 0&quot;,
+        &quot;sh bin/test.sh exited 0&quot;,
+        &quot;Output: PASS B01 through PASS B08; 8 passed, 0 failed&quot;
+      ]
+    }
+  ],
+  &quot;guardrail_ids&quot;: [],
+  &quot;observations&quot;: [
+    {
+      &quot;criterion_id&quot;: &quot;st-001&quot;,
+      &quot;kind&quot;: &quot;command&quot;,
+      &quot;source&quot;: &quot;[\&quot;python3\&quot;, \&quot;sources/baseline.py\&quot;, \&quot;.\&quot;]&quot;,
+      &quot;return_code&quot;: 0,
+      &quot;pinned&quot;: &quot;MET&quot;,
+      &quot;detail&quot;: &quot;[\&quot;python3\&quot;, \&quot;sources/baseline.py\&quot;, \&quot;.\&quot;] exited 0&quot;,
+      &quot;output&quot;: &quot;PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed&quot;
+    },
+    {
+      &quot;criterion_id&quot;: &quot;st-002&quot;,
+      &quot;kind&quot;: &quot;command&quot;,
+      &quot;source&quot;: &quot;[\&quot;sh\&quot;, \&quot;bin/test.sh\&quot;]&quot;,
+      &quot;return_code&quot;: 0,
+      &quot;pinned&quot;: &quot;MET&quot;,
+      &quot;detail&quot;: &quot;[\&quot;sh\&quot;, \&quot;bin/test.sh\&quot;] exited 0&quot;,
+      &quot;output&quot;: &quot;PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\n8 passed, 0 failed&quot;
+    }
+  ],
+  &quot;blockers&quot;: [],
+  &quot;attestations&quot;: [],
+  &quot;kit_faults&quot;: [],
+  &quot;warnings&quot;: [],
+  &quot;improvements&quot;: [],
+  &quot;identities&quot;: {
+    &quot;code&quot;: &quot;d6848355b65d96c47a104f40bcc87775808cd486&quot;,
+    &quot;sea_trials&quot;: &quot;4afbf1e1cb46a9ad6f95ee44f9641187386ff960dd50f022e0d7d962821bd3c6&quot;,
+    &quot;blueprint&quot;: {
+      &quot;FEATURE-AutomatedTests.md&quot;: &quot;a0be38648458fe92e94b8cabf117423c2cac1fbc370ef60097670e3147ac6347&quot;,
+      &quot;FEATURE-WordCount.md&quot;: &quot;83cf43e19d6d38220b9ea481a6653d741437ba0666c0b9ebb316483968bc6676&quot;
+    }
+  },
+  &quot;execution_id&quot;: &quot;20261225.181447.571Z-a3a61651&quot;
+}
+</pre></article>
+</main>
+</body>
+</html>

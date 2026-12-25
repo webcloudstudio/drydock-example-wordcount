@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/blueprint/FEATURE-AutomatedTests.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/blueprint/FEATURE-AutomatedTests.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/blueprint/FEATURE-AutomatedTests.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: ffe9e8a8-e3b3-431b-99cf-6c3068f2536b drydock_core_id: ffe9e8a8-e3b3-431b-99cf-6c3068f2536b</p>
+<hr>
+<h1>FEATURE: Automated Tests</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261225 V1</td></tr><tr><td>Description</td><td>Provides a POSIX command for running the project&#x27;s automated tests.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Provide <code>sh bin/test.sh</code> to run the project&#x27;s automated tests and return zero when they pass.</p>
+<h2>Status</h2>
+<p>Ready.</p>
+<h2>Trigger</h2>
+<p>A user runs <code>sh bin/test.sh</code> from the application root.</p>
+<h2>Sequence</h2>
+<ol><li>Run the project&#x27;s automated tests using Python 3.11 standard-library tooling.</li><li>Exit zero when the tests pass.</li></ol>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC automated-test-command ===<br>Intent: The POSIX test command runs the project&#x27;s automated tests successfully.</p>
+<p>import subprocess</p>
+<p>result = subprocess.run( [&quot;sh&quot;, &quot;bin/test.sh&quot;], capture_output=True, text=True, ) print(result.stdout) print(result.stderr, file=<strong>import</strong>(&quot;sys&quot;).stderr) assert result.returncode == 0 === END AC automated-test-command ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Use POSIX <code>sh</code> for <code>bin/test.sh</code>.</li><li>Keep the test command within Python 3.11 standard-library-only project constraints.</li></ul></article>
+</main>
+</body>
+</html>

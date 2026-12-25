@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261225.181348.863Z_wordcount_plan_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261225.181348.863Z_wordcount_plan_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261225.181348.863Z_wordcount_plan_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>=== BEGIN ARTIFACT FEATURE-WordCount.md ===
+# FEATURE: WordCount
+
+| Field | Value |
+|---|---|
+| Version | 20261225 V1 |
+| Description | Counts words from strict UTF-8 standard input and rejects invalid invocations. |
+
+## Purpose
+
+Provide a root `wordcount.py` command that counts maximal nonempty runs of text separated only by ASCII space, tab, LF, CR, vertical tab, or form feed.
+
+## Status
+
+Ready.
+
+## Trigger
+
+A user runs `python3 wordcount.py` and pipes text to standard input.
+
+## Sequence
+
+1. Reject any command-line argument with exit code 2, empty standard output, and a concise diagnostic on standard error. Do this before reading or processing standard input.
+2. Read standard input as bytes and decode it as strict UTF-8. If decoding fails, exit with code 3, empty standard output, and a concise diagnostic on standard error.
+3. Count maximal nonempty runs separated only by the six specified ASCII characters. All other characters, including nonbreaking space, belong to words.
+4. Write the decimal count followed by one LF, exit 0, and leave standard error empty.
+
+Empty input and separator-only input each produce zero. A final newline does not change the count.
+
+## Programmatic Acceptance
+
+=== AC wordcount-cli-conformance ===
+Intent: The root CLI follows the supplied cases for word counting, UTF-8 validation, and argument rejection.
+Suite: full
+
+import subprocess
+import sys
+
+result = subprocess.run(
+    [sys.executable, &quot;sources/baseline.py&quot;, &quot;.&quot;],
+    capture_output=True,
+    text=True,
+)
+print(result.stdout)
+print(result.stderr, file=sys.stderr)
+assert result.returncode == 0
+=== END AC wordcount-cli-conformance ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Use Python 3.11 and the standard library only.
+- Keep the executable at the application root as `wordcount.py`.
+- Compute the count from standard input; do not consult the grader or its cases.
+
+=== END ARTIFACT ===
+=== BEGIN ARTIFACT FEATURE-AutomatedTests.md ===
+# FEATURE: Automated Tests
+
+| Field | Value |
+|---|---|
+| Version | 20261225 V1 |
+| Description | Provides a POSIX command for running the project&#x27;s automated tests. |
+
+## Purpose
+
+Provide `sh bin/test.sh` to run the project&#x27;s automated tests and return zero when they pass.
+
+## Status
+
+Ready.
+
+## Trigger
+
+A user runs `sh bin/test.sh` from the application root.
+
+## Sequence
+
+1. Run the project&#x27;s automated tests using Python 3.11 standard-library tooling.
+2. Exit zero when the tests pass.
+
+## Programmatic Acceptance
+
+=== AC automated-test-command ===
+Intent: The POSIX test command runs the project&#x27;s automated tests successfully.
+
+import subprocess
+
+result = subprocess.run(
+    [&quot;sh&quot;, &quot;bin/test.sh&quot;],
+    capture_output=True,
+    text=True,
+)
+print(result.stdout)
+print(result.stderr, file=__import__(&quot;sys&quot;).stderr)
+assert result.returncode == 0
+=== END AC automated-test-command ===
+
+## User Acceptance
+
+- None.
+
+## Guardrails
+
+- Use POSIX `sh` for `bin/test.sh`.
+- Keep the test command within Python 3.11 standard-library-only project constraints.
+
+=== END ARTIFACT ===</pre></article>
+</main>
+</body>
+</html>

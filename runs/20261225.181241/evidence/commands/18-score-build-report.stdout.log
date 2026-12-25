@@ -1,0 +1,21 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Build report: WordCount
+  evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/evidence
+  usage:    /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/logs/llm.jsonl
+
+  Blueprint acceptance (last `score ac`): PASS 1  FAIL 0  UNVERIFIED 0  PREPASSED 1  (2 AC)
+
+  Block                Build AC  Calls   Cached  Uncached    Hit  Output  Time
+  ────────────────────────────────────────────────────────────────────────────
+  ✓ Block 2 · Service       1/1      1        0         0      —       0    0s
+  ✓ Block 1 · Service       1/1      1  107,290    22,920  82.4%     926   21s
+  ────────────────────────────────────────────────────────────────────────────
+  TOTAL                     2/2      2  107,290    22,920  82.4%     926   21s
+
+  Blocks: 2/2 verified · 2 on first call · 0 repaired
+  Model:  gpt-6-luna
+  Tokens: 107,290 cached · 22,920 uncached · 926 out
+
+  Note: 1 execution(s) have no usage record; their tokens read as zero.
+

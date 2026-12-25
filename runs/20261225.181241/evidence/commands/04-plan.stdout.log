@@ -1,0 +1,61 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-25 13:13:11 EST  Calling CODEX/gpt-6-luna (plan · topology)...
+[output] artifacts repaired: DECISIONS.json: completed final `=== END ARTIFACT` as `=== END ARTIFACT ===`
+  Completed CODEX/gpt-6-luna (plan · topology)  rc=0
+2026-12-25 13:13:27 EST  Calling CODEX/gpt-6-luna (plan · declaration repair)...
+  Completed CODEX/gpt-6-luna (plan · declaration repair)  rc=0
+2026-12-25 13:13:38 EST  Calling CODEX/gpt-6-luna (plan · declaration repair)...
+  Completed CODEX/gpt-6-luna (plan · declaration repair)  rc=0
+========================================================================
+PLAN PROGRESS  ·  STAGE 1 · TOPOLOGY
+========================================================================
+Topology Created:  True
+Blueprints Created: 0 / 2
+Manifest Created:  False
+Blueprints Remaining: 2
+Batch Result:       Topology accepted
+========================================================================
+[plan] blueprint prompt: 28,220 estimated tokens (target 50,000)
+2026-12-25 13:13:48 EST  Calling CODEX/gpt-6-luna (plan · blueprint batch 1)...
+  Completed CODEX/gpt-6-luna (plan · blueprint batch 1)  rc=0
+========================================================================
+PLAN PROGRESS  ·  STAGE 2 · BLUEPRINT BATCH 1
+========================================================================
+Topology Created:  True
+Blueprints Created: 2 / 2
+Manifest Created:  False
+Blueprints Remaining: 0
+Batch Result:       Accepted 2 Blueprint(s)
+========================================================================
+========================================================================
+PLAN PROGRESS  ·  STAGE 3 · MANIFEST
+========================================================================
+Topology Created:  True
+Blueprints Created: 2 / 2
+Manifest Created:  True
+Blueprints Remaining: 0
+Batch Result:       Manifest validated and serialized
+========================================================================
+2026-12-25 13:14:03 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+2026-12-25 13:14:11 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+2026-12-25 13:14:14 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+2026-12-25 13:14:17 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+
+Mode: OVERWRITE (Blueprint specs regenerated from analysis)
+Provider: codex / gpt-6-luna
+Graph: 0 features, 2 stories, 0 spikes, 0 acceptance gates
+Warnings: 3
+Outcome: updated
+Execution: 20261225.181311.394Z-e133379e
+Elapsed: 1 minute 8 seconds
+Review: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.181241/workspace/targets/WordCount/QuarterDeck
+
+Planning warnings:
+  - word_count: is the first user of stack file 'python.md' but is a service story; the story that stands a stack up is foundational, or an edge to the founding story is missing
+  - FEATURE-AutomatedTests.md [automated-test-command] uses undeclared executable=sh; no per-criterion Requires declaration; project selection in Rigging or TECHNOLOGY_STACK.md is separate
+  - word_count: covers 3 analyzed stories (IV-001, IV-002, WC-001); confirm they are one behavior, or decompose the story
+Target - committed project workspace git store

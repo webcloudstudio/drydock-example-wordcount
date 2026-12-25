@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/blueprint/FEATURE-WordCount.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/blueprint/FEATURE-WordCount.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/blueprint/FEATURE-WordCount.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: a58fd934-cf87-4112-a8f0-50ed0afa01db drydock_core_id: a58fd934-cf87-4112-a8f0-50ed0afa01db</p>
+<hr>
+<h1>FEATURE: WordCount</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261225 V1</td></tr><tr><td>Description</td><td>Counts words from strict UTF-8 standard input and rejects invalid invocations.</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Provide a root <code>wordcount.py</code> command that counts maximal nonempty runs of text separated only by ASCII space, tab, LF, CR, vertical tab, or form feed.</p>
+<h2>Status</h2>
+<p>Ready.</p>
+<h2>Trigger</h2>
+<p>A user runs <code>python3 wordcount.py</code> and pipes text to standard input.</p>
+<h2>Sequence</h2>
+<ol><li>Reject any command-line argument with exit code 2, empty standard output, and a concise diagnostic on standard error. Do this before reading or processing standard input.</li><li>Read standard input as bytes and decode it as strict UTF-8. If decoding fails, exit with code 3, empty standard output, and a concise diagnostic on standard error.</li><li>Count maximal nonempty runs separated only by the six specified ASCII characters. All other characters, including nonbreaking space, belong to words.</li><li>Write the decimal count followed by one LF, exit 0, and leave standard error empty.</li></ol>
+<p>Empty input and separator-only input each produce zero. A final newline does not change the count.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC wordcount-cli-conformance ===<br>Intent: The root CLI follows the supplied cases for word counting, UTF-8 validation, and argument rejection.<br>Suite: full</p>
+<p>import subprocess import sys</p>
+<p>result = subprocess.run( [sys.executable, &quot;sources/baseline.py&quot;, &quot;.&quot;], capture_output=True, text=True, ) print(result.stdout) print(result.stderr, file=sys.stderr) assert result.returncode == 0 === END AC wordcount-cli-conformance ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Use Python 3.11 and the standard library only.</li><li>Keep the executable at the application root as <code>wordcount.py</code>.</li><li>Compute the count from standard input; do not consult the grader or its cases.</li></ul></article>
+</main>
+</body>
+</html>

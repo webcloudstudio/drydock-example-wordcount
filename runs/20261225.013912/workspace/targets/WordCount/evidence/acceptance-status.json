@@ -1,0 +1,46 @@
+{
+  "criteria": {
+    "278cfeb9-8ea6-543a-b3ff-e69d7c89124c": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "362ed9374bdd3a3e30b6a51d57b9b89b173b3369aa5db18aca3a4d04bead299b",
+      "updated_at": "2026-12-25T01:42:53+00:00",
+      "detail": ""
+    },
+    "5dad4259-ee04-50dc-a505-afd91fa4100c": {
+      "status": "VALID",
+      "error_code": "baseline-red",
+      "code_sha256": "3e16c7644050e5895530fe28c428ed74b4b7ab859bb5892b9430ae59f0e5338d",
+      "updated_at": "2026-12-25T01:41:17+00:00",
+      "detail": ""
+    },
+    "5e59a91b-bebf-559a-938c-dc25a8c0ad04": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "261a504856dc2d6edcf0f6f455810ef2176278cdd81c6dc6b06b9e2c82f62c6b",
+      "updated_at": "2026-12-25T01:42:14+00:00",
+      "detail": ""
+    },
+    "88bd4e4c-d7d2-5fd8-90bf-00b9970cf0cc": {
+      "status": "VALID",
+      "error_code": "existing-behavior",
+      "code_sha256": "4ae1362db770fafd73396ef0e7c27ded9237600fa825d6f6ba9462be895bacbd",
+      "updated_at": "2026-12-25T01:42:53+00:00",
+      "detail": ""
+    },
+    "96950161-3ebf-5fbd-ba6f-56b4764bfe7b": {
+      "status": "PREBUILD_PASSES",
+      "error_code": "empty-tree",
+      "code_sha256": "a0192a9b8efd39a8483742192234744c5b8cf67cd2ae64a1ca5ee6843b41213b",
+      "updated_at": "2026-12-25T01:42:14+00:00",
+      "detail": ""
+    },
+    "b814c52f-ae8c-5807-be76-4e9a4e03e115": {
+      "status": "PREBUILD_PASSES",
+      "error_code": "empty-tree",
+      "code_sha256": "0a245f6de62a6d1561280ea0f8cbd4ce113f4f61f5e0025294dc04cd39fd0e99",
+      "updated_at": "2026-12-25T01:43:30+00:00",
+      "detail": ""
+    }
+  }
+}

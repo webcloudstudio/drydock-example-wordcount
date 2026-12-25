@@ -1,0 +1,59 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-24 20:39:41 EST  Calling CODEX/gpt-6-luna (plan · topology)...
+  Completed CODEX/gpt-6-luna (plan · topology)  rc=0
+2026-12-24 20:40:01 EST  Calling CODEX/gpt-6-luna (plan · topology retry)...
+  Completed CODEX/gpt-6-luna (plan · topology retry)  rc=0
+========================================================================
+PLAN PROGRESS  ·  STAGE 1 · TOPOLOGY
+========================================================================
+Topology Created:  True
+Blueprints Created: 0 / 5
+Manifest Created:  False
+Blueprints Remaining: 5
+Batch Result:       Topology accepted
+========================================================================
+[plan] blueprint prompt: 28,495 estimated tokens (target 50,000)
+2026-12-24 20:40:22 EST  Calling CODEX/gpt-6-luna (plan · blueprint batch 1)...
+[output] artifacts repaired: VERIFICATION.md: completed final `=== END ARTIFACT` as `=== END ARTIFACT ===`
+  Completed CODEX/gpt-6-luna (plan · blueprint batch 1)  rc=0
+========================================================================
+PLAN PROGRESS  ·  STAGE 2 · BLUEPRINT BATCH 1
+========================================================================
+Topology Created:  True
+Blueprints Created: 5 / 5
+Manifest Created:  False
+Blueprints Remaining: 0
+Batch Result:       Accepted 5 Blueprint(s)
+========================================================================
+========================================================================
+PLAN PROGRESS  ·  STAGE 3 · MANIFEST
+========================================================================
+Topology Created:  True
+Blueprints Created: 5 / 5
+Manifest Created:  True
+Blueprints Remaining: 0
+Batch Result:       Manifest validated and serialized
+========================================================================
+2026-12-24 20:40:56 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+2026-12-24 20:41:06 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+2026-12-24 20:41:09 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+2026-12-24 20:41:12 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+
+Mode: OVERWRITE (Blueprint specs regenerated from analysis)
+Provider: codex / gpt-6-luna
+Graph: 0 features, 5 stories, 0 spikes, 0 acceptance gates
+Warnings: 3
+Outcome: updated
+Execution: 20261225.014001.167Z-79a948a5
+Elapsed: 1 minute 34 seconds
+Review: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/QuarterDeck
+
+Planning warnings:
+  - count-stdin: dropped context 'sources/INSTRUCTIONS.md' — not present in blueprint/ (source routed to the Compass or never promoted); the Manifest may reference only files that exist in the Blueprint
+  - reject-arguments: dropped context 'sources/INSTRUCTIONS.md' — not present in blueprint/ (source routed to the Compass or never promoted); the Manifest may reference only files that exist in the Blueprint
+  - reject-invalid-utf8: dropped context 'sources/INSTRUCTIONS.md' — not present in blueprint/ (source routed to the Compass or never promoted); the Manifest may reference only files that exist in the Blueprint
+Target - committed project workspace git store

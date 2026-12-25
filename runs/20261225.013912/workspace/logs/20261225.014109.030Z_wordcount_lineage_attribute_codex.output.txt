@@ -1,0 +1,7 @@
+<requirement name="count-stdin" stories="count-stdin">
+Count words from standard input.
+</requirement>
+<unattached story="cli-foundation"/>
+<unattached story="reject-arguments"/>
+<unattached story="reject-invalid-utf8"/>
+<unattached story="verify-suite"/>

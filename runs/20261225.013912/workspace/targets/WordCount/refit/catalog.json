@@ -1,0 +1,92 @@
+{
+  "blueprints": {
+    "362bdd92-13d7-4340-b427-c45b5465e34e": {
+      "core_id": "362bdd92-13d7-4340-b427-c45b5465e34e",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-UTF8Validation.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "4130c2a1c893807e46840fbce1fbf645ca37b74ebc9a3c09f794f2df402c0324"
+    },
+    "4539b4dc-4505-4f5a-a38f-310f41e2793e": {
+      "core_id": "4539b4dc-4505-4f5a-a38f-310f41e2793e",
+      "lifecycle": "Active",
+      "path": "blueprint/ARCHITECTURE.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "a4c35ebff2c3db57c88b5c3150e9072abe78edf8db80674808fe640cd305182a"
+    },
+    "540c0df9-2b63-4525-8089-0acbb8ff88a0": {
+      "core_id": "540c0df9-2b63-4525-8089-0acbb8ff88a0",
+      "lifecycle": "Active",
+      "path": "blueprint/VERIFICATION.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "5590139f14a772261e901e2aafa1318c4142a5581704e0fe742ce461413c69cc"
+    },
+    "83049128-8f3e-4570-8fa7-0d99dfc9a767": {
+      "core_id": "83049128-8f3e-4570-8fa7-0d99dfc9a767",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-WordCount.md",
+      "readiness": "",
+      "revision": 2,
+      "role": "core",
+      "source_sha256": "c04b9160a6e8f04a0405797205cc84923da2e99e98aa549fe27c7e279a018be7"
+    },
+    "9a4fb210-1479-46eb-a87b-c1a2564ab49f": {
+      "core_id": "9a4fb210-1479-46eb-a87b-c1a2564ab49f",
+      "lifecycle": "Active",
+      "path": "blueprint/FEATURE-InvocationValidation.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "953ccc63436834822a6550b338d39f0ce3011623968cb4b869ef9b6f73c74b6e"
+    }
+  },
+  "ownership": {
+    "362bdd92-13d7-4340-b427-c45b5465e34e": {
+      "consumes": [],
+      "description": "Rejects standard input that is not valid UTF-8.",
+      "path": "blueprint/FEATURE-UTF8Validation.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "4539b4dc-4505-4f5a-a38f-310f41e2793e": {
+      "consumes": [],
+      "description": "Defines the standard-library command-line application and its test entry point.",
+      "path": "blueprint/ARCHITECTURE.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "540c0df9-2b63-4525-8089-0acbb8ff88a0": {
+      "consumes": [],
+      "description": "Verifies the application against the complete supplied conformance suite.",
+      "path": "blueprint/VERIFICATION.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "83049128-8f3e-4570-8fa7-0d99dfc9a767": {
+      "consumes": [],
+      "description": "Counts words from standard input using the specified ASCII separators.",
+      "path": "blueprint/FEATURE-WordCount.md",
+      "provides": [],
+      "revision": 2,
+      "routes": []
+    },
+    "9a4fb210-1479-46eb-a87b-c1a2564ab49f": {
+      "consumes": [],
+      "description": "Rejects invocations that supply command-line arguments.",
+      "path": "blueprint/FEATURE-InvocationValidation.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    }
+  },
+  "schema_version": 1
+}

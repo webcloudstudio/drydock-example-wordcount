@@ -1,0 +1,19 @@
+<reusable-compact filename="ARCHITECTURE.md">
+- Python 3.11 standard-library CLI; root entry point: `wordcount.py`.
+- The CLI reads standard input and writes its result to standard output.
+- `bin/test.sh` is the POSIX test entry point; automated tests live under `tests/`.
+- Keep all files under `sources/` unchanged.
+</reusable-compact>
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- wordcount.py
+- bin/test.sh
+- tests/test_wordcount.py
+
+SUMMARY:
+Added the CLI, POSIX test runner, and five tests covering input, whitespace, invalid UTF-8, and argument handling. `sh bin/test.sh` passed; `python3 sources/baseline.py .` passed all 8 cases.
+
+BLOCKERS:
+- `pytest` is unavailable in the environment. The runner uses standard-library `unittest` to keep the project dependency-free.

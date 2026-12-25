@@ -1,0 +1,413 @@
+
+[34m── DRYDOCK INIT WORDCOUNT ────────────────────────────────────────────────────────── 20:39:12 ──[0m
+[2m   drydock init WordCount
+[0m[2m │ [0mTarget: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount
+[2m │ [0m  CREATED  METADATA.md
+[2m │ [0m  CREATED  QuarterDeck/console.yaml
+[2m │ [0mSkills: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/.claude/skills
+[2m │ [0m  INSTALLED  ddk-refit
+[2m │ [0mSkills: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/.agents/skills
+[2m │ [0m  INSTALLED  ddk-refit
+[32m── DRYDOCK INIT WORDCOUNT ───────────────────────────────────────────────────────── OK   0.1s ──[0m
+
+[34m── DRYDOCK IMPORT WORDCOUNT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT/RUNS/20261225.013912/SOURCES ─ 20:39:12 ──[0m
+[2m   drydock import WordCount /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/sources --format markdown
+[0m[2m │ [0mSource: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/sources
+[2m │ [0mTarget: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/blueprint/sources/
+[2m │ [0mINSTRUCTIONS.md
+[2m │ [0mbaseline.py
+[2m │ [0mcases.py
+[2m │ [0mharness.py
+[32m── DRYDOCK IMPORT WORDCOUNT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT/RUNS/20261225.013912/SOURCES ─ OK   0.1s ──[0m
+
+[34m── DRYDOCK ANALYZE WORDCOUNT ─────────────────────────────────────────────────────── 20:39:12 ──[0m
+[2m   drydock analyze WordCount
+[0m[2m │ [0mAnalyzing Blueprint: WordCount
+[2m │ [0mRunning analysis...
+[2m │ [0m2026-12-24 20:39:12 EST  Calling CODEX/gpt-6-luna (analyze)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (analyze)  rc=0
+[2m │ [0m
+[2m │ [0m  ANALYSIS.md   →  ANALYSIS.md
+[2m │ [0m  SEA_TRIALS.md →  SEA_TRIALS.md
+[2m │ [0m  commanders_chair  →  QuarterDeck/commanders_chair.html  (lifecycle: analyzed)
+[2m │ [0m
+[2m │ [0mQuality: ✓  Ready  (3 features · 4 stories · 0 questionnaires · 0 blockers)
+[2m │ [0m
+[2m │ [0mNext step: drydock plan WordCount
+[32m── DRYDOCK ANALYZE WORDCOUNT ───────────────────────────────────────────────────── OK   28.7s ──[0m
+
+[34m── DRYDOCK PLAN WORDCOUNT ────────────────────────────────────────────────────────── 20:39:41 ──[0m
+[2m   drydock plan WordCount --override
+[0m[2m │ [0m2026-12-24 20:39:41 EST  Calling CODEX/gpt-6-luna (plan · topology)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (plan · topology)  rc=0
+[2m │ [0m2026-12-24 20:40:01 EST  Calling CODEX/gpt-6-luna (plan · topology retry)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (plan · topology retry)  rc=0
+[2m │ [0m[34mPlan: STAGE 1 · TOPOLOGY | Blueprints 0 / 5 | Topology accepted
+[2m │ [0m[0m[plan] blueprint prompt: 28,495 estimated tokens (target 50,000)
+[2m │ [0m2026-12-24 20:40:22 EST  Calling CODEX/gpt-6-luna (plan · blueprint batch 1)...
+[2m │ [0m[output] artifacts repaired: VERIFICATION.md: completed final `=== END ARTIFACT` as `=== END ARTIFACT ===`
+[2m │ [0m  Completed CODEX/gpt-6-luna (plan · blueprint batch 1)  rc=0
+[2m │ [0m[34mPlan: STAGE 2 · BLUEPRINT BATCH 1 | Blueprints 5 / 5 | Accepted 5 Blueprint(s)
+[2m │ [0m[0m[34mPlan: STAGE 3 · MANIFEST | Blueprints 5 / 5 | Manifest validated and serialized
+[2m │ [0m[0m2026-12-24 20:40:56 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+[2m │ [0m2026-12-24 20:41:06 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+[2m │ [0m2026-12-24 20:41:09 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+[2m │ [0m2026-12-24 20:41:12 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+[2m │ [0m
+[2m │ [0mMode: OVERWRITE (Blueprint specs regenerated from analysis)
+[2m │ [0mProvider: codex / gpt-6-luna
+[2m │ [0mGraph: 0 features, 5 stories, 0 spikes, 0 acceptance gates
+[2m │ [0mWarnings: 3
+[2m │ [0mOutcome: updated
+[2m │ [0mExecution: 20261225.014001.167Z-79a948a5
+[2m │ [0mElapsed: 1 minute 34 seconds
+[2m │ [0mReview: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/QuarterDeck
+[2m │ [0m
+[2m │ [0mPlanning warnings:
+[2m │ [0m  - count-stdin: dropped context 'sources/INSTRUCTIONS.md' — not present in blueprint/ (source routed to the Compass or never promoted); the Manifest may reference only files that exist in the Blueprint
+[2m │ [0m  - reject-arguments: dropped context 'sources/INSTRUCTIONS.md' — not present in blueprint/ (source routed to the Compass or never promoted); the Manifest may reference only files that exist in the Blueprint
+[2m │ [0m  - reject-invalid-utf8: dropped context 'sources/INSTRUCTIONS.md' — not present in blueprint/ (source routed to the Compass or never promoted); the Manifest may reference only files that exist in the Blueprint
+[32m── DRYDOCK PLAN WORDCOUNT ───────────────────────────────────────────────────── OK   1m 34.5s ──[0m
+
+[34m── DRYDOCK PLAN VERIFY WORDCOUNT ─────────────────────────────────────────────────── 20:41:15 ──[0m
+[2m   drydock plan verify WordCount
+[0m[2m │ [0mplan verify: WordCount
+[2m │ [0m  6 acceptance criteria in 5 files: every one can run
+[2m │ [0m  ⚠  ARCHITECTURE.md [architecture-entrypoint]: captures a program's output and prints none of it; print its pass/fail counts before asserting so repair can see progress
+[2m │ [0m  ⚠  FEATURE-InvocationValidation.md [invocation-rejects-arguments]: captures a program's output and prints none of it; print its pass/fail counts before asserting so repair can see progress
+[2m │ [0m  ⚠  FEATURE-UTF8Validation.md [utf8-rejects-invalid-input]: captures a program's output and prints none of it; print its pass/fail counts before asserting so repair can see progress
+[32m── DRYDOCK PLAN VERIFY WORDCOUNT ────────────────────────────────────────────────── OK   0.2s ──[0m
+
+[34m── DRYDOCK BUILD STATUS WORDCOUNT ────────────────────────────────────────────────── 20:41:15 ──[0m
+[2m   drydock build status WordCount
+[0m[2m │ [0m  [2m· pending[0m story  Establish the Python CLI project and test runner.  [cli-foundation]  <- next
+[2m │ [0m  [2m· pending[0m story  Count words from standard input.  [count-stdin]
+[2m │ [0m  [2m· pending[0m story  Reject command-line arguments.  [reject-arguments]
+[2m │ [0m  [2m· pending[0m story  Reject input that is not valid UTF-8.  [reject-invalid-utf8]
+[2m │ [0m  [2m· pending[0m story  Verify all supplied conformance cases.  [verify-suite]
+[2m │ [0mSteps: 5 total — 0 done, 0 built (await verify), 0 in review, 5 pending, 0 blocked by questions, 0 failed (0% complete)
+[2m │ [0mBuildable now: block-1
+[32m── DRYDOCK BUILD STATUS WORDCOUNT ───────────────────────────────────────────────── OK   0.1s ──[0m
+
+[34m── DRYDOCK STATUS WORDCOUNT ──────────────────────────────────────────────────────── 20:41:16 ──[0m
+[2m   drydock status WordCount --ready
+[0m[2m │ [0mREADY TO BUILD: WordCount  (frontier: block-1)
+[32m── DRYDOCK STATUS WORDCOUNT ─────────────────────────────────────────────────────── OK   0.1s ──[0m
+
+[34m── DRYDOCK BUILD WORDCOUNT ───────────────────────────────────────────────────────── 20:41:16 ──[0m
+[2m   drydock build WordCount --override --repair-attempts 6
+[0m[2m │ [0mBuild: WordCount
+[2m │ [0mscope: entire project
+[2m │ [0mfrontier: cli-foundation
+[2m │ [0m
+[2m │ [0mBLOCK block-1  name="Block 1 · Foundational"  calls_max=7
+[2m │ [0m  story=cli-foundation  "Establish the Python CLI project and test runner."
+[2m │ [0m
+[2m │ [0m  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+[2m │ [0m    result=ok  rc=0  execution=20261225.014117.683Z-a8a5da54
+[2m │ [0m    status  1/1 checks passed
+[2m │ [0m      story=cli-foundation  1/1 checks passed
+[2m │ [0m        check=5dad4259-ee04-50dc-a505-afd91fa4100c  PASS
+[2m │ [0m
+[2m │ [0m  DONE  story=cli-foundation  state=closed/implemented  execution=20261225.014117.683Z-a8a5da54  elapsed=56.7s
+[2m │ [0m
+[2m │ [0mBLOCK block-2  name="Block 2 · Service"  calls_max=7
+[2m │ [0m  story=count-stdin  "Count words from standard input."
+[2m │ [0m  story=reject-arguments  "Reject command-line arguments."
+[2m │ [0m  story=reject-invalid-utf8  "Reject input that is not valid UTF-8."
+[2m │ [0m
+[2m │ [0m  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+[2m │ [0m    result=ok  rc=0  execution=20261225.014214.731Z-feee71fd
+[2m │ [0m    status  1/3 checks passed
+[2m │ [0m      story=reject-invalid-utf8  1/1 checks passed
+[2m │ [0m        check=5e59a91b-bebf-559a-938c-dc25a8c0ad04  PASS
+[2m │ [0m      story=count-stdin  0/1 checks passed
+[2m │ [0m        check=b814c52f-ae8c-5807-be76-4e9a4e03e115  UNVERIFIED
+[2m │ [0m      story=reject-arguments  0/1 checks passed
+[2m │ [0m        check=96950161-3ebf-5fbd-ba6f-56b4764bfe7b  UNVERIFIED
+[2m │ [0m
+[2m │ [0m  DONE  story=count-stdin  state=closed/implemented  execution=20261225.014214.731Z-feee71fd  elapsed=38.5s
+[2m │ [0m
+[2m │ [0m  DONE  story=verify-suite  state=closed/implemented  elapsed=3.4s
+[2m │ [0mcleanup: removed 1 temporary build working copy
+[2m │ [0m
+[2m │ [0mresult: 5 built, 0 failed, 0 unchanged
+[2m │ [0melapsed: 1 minute 40 seconds
+[2m │ [0mtime: agent 1m32s (2 calls) · checks 8s (10 runs, 18 checks) · other 1s
+[32m── DRYDOCK BUILD WORDCOUNT ──────────────────────────────────────────────────── OK   1m 40.5s ──[0m
+
+[34m── DRYDOCK STATUS WORDCOUNT [2] ──────────────────────────────────────────────────── 20:42:56 ──[0m
+[2m   drydock status WordCount --ready
+[0m[2m │ [0mNOT READY: WordCount  (no buildable frontier)
+[32m── DRYDOCK STATUS WORDCOUNT [2] ──────────────────────────────────────────── NOT READY   0.1s ──[0m
+
+[34m── DRYDOCK STATUS WORDCOUNT [3] ──────────────────────────────────────────────────── 20:42:56 ──[0m
+[2m   drydock status WordCount --check
+[0m[2m │ [0mINCOMPLETE: WordCount  (5 closed/implemented)
+[32m── DRYDOCK STATUS WORDCOUNT [3] ─────────────────────────────────────────── INCOMPLETE   0.1s ──[0m
+
+[34m── DRYDOCK DIAGNOSE WORDCOUNT ────────────────────────────────────────────────────── 20:42:57 ──[0m
+[2m   drydock diagnose WordCount --apply
+[0m[2m │ [0m══ Run Diagnosis · DRYDOCK DIAGNOSE · WordCount ════════════════════════════════════════════════════
+[2m │ [0m  ✓ Drydock recorded no live failure for WordCount
+[2m │ [0m
+[2m │ [0m  [OK]   INIT      2026-12-24 20:39
+[2m │ [0m  [OK]   ANALYZE   2026-12-24 20:39
+[2m │ [0m  [OK]   PLAN      2026-12-24 20:41
+[2m │ [0m  [OK]   BUILD     2026-12-24 20:42
+[2m │ [0m  [--]   SCORE     not run
+[2m │ [0m
+[2m │ [0m── Diagnosing ──────────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m2026-12-24 20:42:57 EST  Calling CODEX/gpt-6-luna (diagnose)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (diagnose)  rc=0
+[2m │ [0m
+[2m │ [0m── Root Cause ──────────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m  The BUILD stage completed historically, but the current state is stalled because the recorded
+[2m │ [0m  acceptance declarations leave stories unverified or uncovered, so there is no buildable frontier.
+[2m │ [0m  This is a specification defect: `every criterion this story declared settled UNVERIFIED` in
+[2m │ [0m  `MANIFEST.md` line 39 means the count story has no measured acceptance result. The run does not
+[2m │ [0m  record a live failure or enough detail to recover the specific acceptance setup failure, so no
+[2m │ [0m  product defect can be established.
+[2m │ [0m
+[2m │ [0m── Details ─────────────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m  • `MANIFEST.md:18` — `cli-foundation` is implemented but has no governed acceptance command.
+[2m │ [0m  • `MANIFEST.md:39` — `count-stdin` has criteria settled UNVERIFIED; nothing was measured against
+[2m │ [0m    the built code.
+[2m │ [0m  • `MANIFEST.md:66` — `reject-arguments` has criteria settled UNVERIFIED; nothing was measured
+[2m │ [0m    against the built code.
+[2m │ [0m  • `MANIFEST.md:88` and `MANIFEST.md:112` — `reject-invalid-utf8` and `verify-suite` have no
+[2m │ [0m    governed acceptance command.
+[2m │ [0m  • `blueprint/FEATURE-WordCount.md:29-45` — `wordcount-delivery` lists the supplied baseline cases
+[2m │ [0m    but only runs `sources/baseline.py --list`; it does not exercise the application.
+[2m │ [0m  • `DECISIONS.json` — the two build-skip records say `PREBUILD_PASSES empty-tree`; these skipped
+[2m │ [0m    checks remain untested, not passed.
+[2m │ [0m  • `Run` — stop is `no live failure recorded`; no stopping message or command transcript is
+[2m │ [0m    available.
+[2m │ [0m  • `Stage ladder` — INIT, ANALYZE, PLAN, and BUILD are historical successes; SCORE was not run.
+[2m │ [0m
+[2m │ [0m── Commander Feedback Requested ────────────────────────────────────────────────────────────────────
+[2m │ [0m  None.
+[2m │ [0m
+[2m │ [0m── Code/Blueprint Repair ───────────────────────────────────────────────────────────────────────────
+[2m │ [0m  1. Add a direct word-count acceptance check
+[2m │ [0m     blueprint/FEATURE-WordCount.md  +1 -0
+[2m │ [0m    --- a/blueprint/FEATURE-WordCount.md
+[2m │ [0m    +++ b/blueprint/FEATURE-WordCount.md
+[2m │ [0m    @@ -27,6 +27,7 @@
+[2m │ [0m     ## Programmatic Acceptance
+[2m │ [0m
+[2m │ [0m     === AC wordcount-delivery ===
+[2m │ [0m    +Intent: The application counts words using only the six specified ASCII separators.
+[2m │ [0m     Intent: The supplied conformance cases for standard-input word counting pass, including empty input, separators, multiple lines, Unicode words, and non-ASCII separators.
+[2m │ [0m     Suite: scoped
+[2m │ [0m     Probe: --list
+[2m │ [0m
+[2m │ [0m── Not Offered ─────────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m  Proposed but not verified against the current files:
+[2m │ [0m  • Add acceptance coverage for strict UTF-8 rejection (blueprint/FEATURE-UTF8Validation.md) —
+[2m │ [0m    FEATURE-UTF8Validation.md [utf8-rejects-invalid-input] duplicate acceptance criterion id
+[2m │ [0m  • Add acceptance coverage for the CLI foundation (blueprint/ARCHITECTURE.md) — ARCHITECTURE.md
+[2m │ [0m    [architecture-entrypoint] duplicate acceptance criterion id
+[2m │ [0m  • Add acceptance coverage for full conformance verification (blueprint/VERIFICATION.md) —
+[2m │ [0m    VERIFICATION.md [verification-full-suite] duplicate acceptance criterion id
+[2m │ [0m
+[2m │ [0m── Missing Evidence ────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m  Conclusions were reached without:
+[2m │ [0m  no command transcript found in logs/, SCORECARD.md
+[2m │ [0m
+[2m │ [0m── Report ──────────────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m  Markdown  /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/DIAGNOSE_20261225.014329.347Z.md
+[2m │ [0m  Page      /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/DIAGNOSE_20261225.014329.347Z.html
+[2m │ [0m
+[2m │ [0m── Code/Blueprint Repair ───────────────────────────────────────────────────────────────────────────
+[2m │ [0m  ✓ Applied 1 amendment(s) to blueprint/FEATURE-WordCount.md.
+[2m │ [0m  1 routine repair(s) annotated in /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/DIAGNOSE_20261225.014329.347Z.md; no review needed.
+[2m │ [0m  ✓ Reset 1 Manifest block(s) to pending for rebuild:
+[2m │ [0m      count-stdin.
+[2m │ [0m  Repair outcome: buildable — frontier: block-2.
+[2m │ [0m  ✓ Committed repairs to the Target repository as 7730e62.
+[2m │ [0m
+[32m── DRYDOCK DIAGNOSE WORDCOUNT ──────────────────────────────────────────────────── OK   32.4s ──[0m
+
+[34m── DRYDOCK STATUS WORDCOUNT [4] ──────────────────────────────────────────────────── 20:43:29 ──[0m
+[2m   drydock status WordCount --ready
+[0m[2m │ [0mREADY TO BUILD: WordCount  (frontier: block-2)
+[32m── DRYDOCK STATUS WORDCOUNT [4] ─────────────────────────────────────── READY TO BUILD   0.1s ──[0m
+
+[34m── DRYDOCK BUILD WORDCOUNT [2] ───────────────────────────────────────────────────── 20:43:29 ──[0m
+[2m   drydock build WordCount --override --repair-attempts 6
+[0m[2m │ [0mBuild: WordCount
+[2m │ [0mscope: entire project
+[2m │ [0mfrontier: count-stdin
+[2m │ [0m
+[2m │ [0mBLOCK block-2  name="Block 2 · Service"  calls_max=7
+[2m │ [0m  story=count-stdin  "Count words from standard input."
+[2m │ [0m  gates=reject-arguments,reject-invalid-utf8
+[2m │ [0m
+[2m │ [0m  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+[2m │ [0m    result=ok  rc=0  execution=20261225.014330.354Z-0c2ce833
+[2m │ [0m    status  0/1 checks passed
+[2m │ [0m      story=count-stdin  0/1 checks passed
+[2m │ [0m        check=b814c52f-ae8c-5807-be76-4e9a4e03e115  UNVERIFIED
+[2m │ [0m
+[2m │ [0m  FAILED  block=block-2  state=closed/failed  execution=20261225.014330.354Z-0c2ce833  elapsed=18.5s
+[2m │ [0mcleanup: removed 1 temporary build working copy
+[2m │ [0m
+[2m │ [0mresult: 0 built, 1 failed, 0 unchanged
+[2m │ [0melapsed: 18 seconds
+[2m │ [0mtime: agent 18s (1 calls) · checks 0s (2 runs, 2 checks) · other 0s
+[2m │ [0m
+[2m │ [0mBUILD STALLED — 1 block(s) outstanding and none could advance:
+[2m │ [0m  count-stdin
+[2m │ [0m
+[2m │ [0m========================================================================
+[2m │ [0mBUILD FAILED: WordCount  (1 step)
+[2m │ [0m========================================================================
+[2m │ [0m
+[2m │ [0m  Failure
+[2m │ [0m    Provenance
+[2m │ [0m      Target: WordCount
+[2m │ [0m      Block: Block 2 · Service [block-2]
+[2m │ [0m      Story: Count words from standard input. [count-stdin]
+[2m │ [0m    Cause: Refit governing set incomplete: every required criterion and governed gate must pass
+[2m │ [0m    acceptance: 0/1 passing · baseline 1/1 · unchanged
+[2m │ [0m    Acceptance checks:
+[2m │ [0m      Acceptance: b814c52f-ae8c-5807-be76-4e9a4e03e115
+[2m │ [0m      Intent: The application counts words using only the six specified ASCII separators. The supplied conformance cases for standard-input word counting pass, including empty input, separators, multiple lines, Unicode words, and non-ASCII separators.
+[2m │ [0m      Source: FEATURE-WordCount.md
+[2m │ [0m    Result
+[2m │ [0m      Process exit code: (stopped by the harness)
+[2m │ [0m      Error: excluded check: PREBUILD_PASSES empty-tree
+[2m │ [0m    Recovery
+[2m │ [0m      Resolve the named verification, execution or gate failures through Drydock. Missing verification requires an actual baseline observation by Build; preserve evidence and correct the framework/tooling before retrying. Do not edit evidence or substitute dependencies to manufacture a pass. Then run: drydock build WordCount --step block-2
+[2m │ [0m    agent blockers:
+[2m │ [0m      - None
+[2m │ [0m    execution: 20261225.014330.354Z-0c2ce833
+[2m │ [0m    evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/evidence/block-2.md
+[2m │ [0m
+[2m │ [0m  Next
+[2m │ [0m    Resolve the named verification, execution or gate failures through Drydock. Missing verification requires an actual baseline observation by Build; preserve evidence and correct the framework/tooling before retrying. Do not edit evidence or substitute dependencies to manufacture a pass. Then run: drydock build WordCount --step block-2
+[2m │ [0m========================================================================
+[2m │ [0m
+[2m │ [0m========================================================================
+[2m │ [0mPOST-LLM FAILURE  ·  build  ·  Refit governing set incomplete: every required criterion and governed gate must pass
+[2m │ [0m========================================================================
+[2m │ [0m
+[2m │ [0m  No usable publication proof: every criterion passed without proving
+[2m │ [0m  behavior and no independent governed gate passed. Excluded criteria:
+[2m │ [0m  wordcount-delivery (b814c52f-ae8c-5807-be76-4e9a4e03e115):
+[2m │ [0m  PREBUILD_PASSES
+[2m │ [0m
+[2m │ [0m  Recovery
+[2m │ [0m    Resolve the named verification, execution or gate failures
+[2m │ [0m    through Drydock. Missing verification requires an actual
+[2m │ [0m    baseline observation by Build; preserve evidence and correct the
+[2m │ [0m    framework/tooling before retrying. Do not edit evidence or
+[2m │ [0m    substitute dependencies to manufacture a pass. Then run: drydock
+[2m │ [0m    build WordCount --step block-2
+[2m │ [0m
+[2m │ [0m========================================================================
+[2m │ [0mRun Failed - Next Steps
+[2m │ [0m  Target   WordCount
+[2m │ [0m  Failed   count-stdin — closed/failed: Refit governing set incomplete: every required criterion and governed gate must pass
+[2m │ [0m  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace drydock diagnose WordCount --no-apply
+[31m ! [0merror: build failed for WordCount: 1 step(s)
+[31m ! [0m  Run Failed - Next Steps
+[31m ! [0m  Target   WordCount
+[31m ! [0m  Failed   count-stdin — closed/failed: Refit governing set incomplete: every required criterion and governed gate must pass
+[31m ! [0m  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace drydock diagnose WordCount --no-apply
+[31m╭─ STEP ERROR: DRYDOCK BUILD WORDCOUNT [2] ────────────────────────────────────────────╮[0m
+[31m│ Command exited 1 | 18.9s                                                             │[0m
+[31m│ error: build failed for WordCount: 1 step(s)                                         │[0m
+[31m│ Run Failed - Next Steps                                                              │[0m
+[31m│ Target   WordCount                                                                   │[0m
+[31m│ Failed   count-stdin — closed/failed: Refit governing set incomplete: every required │[0m
+[31m│ criterion and governed gate must pass                                                │[0m
+[31m╰──────────────────────────────────────────────────────────────────────────────────────╯[0m
+
+[34m── DRYDOCK DIAGNOSE WORDCOUNT [2] ────────────────────────────────────────────────── 20:43:48 ──[0m
+[2m   drydock diagnose WordCount --apply
+[0m[2m │ [0m══ Run Diagnosis · DRYDOCK DIAGNOSE · WordCount ════════════════════════════════════════════════════
+[2m │ [0m  ✗ Drydock failed at BUILD
+[2m │ [0m
+[2m │ [0m  [OK]   INIT      2026-12-24 20:39
+[2m │ [0m  [OK]   ANALYZE   2026-12-24 20:39
+[2m │ [0m  [OK]   PLAN      2026-12-24 20:41
+[2m │ [0m  [FAIL] BUILD     2026-12-24 20:43   1 step(s) failed
+[2m │ [0m  [--]   SCORE     not run
+[2m │ [0m
+[2m │ [0m── Recorded evidence · Model Diagnosis Not Run ─────────────────────────────────────────────────────
+[2m │ [0m  Refit governing set incomplete: every required criterion and governed gate must pass
+[2m │ [0m  No usable publication proof: every criterion passed without proving behavior and no independent governed gate passed. Excluded criteria: wordcount-delivery (b814c52f-ae8c-5807-be76-4e9a4e03e115): PREBUILD_PASSES
+[2m │ [0m  No LLM call was made.
+[2m │ [0m
+[2m │ [0m── Code/Blueprint Repair ───────────────────────────────────────────────────────────────────────────
+[2m │ [0m  Resolve the named verification, execution or gate failures through Drydock. Missing verification requires an actual baseline observation by Build; preserve evidence and correct the framework/tooling before retrying. Do not edit evidence or substitute dependencies to manufacture a pass. Then run: drydock build WordCount --step block-2
+[2m │ [0m── Report ──────────────────────────────────────────────────────────────────────────────────────────
+[2m │ [0m  Markdown  /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/DIAGNOSE_20261225.014348.574Z.md
+[2m │ [0m  Page      /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/DIAGNOSE_20261225.014348.574Z.html
+[2m │ [0m
+[31m╭─ STEP ERROR: DRYDOCK DIAGNOSE WORDCOUNT [2] ─╮[0m
+[31m│ Command exited 1 | 0.2s                      │[0m
+[31m╰──────────────────────────────────────────────╯[0m
+
+[34m── DRYDOCK BUILD STATUS WORDCOUNT [2] ────────────────────────────────────────────── 20:43:48 ──[0m
+[2m   drydock build status WordCount
+[0m[31m ! [0mdrydock build refused: WordCount is blocked.
+[31m╭─ A BLOCKER WAS FOUND ───────────────────────────────────────────────────────────────────────────────────────────────╮[0m
+[31m│ Command: drydock uat WordCount                                                                                      │[0m
+[31m│ Time: 2026-12-24T20:43:48-05:00                                                                                     │[0m
+[31m│ Description: initial-build-2                                                                                        │[0m
+[31m│   drydock build WordCount exited 1.                                                                                 │[0m
+[31m│                                                                                                                     │[0m
+[31m│   stderr:                                                                                                           │[0m
+[31m│   error: build failed for WordCount: 1 step(s)                                                                      │[0m
+[31m│     Run Failed - Next Steps                                                                                         │[0m
+[31m│     Target   WordCount                                                                                              │[0m
+[31m│     Failed   count-stdin — closed/failed: Refit governing set incomplete: every required criterion and governed     │[0m
+[31m│     gate must pass                                                                                                  │[0m
+[31m│     Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace drydock    │[0m
+[31m│     diagnose WordCount --no-apply                                                                                   │[0m
+[31m│                                                                                                                     │[0m
+[31m│   Evidence:                                                                                                         │[0m
+[31m│     stderr:                                                                                                         │[0m
+[31m│     /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/evidence/commands/15-initial-build-2.stderr.log │[0m
+[31m│     stdout:                                                                                                         │[0m
+[31m│     /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/evidence/commands/15-initial-build-2.stdout.log │[0m
+[31m│   The build did not complete. UAT stopped before acceptance tests and scoring because the application is            │[0m
+[31m│   unfinished. Resolve the build error above before rerunning UAT.                                                   │[0m
+[31m│ Repair: Fix the error above, then rerun drydock uat WordCount.                                                      │[0m
+[31m╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+[31m ! [0mBlocker details: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/BLOCKERS.md
+[31m ! [0mResolve the reported error, then rerun the command shown above.
+[31m╭─ STEP ERROR: DRYDOCK BUILD STATUS WORDCOUNT [2] ─────────────────────────────────────────────────╮[0m
+[31m│ Command exited 1 | 0.1s                                                                          │[0m
+[31m│ drydock build refused: WordCount is blocked.                                                     │[0m
+[31m│ ╭─ A BLOCKER WAS FOUND                                                                           │[0m
+[31m│ ───────────────────────────────────────────────────────────────────────────────────────────────╮ │[0m
+[31m│ │ Command: drydock uat WordCount                                                                 │[0m
+[31m│ │                                                                                                │[0m
+[31m│ │ Time: 2026-12-24T20:43:48-05:00                                                                │[0m
+[31m│ │                                                                                                │[0m
+[31m╰──────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+
+[31m╭─ UAT FAILED: WordCount ─────────────────────────────────────────────────────────────────────────────────────────╮[0m
+[31m│ Run: 20261225.013912 | Execution: ERROR | Acceptance: NOT_RUN                                                   │[0m
+[31m│ Verdict: expected PASSED, observed ERROR                                                                        │[0m
+[31m│ BLOCKED: WordCount | Uat Stage                                                                                  │[0m
+[31m│ Last failed command: step 16: initial-diagnose-2 (exit 1)                                                       │[0m
+[31m│ drydock diagnose WordCount --apply                                                                              │[0m
+[31m│ Error: WordCount: stopped at initial-build-2: drydock build WordCount exited 1.  stderr: error: build failed    │[0m
+[31m│ for WordCount: 1 step(s)   Run Failed - Next Steps   Target   WordCount   Failed   count-stdin — closed/failed: │[0m
+[31m│ Refit governing set incomplete: every required criterion and governed gate must pass   Next                     │[0m
+[31m│ DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace drydock diagnose    │[0m
+[31m│ WordCount --no-apply  Evidence:   stderr:                                                                       │[0m
+[31m│ /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/evidence/commands/15-initial-build-2.stderr.log │[0m
+[31m│ stdout:                                                                                                         │[0m
+[31m│ /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/evidence/commands/15-initial-build-2.stdout.log │[0m
+[31m│ initial-build-2 exited 1                                                                                        │[0m
+[31m╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m

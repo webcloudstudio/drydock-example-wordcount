@@ -1,0 +1,703 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "init",
+        "WordCount"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 79,
+      "label": "01-init",
+      "returncode": 0,
+      "sequence": 1,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/01-init.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 562,
+        "path": "evidence/commands/01-init.stdout.log",
+        "sha256": "2dfed972a039434bf4698fa3959d378654ab9e8ccd21cb76e2559aaedf701590"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "import",
+        "WordCount",
+        "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/sources",
+        "--format",
+        "markdown"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 93,
+      "label": "02-import-sources",
+      "returncode": 0,
+      "sequence": 2,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/02-import-sources.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 414,
+        "path": "evidence/commands/02-import-sources.stdout.log",
+        "sha256": "f888082d0f935c0f1d7516ca890bd37d64336e5fdec92290363da7a809d36f9e"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "analyze",
+        "WordCount"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 28665,
+      "label": "03-analyze",
+      "returncode": 0,
+      "sequence": 3,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/03-analyze.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 547,
+        "path": "evidence/commands/03-analyze.stdout.log",
+        "sha256": "33e56e04d772b3c6301db875b88350fba2ec7f5ccf77595f966a8511f5b845fe"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "plan",
+        "WordCount",
+        "--override"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 94532,
+      "label": "04-plan",
+      "returncode": 0,
+      "sequence": 4,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/04-plan.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3435,
+        "path": "evidence/commands/04-plan.stdout.log",
+        "sha256": "470248892c0eb3088a69d28e85fc60d721386a5e4bbb7e7362d76a1b6aedf16d"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "plan",
+        "verify",
+        "WordCount"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 175,
+      "label": "05-plan-verify",
+      "returncode": 0,
+      "sequence": 5,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/05-plan-verify.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 700,
+        "path": "evidence/commands/05-plan-verify.stdout.log",
+        "sha256": "531c94632ffe8c22abfec0ee2b8e2be8c8f553a33444d163a9a34dd747e40e38"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "WordCount"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 140,
+      "label": "06-after-plan-build-status",
+      "returncode": 0,
+      "sequence": 6,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/06-after-plan-build-status.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1041,
+        "path": "evidence/commands/06-after-plan-build-status.stdout.log",
+        "sha256": "d294828c784573415bcbd1daff799f673e41c21a6984467102e90e321f8163a0"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "WordCount"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 105,
+      "label": "07-after-plan-target-status",
+      "returncode": 0,
+      "sequence": 7,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/07-after-plan-target-status.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1309,
+        "path": "evidence/commands/07-after-plan-target-status.stdout.log",
+        "sha256": "d459f23fd80dc229a47506babc2912beb8322d38959616b4b423f09e69797f93"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 84,
+      "label": "08-after-plan-workspace-status",
+      "returncode": 0,
+      "sequence": 8,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/08-after-plan-workspace-status.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 752,
+        "path": "evidence/commands/08-after-plan-workspace-status.stdout.log",
+        "sha256": "7b03a67b2a87636bf7bbda0c77a7be5dd0618a7da4428021862b406f54dad43d"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "WordCount",
+        "--ready"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 140,
+      "label": "09-initial-ready",
+      "returncode": 0,
+      "sequence": 9,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/09-initial-ready.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 47,
+        "path": "evidence/commands/09-initial-ready.stdout.log",
+        "sha256": "48e30f7f5be57d47ab73bb50b8547389e3c643842cae65720efd5d4225cf630c"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "WordCount",
+        "--override",
+        "--repair-attempts",
+        "6"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 100537,
+      "label": "10-initial-build-1",
+      "returncode": 0,
+      "sequence": 10,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/10-initial-build-1.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2785,
+        "path": "evidence/commands/10-initial-build-1.stdout.log",
+        "sha256": "965ad8a43d97ebc7ad90f4ebfc6b6f9bbc6e894dd258975c60647af36ba3fc84"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "WordCount",
+        "--ready"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 131,
+      "label": "11-initial-ready",
+      "returncode": 1,
+      "sequence": 11,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/11-initial-ready.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 46,
+        "path": "evidence/commands/11-initial-ready.stdout.log",
+        "sha256": "2492f69e17abdef353f544b9a007d36a0a73be2ed13153e539b98941d7b06324"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "WordCount",
+        "--check"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 104,
+      "label": "12-initial-complete",
+      "returncode": 1,
+      "sequence": 12,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/12-initial-complete.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 46,
+        "path": "evidence/commands/12-initial-complete.stdout.log",
+        "sha256": "baf3990746510cc68e480767320ab60c03d47e5997cdd562b1334703b370a85c"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "diagnose",
+        "WordCount",
+        "--apply"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 32359,
+      "label": "13-initial-diagnose-1",
+      "returncode": 0,
+      "sequence": 13,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/13-initial-diagnose-1.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6576,
+        "path": "evidence/commands/13-initial-diagnose-1.stdout.log",
+        "sha256": "ddfc184a4074e01cfa0a2bac132ccfc08b85d925894ef36823978544306017fe"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "WordCount",
+        "--ready"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 137,
+      "label": "14-initial-ready",
+      "returncode": 0,
+      "sequence": 14,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/14-initial-ready.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 47,
+        "path": "evidence/commands/14-initial-ready.stdout.log",
+        "sha256": "57851132e74366f09965efa3c80f05fa136ad8404999884cfa6837cf5120fcdc"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "WordCount",
+        "--override",
+        "--repair-attempts",
+        "6"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 18916,
+      "label": "15-initial-build-2",
+      "returncode": 1,
+      "sequence": 15,
+      "stderr": {
+        "bytes": 360,
+        "path": "evidence/commands/15-initial-build-2.stderr.log",
+        "sha256": "22a04326fd8d6ec156c6a8fda94d4f8bdad318b1481ada5157cd7e0f7be404de"
+      },
+      "stdout": {
+        "bytes": 4425,
+        "path": "evidence/commands/15-initial-build-2.stdout.log",
+        "sha256": "6e649baf6c2af076aa42c807db733fd1d254717b41db8822923677b617310db3"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "diagnose",
+        "WordCount",
+        "--apply"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 157,
+      "label": "16-initial-diagnose-2",
+      "returncode": 1,
+      "sequence": 16,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/16-initial-diagnose-2.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2321,
+        "path": "evidence/commands/16-initial-diagnose-2.stdout.log",
+        "sha256": "d95a66af9669698082792178777f65f466cbac44cd2b2fdcf9e3aec0942c5c24"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "WordCount"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace",
+      "elapsed_ms": 66,
+      "label": "17-after-initial-build-build-status",
+      "returncode": 1,
+      "sequence": 17,
+      "stderr": {
+        "bytes": 3636,
+        "path": "evidence/commands/17-after-initial-build-build-status.stderr.log",
+        "sha256": "0bece05cb7738565b483f6f8a79894d5d4c1036bd65a3caa50ec9745253ee403"
+      },
+      "stdout": {
+        "bytes": 73,
+        "path": "evidence/commands/17-after-initial-build-build-status.stdout.log",
+        "sha256": "1f9872d68d97e23e59c15c7b22a1555c25609caf3ee7279562178a511fa41af4"
+      }
+    }
+  ],
+  "llm_artifacts": [
+    {
+      "bytes": 64743,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.013912.427Z_wordcount_analyze_codex.prompt.md",
+      "sha256": "1648d2fb0125e9f454727dda32b67cdfa9cbca973c2eaeefc3f5a52e750c8b25"
+    },
+    {
+      "bytes": 177231,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.013941.150Z_wordcount_plan_codex.prompt.md",
+      "sha256": "fb0aee9718cf9071ae1587be33744ac1cae8bf568baf8eea90df8145d2691084"
+    },
+    {
+      "bytes": 183096,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.014001.167Z_wordcount_plan_codex.prompt.md",
+      "sha256": "00627ce26aba068035179a79a0a43a550add42a357513d90e9d4541b9595678d"
+    },
+    {
+      "bytes": 113979,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.014022.593Z_wordcount_plan_codex.prompt.md",
+      "sha256": "631c43f0740947350795d40b6779ccc9d495b3ea8bdf6618655643f25df198b4"
+    },
+    {
+      "bytes": 3995,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.014056.202Z_wordcount_lineage_attribute_codex.prompt.md",
+      "sha256": "0fc043e51ec51f064e39d1c00c401c9ee143f9ca3afea2c6dcd726396a9dc2d8"
+    },
+    {
+      "bytes": 3474,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.014106.143Z_wordcount_lineage_attribute_codex.prompt.md",
+      "sha256": "ca078d393dc26c635987368193c4c3974455caeb47a1d1ab1bae7b6317b2893b"
+    },
+    {
+      "bytes": 3764,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.014109.030Z_wordcount_lineage_attribute_codex.prompt.md",
+      "sha256": "2418117719a960121ee03fb23eab603654e53bb068fe971617a0040ca4efdbd4"
+    },
+    {
+      "bytes": 9194,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.014112.328Z_wordcount_lineage_attribute_codex.prompt.md",
+      "sha256": "d91a7a801ff1f15970cdb3baf3d25f097ba69cd16df8711cbb4594a59e6611a9"
+    },
+    {
+      "bytes": 31081,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.014117.683Z_wordcount_build_codex.prompt.md",
+      "sha256": "52aee6b09d4afbd4deba330a6907eecfedac27ddf23b5178753d1144a214c677"
+    },
+    {
+      "bytes": 32613,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.014214.731Z_wordcount_build_codex.prompt.md",
+      "sha256": "169c8c8caddb616e656235fb2a5f01a3c495198d50565e2e83b1bea0b3aa5126"
+    },
+    {
+      "bytes": 31646,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261225.014330.354Z_wordcount_build_codex.prompt.md",
+      "sha256": "aefce339c7a8871f4fc97d8ecbad70c64982a86144c318e1b1fea8386259ffdb"
+    },
+    {
+      "bytes": 6185,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.013912.427Z_wordcount_analyze_codex.output.txt",
+      "sha256": "c929876e629afb234d12e6366a3d259b79699a8400a04e7068c342b09525ab0b"
+    },
+    {
+      "bytes": 3938,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.013941.150Z_wordcount_plan_codex.output.txt",
+      "sha256": "df94ab6332d675cf84d0960712ddb1e515133c3057c6f4456875b139653944dd"
+    },
+    {
+      "bytes": 3808,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.014001.167Z_wordcount_plan_codex.output.txt",
+      "sha256": "839f4cfa87d91fc3c844fb8ed11a5b0702c07dba843e1a9e91ca57d7bb97b67b"
+    },
+    {
+      "bytes": 7341,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.014022.593Z_wordcount_plan_codex.output.txt",
+      "sha256": "028d10e97074b724a6d4a72d28372ee1e897a92610cf9d9532d593c47b2c1245"
+    },
+    {
+      "bytes": 1550,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.014056.202Z_wordcount_lineage_attribute_codex.output.txt",
+      "sha256": "c1b32982566bcba10884f9754caf3b2d6d8b2a7ee49485ff09cdb92f69d921ae"
+    },
+    {
+      "bytes": 186,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.014106.143Z_wordcount_lineage_attribute_codex.output.txt",
+      "sha256": "ab8bde2a7daff28dfeecc95bc57155d264dcfcbcfbe474b3ee88a91799121ae7"
+    },
+    {
+      "bytes": 255,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.014109.030Z_wordcount_lineage_attribute_codex.output.txt",
+      "sha256": "d3f4801d4d0bc09d967d71c0d82399a5f7e134a91aaa3c96353d335cefef6a59"
+    },
+    {
+      "bytes": 186,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.014112.328Z_wordcount_lineage_attribute_codex.output.txt",
+      "sha256": "ab8bde2a7daff28dfeecc95bc57155d264dcfcbcfbe474b3ee88a91799121ae7"
+    },
+    {
+      "bytes": 765,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.014117.683Z_wordcount_build_codex.output.txt",
+      "sha256": "1bbff6a7ba403f34d449607e9970c6b4b3d304452cb4996ac9ae119e8a001a9f"
+    },
+    {
+      "bytes": 765,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.014214.731Z_wordcount_build_codex.output.txt",
+      "sha256": "d9a18095c1bf4d03aec68a0a0093a13d693561f51584765a13263cc4df92c310"
+    },
+    {
+      "bytes": 277,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261225.014330.354Z_wordcount_build_codex.output.txt",
+      "sha256": "dcb9d8d7d73b26996ff4f64eef85484a2b20e2eaad3e80070d5afc9cfb833b22"
+    },
+    {
+      "bytes": 6700,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.013912.427Z_wordcount_analyze_codex.raw.jsonl",
+      "sha256": "16e65799352578eb162b0bbef11bfdf502d3f03085bd60637add473d7cbafcf4"
+    },
+    {
+      "bytes": 4468,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.013941.150Z_wordcount_plan_codex.raw.jsonl",
+      "sha256": "d4f5c46995722571ae4d4e816ec73656c8b8b4824426cbe654b20071faad0d2d"
+    },
+    {
+      "bytes": 4338,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.014001.167Z_wordcount_plan_codex.raw.jsonl",
+      "sha256": "b857623ec3e41ffd79e3d8d51e9be08ec84911608a9a5d648ebf9bac29196deb"
+    },
+    {
+      "bytes": 8018,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.014022.593Z_wordcount_plan_codex.raw.jsonl",
+      "sha256": "320381d99ed6196e90da0ceb6a9dd199d7081b3adc8339f55be1173643c90d59"
+    },
+    {
+      "bytes": 1983,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.014056.202Z_wordcount_lineage_attribute_codex.raw.jsonl",
+      "sha256": "b083e023ea60f828bf81398e01f302ff8b3ea260ff36758de93f3df9c5ef0b7d"
+    },
+    {
+      "bytes": 566,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.014106.143Z_wordcount_lineage_attribute_codex.raw.jsonl",
+      "sha256": "07912fc774f90776bd4ca6c05c591254bf52c88cd58cc295cf829e05cb68a1cb"
+    },
+    {
+      "bytes": 639,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.014109.030Z_wordcount_lineage_attribute_codex.raw.jsonl",
+      "sha256": "2604183d35bfb62a115238a22f806b7ab8c8a314681700d67358df08b3cd536c"
+    },
+    {
+      "bytes": 566,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.014112.328Z_wordcount_lineage_attribute_codex.raw.jsonl",
+      "sha256": "3f2cdbb70c113ebcb1d4913b95cd8f84261b53815ce26d6d50a9525dbfda7af5"
+    },
+    {
+      "bytes": 20724,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.014117.683Z_wordcount_build_codex.raw.jsonl",
+      "sha256": "1ed43180ec4bc35d2834e82c7891260d59d86387015d7bb5849eb13fe9bbcbc4"
+    },
+    {
+      "bytes": 19203,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.014214.731Z_wordcount_build_codex.raw.jsonl",
+      "sha256": "cacad414efc7e60a2733227e3eb00388b861238bb3c2b2ba74637a0aceda0e4c"
+    },
+    {
+      "bytes": 17730,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261225.014330.354Z_wordcount_build_codex.raw.jsonl",
+      "sha256": "61200c954dd3e3d52f8c19295dffd56015fc53f924655fe84b6a70d62d1a9192"
+    },
+    {
+      "bytes": 192,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.013912.427Z_wordcount_analyze_codex.llm.log",
+      "sha256": "c845d86a6eaa3a51d119ceb11c2db2b92c24d1a0250f0c5c7ba3606674cea63c"
+    },
+    {
+      "bytes": 209,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.013941.150Z_wordcount_plan_codex.llm.log",
+      "sha256": "799f3bcc277ffd5dd49f660faff358308550856e57ab2bbd5b359391f2d36e0d"
+    },
+    {
+      "bytes": 222,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.014001.167Z_wordcount_plan_codex.llm.log",
+      "sha256": "7e896efcca5e9bd7e2309fb31cfd8ac3f9fe1fc5ba75f15b990e181bea528ed9"
+    },
+    {
+      "bytes": 228,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.014022.593Z_wordcount_plan_codex.llm.log",
+      "sha256": "3feadf80e651047420b0f14c35f636f6ed0c2c0405dbe8562fbff4e148863980"
+    },
+    {
+      "bytes": 208,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.014056.202Z_wordcount_lineage_attribute_codex.llm.log",
+      "sha256": "ad4a7fb0edee76b9d5404e2198fc213b50d2fdbba88f82c807c9a8ce4a6aa315"
+    },
+    {
+      "bytes": 207,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.014106.143Z_wordcount_lineage_attribute_codex.llm.log",
+      "sha256": "58c722ed691647fbb2ee3483fc7967626b14421e563f02b1665411cc7fc33d73"
+    },
+    {
+      "bytes": 207,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.014109.030Z_wordcount_lineage_attribute_codex.llm.log",
+      "sha256": "6196032cca7c59fed2d1b65ca324c8275a926e1da650127b3e841f8dec186781"
+    },
+    {
+      "bytes": 207,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.014112.328Z_wordcount_lineage_attribute_codex.llm.log",
+      "sha256": "4031f200bd2b0c281cd897bf475d20d196e611dcf0c1235845c92a512e249887"
+    },
+    {
+      "bytes": 196,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.014117.683Z_wordcount_build_codex.llm.log",
+      "sha256": "dbf38f87f75b26f7978dccb4ddc75ea2cd454858cb699ceb1f3df2bfa38153aa"
+    },
+    {
+      "bytes": 196,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.014214.731Z_wordcount_build_codex.llm.log",
+      "sha256": "a37b8dbb98df2a3131040903c6a891d3cbdc64d3bef1336aa19393c689b8d028"
+    },
+    {
+      "bytes": 190,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261225.014330.354Z_wordcount_build_codex.llm.log",
+      "sha256": "fe6019cf07370b9097b04608505cc5ebaffeae2984e5eee1877bfca8a2500129"
+    },
+    {
+      "bytes": 56482,
+      "kind": "llm_execution_records",
+      "path": "evidence/llm.jsonl",
+      "sha256": "1a2263fb34b3900b1db2b6e157ceedac60827415a10039dc497942ee02ba88c6"
+    }
+  ],
+  "schema_version": 1
+}

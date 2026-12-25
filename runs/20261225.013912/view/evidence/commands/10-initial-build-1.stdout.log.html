@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/10-initial-build-1.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/10-initial-build-1.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/10-initial-build-1.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: WordCount
+scope: entire project
+frontier: cli-foundation
+git: baseline application a9ee35e130eb
+git: baseline WordCount abcf205e70b2
+
+BLOCK block-1  name=&quot;Block 1 · Foundational&quot;  calls_max=7
+  story=cli-foundation  &quot;Establish the Python CLI project and test runner.&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-1 | python.md, ARCHITECTURE.md | call=1 | app=849c51b3019f target=ae2b16c35a23
+    result=ok  rc=0  execution=20261225.014117.683Z-a8a5da54
+    status  1/1 checks passed
+      story=cli-foundation  1/1 checks passed
+        check=5dad4259-ee04-50dc-a505-afd91fa4100c  PASS
+git: block-1 | python.md, ARCHITECTURE.md | call=1 | app=unchanged target=e25ad37958ec
+
+  DONE  story=cli-foundation  state=closed/implemented  execution=20261225.014117.683Z-a8a5da54  elapsed=56.7s
+git: block-1 | python.md, ARCHITECTURE.md | step_completed | app=unchanged target=ef8cb828d7b8
+
+BLOCK block-2  name=&quot;Block 2 · Service&quot;  calls_max=7
+  story=count-stdin  &quot;Count words from standard input.&quot;
+  story=reject-arguments  &quot;Reject command-line arguments.&quot;
+  story=reject-invalid-utf8  &quot;Reject input that is not valid UTF-8.&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-2 | FEATURE-WordCount.md, FEATURE-InvocationValidation.md, FEATURE-UTF8Validation.md | call=1 | app=45610b77fe19 target=4555c993fcc5
+    result=ok  rc=0  execution=20261225.014214.731Z-feee71fd
+    status  1/3 checks passed
+      story=reject-invalid-utf8  1/1 checks passed
+        check=5e59a91b-bebf-559a-938c-dc25a8c0ad04  PASS
+      story=count-stdin  0/1 checks passed
+        check=b814c52f-ae8c-5807-be76-4e9a4e03e115  UNVERIFIED
+      story=reject-arguments  0/1 checks passed
+        check=96950161-3ebf-5fbd-ba6f-56b4764bfe7b  UNVERIFIED
+git: block-2 | FEATURE-WordCount.md, FEATURE-InvocationValidation.md, FEATURE-UTF8Validation.md | call=1 | app=unchanged target=1d3f3cf9d5b9
+
+  DONE  story=count-stdin  state=closed/implemented  execution=20261225.014214.731Z-feee71fd  elapsed=38.5s
+git: block-2 | FEATURE-WordCount.md, FEATURE-InvocationValidation.md, FEATURE-UTF8Validation.md | step_completed | app=unchanged target=89d8ff13158c
+git: block-3 | VERIFICATION.md | presatisfied | app=unchanged target=2a93a38e14f7
+
+  DONE  story=verify-suite  state=closed/implemented  elapsed=3.4s
+git: block-3 | VERIFICATION.md | step_completed | app=unchanged target=c973b3340265
+git: build complete application 2ac9fd4660c7
+git: build complete WordCount 112f0ae939c1
+cleanup: removed 1 temporary build working copy
+
+result: 5 built, 0 failed, 0 unchanged
+elapsed: 1 minute 40 seconds
+time: agent 1m32s (2 calls) · checks 8s (10 runs, 18 checks) · other 1s
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

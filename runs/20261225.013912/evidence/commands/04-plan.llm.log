@@ -1,0 +1,34 @@
+--- llm 1/7 · plan · codex gpt-6-luna · 20261225.013941.150Z-f302ff1b ---
+2026-12-24 20:39:41 EST  Calling CODEX/gpt-6-luna (plan · topology)...
+  Completed CODEX/gpt-6-luna (plan · topology)  rc=0
+    elapsed=20.0s   cached=11,776 (22% hit)   uncached=40,754   out=961   tps=48.0
+
+--- llm 2/7 · plan · codex gpt-6-luna · 20261225.014001.167Z-79a948a5 ---
+2026-12-24 20:40:01 EST  Calling CODEX/gpt-6-luna (plan · topology retry)...
+  Completed CODEX/gpt-6-luna (plan · topology retry)  rc=0
+    elapsed=21.4s   cached=9,600 (18% hit)   uncached=44,283   out=1,057   tps=49.4
+
+--- llm 3/7 · plan · codex gpt-6-luna · 20261225.014022.593Z-8717b8a3 ---
+2026-12-24 20:40:22 EST  Calling CODEX/gpt-6-luna (plan · blueprint batch 1)...
+  Completed CODEX/gpt-6-luna (plan · blueprint batch 1)  rc=0
+    elapsed=33.5s   cached=9,600 (25% hit)   uncached=29,028   out=1,722   tps=51.4
+
+--- llm 4/7 · lineage_attribute · codex gpt-6-luna · 20261225.014056.202Z-ae5771cc ---
+2026-12-24 20:40:56 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+    elapsed=9.9s   cached=9,600 (71% hit)   uncached=3,943   out=368   tps=37.0
+
+--- llm 5/7 · lineage_attribute · codex gpt-6-luna · 20261225.014106.143Z-c53a5acf ---
+2026-12-24 20:41:06 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+    elapsed=2.9s   cached=9,600 (71% hit)   uncached=3,831   out=50   tps=17.3
+
+--- llm 6/7 · lineage_attribute · codex gpt-6-luna · 20261225.014109.030Z-97d3b537 ---
+2026-12-24 20:41:09 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+    elapsed=3.3s   cached=9,600 (71% hit)   uncached=4,000   out=66   tps=20.0
+
+--- llm 7/7 · lineage_attribute · codex gpt-6-luna · 20261225.014112.328Z-d8ed4b6a ---
+2026-12-24 20:41:12 EST  Calling CODEX/gpt-6-luna (lineage_attribute)...
+  Completed CODEX/gpt-6-luna (lineage_attribute)  rc=0
+    elapsed=3.1s   cached=9,600 (65% hit)   uncached=5,281   out=50   tps=15.9

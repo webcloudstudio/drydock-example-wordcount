@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/blueprint/ARCHITECTURE.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/blueprint/ARCHITECTURE.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/blueprint/ARCHITECTURE.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 4539b4dc-4505-4f5a-a38f-310f41e2793e drydock_core_id: 4539b4dc-4505-4f5a-a38f-310f41e2793e</p>
+<hr>
+<h1>Architecture: WordCount CLI</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261225 V1</td></tr><tr><td>Description</td><td>Defines the standard-library command-line application and its test entry point.</td></tr></tbody></table></div>
+<h2>Intent</h2>
+<p>The application is a Python 3.11 command-line program. Its entry point is <code>wordcount.py</code> at the application root; it reads standard input and writes its result to standard output.</p>
+<h2>Module Ownership</h2>
+<div class="scroll"><table><thead><tr><th>Module</th><th>Owns</th></tr></thead><tbody><tr><td><code>wordcount.py</code></td><td>The command-line entry point and word-count behavior.</td></tr><tr><td><code>bin/test.sh</code></td><td>The POSIX entry point for the automated project tests.</td></tr><tr><td><code>tests/</code></td><td>Automated tests for the application.</td></tr><tr><td><code>sources/</code></td><td>The supplied conformance kit; these files remain unchanged.</td></tr></tbody></table></div>
+<p>The application uses only the Python standard library. <code>bin/test.sh</code> runs the automated project tests.</p>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC architecture-entrypoint ===<br>Intent: The root entry point accepts piped text and completes successfully with an empty input.<br>Requires: executable=python3; scope=test</p>
+<p>import subprocess import sys</p>
+<p>result = subprocess.run( [sys.executable, &quot;wordcount.py&quot;], input=b&quot;&quot;, capture_output=True, ) assert result.returncode == 0 === END AC architecture-entrypoint ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Use Python 3.11 and the standard library only.</li><li>Provide <code>wordcount.py</code> at the application root and <code>bin/test.sh</code> as a POSIX shell script.</li><li>Keep all files under <code>sources/</code> unchanged.</li></ul></article>
+</main>
+</body>
+</html>

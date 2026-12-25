@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/LINEAGE.json</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/LINEAGE.json</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/WordCount/LINEAGE.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;version&quot;: 1,
+  &quot;import&quot;: {
+    &quot;root&quot;: &quot;/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/sources&quot;,
+    &quot;format&quot;: &quot;markdown&quot;
+  },
+  &quot;sources&quot;: {
+    &quot;INSTRUCTIONS.md&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;7299328&quot;,
+          &quot;date&quot;: &quot;2026-12-24&quot;,
+          &quot;hash&quot;: &quot;45af95611a78940b9bfc644a090e858ba6d9321f9000e0c4651459e6c9cf5820&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: [
+            {
+              &quot;name&quot;: &quot;single-python-standard-library-program&quot;,
+              &quot;text&quot;: &quot;Implement a single Python 3.11 standard-library program, `wordcount.py`, at the application root.&quot;,
+              &quot;stories&quot;: [
+                &quot;cli-foundation&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;reject-command-line-arguments&quot;,
+              &quot;text&quot;: &quot;Reject any command-line argument with exit code 2 and empty standard output.&quot;,
+              &quot;stories&quot;: [
+                &quot;reject-arguments&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;read-strict-utf8&quot;,
+              &quot;text&quot;: &quot;Read standard input as strict UTF-8. Reject invalid input with exit code 3 and empty standard output.&quot;,
+              &quot;stories&quot;: [
+                &quot;reject-invalid-utf8&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;count-ascii-separated-words&quot;,
+              &quot;text&quot;: &quot;Count maximal nonempty runs of characters separated by ASCII space, tab, LF, CR, vertical tab\nor form feed. Only those six characters separate words. A nonbreaking space belongs to a word.&quot;,
+              &quot;stories&quot;: [
+                &quot;count-stdin&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;write-count-and-exit-successfully&quot;,
+              &quot;text&quot;: &quot;Write the decimal count followed by one LF and exit 0. Standard error is empty on success.&quot;,
+              &quot;stories&quot;: [
+                &quot;count-stdin&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;send-diagnostics-to-stderr&quot;,
+              &quot;text&quot;: &quot;Send any diagnostics to standard error.&quot;,
+              &quot;stories&quot;: [
+                &quot;count-stdin&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;empty-and-separator-only-input&quot;,
+              &quot;text&quot;: &quot;Empty input and separator-only input both yield 0.&quot;,
+              &quot;stories&quot;: [
+                &quot;count-stdin&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;count-unicode-example&quot;,
+              &quot;text&quot;: &quot;The text `caf\u00e9 na\u00efve \u2615` yields 3.&quot;,
+              &quot;stories&quot;: [
+                &quot;count-stdin&quot;
+              ]
+            },
+            {
+              &quot;name&quot;: &quot;ignore-final-newline&quot;,
+              &quot;text&quot;: &quot;A final newline does not change the count.&quot;,
+              &quot;stories&quot;: [
+                &quot;count-stdin&quot;
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    &quot;baseline.py&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;7299328&quot;,
+          &quot;date&quot;: &quot;2026-12-24&quot;,
+          &quot;hash&quot;: &quot;ad30d96ce66e186f08d3d5673c93dbafd386578213006e33b02f90663769ece2&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: []
+        }
+      ]
+    },
+    &quot;cases.py&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;7299328&quot;,
+          &quot;date&quot;: &quot;2026-12-24&quot;,
+          &quot;hash&quot;: &quot;15dbf277068837b39ca9f545e9ebcdcd86f30404b1c62748b86a79016b4a3899&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: [
+            {
+              &quot;name&quot;: &quot;count-stdin&quot;,
+              &quot;text&quot;: &quot;Count words from standard input.&quot;,
+              &quot;stories&quot;: [
+                &quot;count-stdin&quot;
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    &quot;harness.py&quot;: {
+      &quot;state&quot;: &quot;current&quot;,
+      &quot;versions&quot;: [
+        {
+          &quot;commit&quot;: &quot;7299328&quot;,
+          &quot;date&quot;: &quot;2026-12-24&quot;,
+          &quot;hash&quot;: &quot;a2065d59ae0c67a1419f287f25c5e717c879a26671e4b0794872c3771d975c74&quot;,
+          &quot;release&quot;: &quot;&quot;,
+          &quot;state&quot;: &quot;consumed&quot;,
+          &quot;via&quot;: &quot;plan&quot;,
+          &quot;ticket&quot;: null,
+          &quot;requirements&quot;: []
+        }
+      ]
+    }
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

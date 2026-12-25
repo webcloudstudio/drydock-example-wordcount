@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/blueprint/FEATURE-WordCount.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/blueprint/FEATURE-WordCount.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/blueprint/FEATURE-WordCount.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 83049128-8f3e-4570-8fa7-0d99dfc9a767 drydock_core_id: 83049128-8f3e-4570-8fa7-0d99dfc9a767</p>
+<hr>
+<h1>Feature: Word Count</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261225 V1</td></tr><tr><td>Description</td><td>Counts words from standard input using the specified ASCII separators.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Count maximal nonempty runs of characters separated by ASCII space, tab, LF, CR, vertical tab, or form feed. Only those six characters separate words; a nonbreaking space is part of a word.</p>
+<h2>Trigger</h2>
+<p>The user pipes text to <code>python3 wordcount.py</code>.</p>
+<h2>Sequence</h2>
+<ol><li>Read standard input as strict UTF-8.</li><li>Count maximal nonempty runs using only the six specified ASCII separators.</li><li>On success, write the decimal count followed by one LF, exit 0, and leave standard error empty.</li></ol>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC wordcount-delivery ===<br>Intent: The application counts words using only the six specified ASCII separators.<br>Intent: The supplied conformance cases for standard-input word counting pass, including empty input, separators, multiple lines, Unicode words, and non-ASCII separators.<br>Suite: scoped<br>Probe: --list<br>Probe Count: lines</p>
+<p>import subprocess import sys</p>
+<p>result = subprocess.run( [sys.executable, &quot;sources/baseline.py&quot;, &quot;--list&quot;], capture_output=True, text=True, ) print(result.stdout) print(result.stderr, file=sys.stderr) assert result.returncode == 0 === END AC wordcount-delivery ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Decode input as strict UTF-8.</li><li>Split words only on ASCII space, tab, LF, CR, vertical tab, and form feed.</li><li>A nonbreaking space belongs to a word.</li><li>Successful execution writes the decimal count followed by LF and leaves standard error empty.</li></ul></article>
+</main>
+</body>
+</html>

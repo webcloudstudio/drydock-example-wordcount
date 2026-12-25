@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount/wordcount.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount/wordcount.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/WordCount/wordcount.py">Raw file</a></div></header>
+<article class="doc"><pre>#!/usr/bin/env python3
+&quot;&quot;&quot;Count words separated by the six ASCII whitespace characters.&quot;&quot;&quot;
+
+import re
+import sys
+
+
+def main(argv: list[str] | None = None) -&gt; int:
+    arguments = sys.argv[1:] if argv is None else argv
+    if arguments:
+        return 2
+    try:
+        text = sys.stdin.buffer.read().decode(&quot;utf-8&quot;, errors=&quot;strict&quot;)
+    except UnicodeDecodeError:
+        return 3
+    words = re.findall(r&quot;[^ \t\n\r\v\f]+&quot;, text)
+    sys.stdout.write(f&quot;{len(words)}\n&quot;)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</pre></article>
+</main>
+</body>
+</html>

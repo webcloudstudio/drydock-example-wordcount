@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/DIAGNOSE_20261225.014348.574Z.md</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/DIAGNOSE_20261225.014348.574Z.md</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/WordCount/DIAGNOSE_20261225.014348.574Z.md">Raw file</a></div></header>
+<article class="doc"><h1>Run Diagnosis · WordCount</h1>
+<hr>
+<p><a href="DIAGNOSE_20261225.014329.347Z.md">Previous Target diagnosis</a></p>
+<hr>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Target</td><td><code>WordCount</code></td></tr><tr><td>Run stamp</td><td><code>20261225.014329.586Z</code></td></tr><tr><td>Drydock version</td><td>1.0.0</td></tr><tr><td>Classification</td><td>none recorded</td></tr><tr><td>Milestone</td><td>BUILD</td></tr><tr><td>Recorded state</td><td>BUILT</td></tr><tr><td>Stop</td><td>Drydock failed at BUILD</td></tr><tr><td>Report written</td><td>20261225.014348.574Z</td></tr></tbody></table></div>
+<hr>
+<h2>Stage Ladder</h2>
+<pre><code>  [OK]   INIT      2026-12-24 20:39
+  [OK]   ANALYZE   2026-12-24 20:39
+  [OK]   PLAN      2026-12-24 20:41
+  [FAIL] BUILD     2026-12-24 20:43   1 step(s) failed
+  [--]   SCORE     not run</code></pre>
+<hr>
+<h2>Root Cause</h2>
+<p>Refit governing set incomplete: every required criterion and governed gate must pass</p>
+<hr>
+<h2>Details</h2>
+<p>No usable publication proof: every criterion passed without proving behavior and no independent governed gate passed. Excluded criteria: wordcount-delivery (b814c52f-ae8c-5807-be76-4e9a4e03e115): PREBUILD_PASSES</p>
+<hr>
+<h2>Commander Feedback Requested</h2>
+<p>None.</p>
+<hr>
+<h2>Log Files</h2>
+<p>These are local. Open them directly to verify anything above.</p>
+<div class="scroll"><table><thead><tr><th>Role</th><th>Path</th><th>Bytes</th><th>SHA-256</th></tr></thead><tbody><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014330.354Z_wordcount_build_codex.prompt.md</code></td><td>31646</td><td><code>aefce339c7a8871f</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014330.354Z_wordcount_build_codex.output.txt</code></td><td>277</td><td><code>dcb9d8d7d73b2699</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014330.354Z_wordcount_build_codex.raw.jsonl</code></td><td>17730</td><td><code>61200c954dd3e3d5</code></td></tr></tbody></table></div>
+<hr>
+<h2>Code/Blueprint Repair</h2>
+<h3>Repair history</h3>
+<ul><li>2026-12-25T01:43:48+00:00 · governing verification stopped.</li><li>Resolve the named verification, execution or gate failures through Drydock. Missing verification requires an actual baseline observation by Build; preserve evidence and correct the framework/tooling before retrying. Do not edit evidence or substitute dependencies to manufacture a pass. Then run: drydock build WordCount --step block-2</li><li>Evidence: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/targets/WordCount/evidence/block-2.md</li><li>Next: after completing the required action, run: drydock build WordCount</li></ul>
+<p>None applicable.</p>
+<hr>
+<h2>Missing Evidence</h2>
+<ul><li><code>SCORECARD.md</code></li></ul>
+<p>Conclusions above were reached without these.</p></article>
+</main>
+</body>
+</html>

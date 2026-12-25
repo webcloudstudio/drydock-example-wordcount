@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/logs/20261225.014257.164Z_wordcount_diagnose_codex.output.txt</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/logs/20261225.014257.164Z_wordcount_diagnose_codex.output.txt</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/logs/20261225.014257.164Z_wordcount_diagnose_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>### Root Cause
+
+The BUILD stage completed historically, but the current state is stalled because the recorded acceptance declarations leave stories unverified or uncovered, so there is no buildable frontier. This is a specification defect: `every criterion this story declared settled UNVERIFIED` in `MANIFEST.md` line 39 means the count story has no measured acceptance result. The run does not record a live failure or enough detail to recover the specific acceptance setup failure, so no product defect can be established.
+
+### Details
+
+- `MANIFEST.md:18` — `cli-foundation` is implemented but has no governed acceptance command.
+- `MANIFEST.md:39` — `count-stdin` has criteria settled UNVERIFIED; nothing was measured against the built code.
+- `MANIFEST.md:66` — `reject-arguments` has criteria settled UNVERIFIED; nothing was measured against the built code.
+- `MANIFEST.md:88` and `MANIFEST.md:112` — `reject-invalid-utf8` and `verify-suite` have no governed acceptance command.
+- `blueprint/FEATURE-WordCount.md:29-45` — `wordcount-delivery` lists the supplied baseline cases but only runs `sources/baseline.py --list`; it does not exercise the application.
+- `DECISIONS.json` — the two build-skip records say `PREBUILD_PASSES empty-tree`; these skipped checks remain untested, not passed.
+- `Run` — stop is `no live failure recorded`; no stopping message or command transcript is available.
+- `Stage ladder` — INIT, ANALYZE, PLAN, and BUILD are historical successes; SCORE was not run.
+
+### Commander Feedback Requested
+
+None.
+
+### Repair Proposal
+
+#### 1. Add a direct word-count acceptance check
+
+File: blueprint/FEATURE-WordCount.md  
+Why: `Details` shows the existing scoped check lists baseline cases but does not run the application, leaving count behavior unmeasured.  
+Importance: routine
+
+```diff
+--- a/blueprint/FEATURE-WordCount.md
++++ b/blueprint/FEATURE-WordCount.md
+@@ -27,6 +27,7 @@
+ ## Programmatic Acceptance
+ 
+ === AC wordcount-delivery ===
++Intent: The application counts words using only the six specified ASCII separators.
+ Intent: The supplied conformance cases for standard-input word counting pass, including empty input, separators, multiple lines, Unicode words, and non-ASCII separators.
+ Suite: scoped
+ Probe: --list
+```
+
+#### 2. Add acceptance coverage for strict UTF-8 rejection
+
+File: blueprint/FEATURE-UTF8Validation.md  
+Why: `Details` shows `reject-invalid-utf8` has no governed acceptance command, so invalid input rejection is not gated.  
+Importance: routine
+
+```diff
+--- a/blueprint/FEATURE-UTF8Validation.md
++++ b/blueprint/FEATURE-UTF8Validation.md
+@@ -27,6 +27,18 @@
+ ## Programmatic Acceptance
+ 
++=== AC utf8-rejects-invalid-input ===
++Intent: Invalid UTF-8 input is rejected with exit code 3 and empty standard output.
++Requires: executable=python3; scope=test
++
++import subprocess
++import sys
++
++result = subprocess.run(
++    [sys.executable, &quot;wordcount.py&quot;],
++    input=b&quot;\xff&quot;,
++    capture_output=True,
++)
++assert result.returncode == 3
++assert result.stdout == b&quot;&quot;
++=== END AC utf8-rejects-invalid-input ===
++
+ === AC utf8-rejects-invalid-input ===
+ Intent: Invalid UTF-8 input is rejected with exit code 3 and empty standard output.
+ Requires: executable=python3; scope=test
+```
+
+#### 3. Add acceptance coverage for the CLI foundation
+
+File: blueprint/ARCHITECTURE.md  
+Why: `Details` shows `cli-foundation` has no governed acceptance command despite providing the executable entry point.  
+Importance: routine
+
+```diff
+--- a/blueprint/ARCHITECTURE.md
++++ b/blueprint/ARCHITECTURE.md
+@@ -27,6 +27,18 @@
+ ## Programmatic Acceptance
+ 
++=== AC architecture-entrypoint ===
++Intent: The root entry point accepts piped text and completes successfully with empty input.
++Requires: executable=python3; scope=test
++
++import subprocess
++import sys
++
++result = subprocess.run(
++    [sys.executable, &quot;wordcount.py&quot;],
++    input=b&quot;&quot;,
++    capture_output=True,
++)
++assert result.returncode == 0
++=== END AC architecture-entrypoint ===
++
+ === AC architecture-entrypoint ===
+ Intent: The root entry point accepts piped text and completes successfully with an empty input.
+ Requires: executable=python3; scope=test
+```
+
+#### 4. Add acceptance coverage for full conformance verification
+
+File: blueprint/VERIFICATION.md  
+Why: `Details` shows `verify-suite` has no governed acceptance command, leaving the complete supplied suite ungated.  
+Importance: routine
+
+```diff
+--- a/blueprint/VERIFICATION.md
++++ b/blueprint/VERIFICATION.md
+@@ -27,6 +27,18 @@
+ ## Programmatic Acceptance
+ 
++=== AC verification-full-suite ===
++Intent: All supplied word count, UTF-8, and argument checks pass against the application.
++Suite: full
++
++import subprocess
++import sys
++
++result = subprocess.run(
++    [sys.executable, &quot;sources/baseline.py&quot;, &quot;.&quot;],
++    capture_output=True,
++    text=True,
++)
++print(result.stdout)
++print(result.stderr, file=sys.stderr)
++assert result.returncode == 0
++=== END AC verification-full-suite ===
++
+ === AC verification-full-suite ===
+ Intent: All supplied word count, UTF-8, and argument checks pass against the application.
+ Suite: full
+```</pre></article>
+</main>
+</body>
+</html>

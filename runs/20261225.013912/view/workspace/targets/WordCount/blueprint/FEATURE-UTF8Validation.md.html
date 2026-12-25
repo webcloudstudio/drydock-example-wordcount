@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/blueprint/FEATURE-UTF8Validation.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/blueprint/FEATURE-UTF8Validation.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/WordCount/blueprint/FEATURE-UTF8Validation.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 362bdd92-13d7-4340-b427-c45b5465e34e drydock_core_id: 362bdd92-13d7-4340-b427-c45b5465e34e</p>
+<hr>
+<h1>Feature: UTF-8 Validation</h1>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Version</td><td>20261225 V1</td></tr><tr><td>Description</td><td>Rejects standard input that is not valid UTF-8.</td></tr><tr><td>Depends On</td><td>ARCHITECTURE.md</td></tr></tbody></table></div>
+<h2>Purpose</h2>
+<p>Decode standard input as strict UTF-8 and reject invalid bytes with exit code 3 and empty standard output.</p>
+<h2>Trigger</h2>
+<p>Standard input contains bytes that are not valid UTF-8.</p>
+<h2>Sequence</h2>
+<ol><li>Read standard input bytes.</li><li>Decode them as strict UTF-8.</li><li>On a decoding failure, write any diagnostic to standard error and exit with code 3 without writing to standard output.</li></ol>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC utf8-rejects-invalid-input ===<br>Intent: Invalid UTF-8 input is rejected with exit code 3 and empty standard output.<br>Requires: executable=python3; scope=test</p>
+<p>import subprocess import sys</p>
+<p>result = subprocess.run( [sys.executable, &quot;wordcount.py&quot;], input=b&quot;\xff&quot;, capture_output=True, ) assert result.returncode == 3 assert result.stdout == b&quot;&quot; === END AC utf8-rejects-invalid-input ===</p>
+<h2>User Acceptance</h2>
+<ul><li>None.</li></ul>
+<h2>Guardrails</h2>
+<ul><li>Decode input as strict UTF-8.</li><li>Invalid UTF-8 is rejected with exit code 3 and empty standard output.</li></ul></article>
+</main>
+</body>
+</html>

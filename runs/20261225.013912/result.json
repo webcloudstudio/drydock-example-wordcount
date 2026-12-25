@@ -33,7 +33,7 @@
         "drydock",
         "import",
         "WordCount",
-        "/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/sources",
+        "sources",
         "--format",
         "markdown"
       ],

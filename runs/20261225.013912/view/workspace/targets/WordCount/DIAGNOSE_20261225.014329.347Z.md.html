@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/WordCount/DIAGNOSE_20261225.014329.347Z.md</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/WordCount/DIAGNOSE_20261225.014329.347Z.md</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/WordCount/DIAGNOSE_20261225.014329.347Z.md">Raw file</a></div></header>
+<article class="doc"><h1>Run Diagnosis · WordCount</h1>
+<hr>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Target</td><td><code>WordCount</code></td></tr><tr><td>Run stamp</td><td><code>20261225.014116.253Z</code></td></tr><tr><td>Drydock version</td><td>1.0.0</td></tr><tr><td>Classification</td><td>none recorded</td></tr><tr><td>Milestone</td><td>none failed</td></tr><tr><td>Recorded state</td><td>—</td></tr><tr><td>Stop</td><td>no live failure recorded</td></tr><tr><td>Report written</td><td>20261225.014329.347Z</td></tr></tbody></table></div>
+<hr>
+<h2>Stage Ladder</h2>
+<pre><code>  [OK]   INIT      2026-12-24 20:39
+  [OK]   ANALYZE   2026-12-24 20:39
+  [OK]   PLAN      2026-12-24 20:41
+  [OK]   BUILD     2026-12-24 20:42
+  [--]   SCORE     not run</code></pre>
+<hr>
+<h2>Root Cause</h2>
+<p>The BUILD stage completed historically, but the current state is stalled because the recorded acceptance declarations leave stories unverified or uncovered, so there is no buildable frontier. This is a specification defect: <code>every criterion this story declared settled UNVERIFIED</code> in <code>MANIFEST.md</code> line 39 means the count story has no measured acceptance result. The run does not record a live failure or enough detail to recover the specific acceptance setup failure, so no product defect can be established.</p>
+<hr>
+<h2>Details</h2>
+<ul><li><code>MANIFEST.md:18</code> — <code>cli-foundation</code> is implemented but has no governed acceptance command.</li><li><code>MANIFEST.md:39</code> — <code>count-stdin</code> has criteria settled UNVERIFIED; nothing was measured against the built code.</li><li><code>MANIFEST.md:66</code> — <code>reject-arguments</code> has criteria settled UNVERIFIED; nothing was measured against the built code.</li><li><code>MANIFEST.md:88</code> and <code>MANIFEST.md:112</code> — <code>reject-invalid-utf8</code> and <code>verify-suite</code> have no governed acceptance command.</li><li><code>blueprint/FEATURE-WordCount.md:29-45</code> — <code>wordcount-delivery</code> lists the supplied baseline cases but only runs <code>sources/baseline.py --list</code>; it does not exercise the application.</li><li><code>DECISIONS.json</code> — the two build-skip records say <code>PREBUILD_PASSES empty-tree</code>; these skipped checks remain untested, not passed.</li><li><code>Run</code> — stop is <code>no live failure recorded</code>; no stopping message or command transcript is available.</li><li><code>Stage ladder</code> — INIT, ANALYZE, PLAN, and BUILD are historical successes; SCORE was not run.</li></ul>
+<hr>
+<h2>Commander Feedback Requested</h2>
+<p>None.</p>
+<hr>
+<h2>Log Files</h2>
+<p>These are local. Open them directly to verify anything above.</p>
+<div class="scroll"><table><thead><tr><th>Role</th><th>Path</th><th>Bytes</th><th>SHA-256</th></tr></thead><tbody><tr><td>llm_log</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014056.202Z_wordcount_lineage_attribute_codex.llm.log</code></td><td>208</td><td><code>ad4a7fb0edee76b9</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014056.202Z_wordcount_lineage_attribute_codex.prompt.md</code></td><td>3995</td><td><code>0fc043e51ec51f06</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014056.202Z_wordcount_lineage_attribute_codex.output.txt</code></td><td>1550</td><td><code>c1b32982566bcba1</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014056.202Z_wordcount_lineage_attribute_codex.raw.jsonl</code></td><td>1983</td><td><code>b083e023ea60f828</code></td></tr><tr><td>llm_log</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014106.143Z_wordcount_lineage_attribute_codex.llm.log</code></td><td>207</td><td><code>58c722ed691647fb</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014106.143Z_wordcount_lineage_attribute_codex.prompt.md</code></td><td>3474</td><td><code>ca078d393dc26c63</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014106.143Z_wordcount_lineage_attribute_codex.output.txt</code></td><td>186</td><td><code>ab8bde2a7daff28d</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014106.143Z_wordcount_lineage_attribute_codex.raw.jsonl</code></td><td>566</td><td><code>07912fc774f90776</code></td></tr><tr><td>llm_log</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014109.030Z_wordcount_lineage_attribute_codex.llm.log</code></td><td>207</td><td><code>6196032cca7c59fe</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014109.030Z_wordcount_lineage_attribute_codex.prompt.md</code></td><td>3764</td><td><code>2418117719a96012</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014109.030Z_wordcount_lineage_attribute_codex.output.txt</code></td><td>255</td><td><code>d3f4801d4d0bc09d</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014109.030Z_wordcount_lineage_attribute_codex.raw.jsonl</code></td><td>639</td><td><code>2604183d35bfb62a</code></td></tr><tr><td>llm_log</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014112.328Z_wordcount_lineage_attribute_codex.llm.log</code></td><td>207</td><td><code>4031f200bd2b0c28</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014112.328Z_wordcount_lineage_attribute_codex.prompt.md</code></td><td>9194</td><td><code>d91a7a801ff1f159</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014112.328Z_wordcount_lineage_attribute_codex.output.txt</code></td><td>186</td><td><code>ab8bde2a7daff28d</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014112.328Z_wordcount_lineage_attribute_codex.raw.jsonl</code></td><td>566</td><td><code>3f2cdbb70c113ebc</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014117.683Z_wordcount_build_codex.prompt.md</code></td><td>31081</td><td><code>52aee6b09d4afbd4</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014117.683Z_wordcount_build_codex.output.txt</code></td><td>765</td><td><code>1bbff6a7ba403f34</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014117.683Z_wordcount_build_codex.raw.jsonl</code></td><td>20724</td><td><code>1ed43180ec4bc35d</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014214.731Z_wordcount_build_codex.prompt.md</code></td><td>32613</td><td><code>169c8c8caddb616e</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014214.731Z_wordcount_build_codex.output.txt</code></td><td>765</td><td><code>d9a18095c1bf4d03</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/WordCount/runs/20261225.013912/workspace/logs/20261225.014214.731Z_wordcount_build_codex.raw.jsonl</code></td><td>19203</td><td><code>cacad414efc7e60a</code></td></tr></tbody></table></div>
+<hr>
+<h2>Code/Blueprint Repair</h2>
+<h3>Repair history</h3>
+<ul><li>Applied (routine): blueprint/FEATURE-WordCount.md — Add a direct word-count acceptance check.</li><li>Reset for rebuild: count-stdin.</li><li>Repair outcome: buildable — frontier: block-2.</li><li>Next: drydock build WordCount</li></ul>
+<h3>1. Add a direct word-count acceptance check</h3>
+<p><strong>File:</strong> <code>blueprint/FEATURE-WordCount.md</code> <strong>Why:</strong> <code>Details</code> shows the existing scoped check lists baseline cases but does not run the application, leaving count behavior unmeasured.</p>
+<pre><code>--- a/blueprint/FEATURE-WordCount.md
++++ b/blueprint/FEATURE-WordCount.md
+@@ -27,6 +27,7 @@
+ ## Programmatic Acceptance
+ 
+ === AC wordcount-delivery ===
++Intent: The application counts words using only the six specified ASCII separators.
+ Intent: The supplied conformance cases for standard-input word counting pass, including empty input, separators, multiple lines, Unicode words, and non-ASCII separators.
+ Suite: scoped
+ Probe: --list</code></pre>
+<h3>Not Offered</h3>
+<p>These were proposed but could not be verified against the current files, so they were not offered for approval.</p>
+<ul><li><strong>Add acceptance coverage for strict UTF-8 rejection</strong> (<code>blueprint/FEATURE-UTF8Validation.md</code>) — FEATURE-UTF8Validation.md [utf8-rejects-invalid-input] duplicate acceptance criterion id</li><li><strong>Add acceptance coverage for the CLI foundation</strong> (<code>blueprint/ARCHITECTURE.md</code>) — ARCHITECTURE.md [architecture-entrypoint] duplicate acceptance criterion id</li><li><strong>Add acceptance coverage for full conformance verification</strong> (<code>blueprint/VERIFICATION.md</code>) — VERIFICATION.md [verification-full-suite] duplicate acceptance criterion id</li></ul>
+<hr>
+<h2>Missing Evidence</h2>
+<ul><li><code>no command transcript found in logs/</code></li><li><code>SCORECARD.md</code></li></ul>
+<p>Conclusions above were reached without these.</p></article>
+</main>
+</body>
+</html>

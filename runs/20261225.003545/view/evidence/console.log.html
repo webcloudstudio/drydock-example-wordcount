@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/console.log</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/console.log</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../evidence/console.log">Raw file</a></div></header>
+<article class="doc"><pre class="console full">
+<span class="c34">── DRYDOCK INIT WORDCOUNT ────────────────────────────────────────────────────────── 19:35:45 ──</span>
+<span class="d">   drydock init WordCount
+</span><span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.003545/workspace/targets/WordCount
+<span class="d"> │ </span>  CREATED  METADATA.md
+<span class="d"> │ </span>  CREATED  QuarterDeck/console.yaml
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.003545/workspace/.claude/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.003545/workspace/.agents/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="c32">── DRYDOCK INIT WORDCOUNT ───────────────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK IMPORT WORDCOUNT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT/RUNS/20261225.003545/SOURCES ─ 19:35:45 ──</span>
+<span class="d">   drydock import WordCount /home/barlo/projects/drydock/uat/WordCount/runs/20261225.003545/sources --format markdown
+</span><span class="d"> │ </span>Source: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.003545/sources
+<span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/WordCount/runs/20261225.003545/workspace/targets/WordCount/blueprint/sources/
+<span class="d"> │ </span>INSTRUCTIONS.md
+<span class="d"> │ </span>baseline.py
+<span class="d"> │ </span>cases.py
+<span class="d"> │ </span>harness.py
+<span class="c32">── DRYDOCK IMPORT WORDCOUNT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/WORDCOUNT/RUNS/20261225.003545/SOURCES ─ OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK ANALYZE WORDCOUNT ─────────────────────────────────────────────────────── 19:35:45 ──</span>
+<span class="d">   drydock analyze WordCount
+</span><span class="d"> │ </span>Analyzing Blueprint: WordCount
+<span class="d"> │ </span>Running analysis...
+<span class="d"> │ </span>2026-12-24 19:35:45 EST  Calling CLAUDE/haiku (analyze)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (analyze)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ANALYSIS.md   →  ANALYSIS.md
+<span class="d"> │ </span>  SEA_TRIALS.md →  SEA_TRIALS.md
+<span class="d"> │ </span>  commanders_chair  →  QuarterDeck/commanders_chair.html  (lifecycle: analyzed)
+<span class="d"> │ </span>
+<span class="d"> │ </span>Quality: ✓  Ready  (2 features · 4 stories · 0 questionnaires · 0 blockers)
+<span class="d"> │ </span>
+<span class="d"> │ </span>Next step: drydock plan WordCount
+<span class="c32">── DRYDOCK ANALYZE WORDCOUNT ───────────────────────────────────────────────────── OK   13.4s ──</span>
+
+<span class="c34">── DRYDOCK PLAN WORDCOUNT ────────────────────────────────────────────────────────── 19:35:59 ──</span>
+<span class="d">   drydock plan WordCount --override
+</span><span class="c31"> ! </span>error: TECHNOLOGY_STACK.md requires Commander approval before planning or building
+<span class="c31">╭─ STEP ERROR: DRYDOCK PLAN WORDCOUNT ───────────────────────────────────────────────╮</span>
+<span class="c31">│ Command exited 1 | 0.1s                                                            │</span>
+<span class="c31">│ error: TECHNOLOGY_STACK.md requires Commander approval before planning or building │</span>
+<span class="c31">╰────────────────────────────────────────────────────────────────────────────────────╯</span>
+
+<span class="c31">╭─ UAT FAILED: WordCount ────────────────────────────────────────────────────────────╮</span>
+<span class="c31">│ Run: 20261225.003545 | Execution: ERROR | Acceptance: NOT_RUN                      │</span>
+<span class="c31">│ Verdict: expected PASSED, observed ERROR                                           │</span>
+<span class="c31">│ Last failed command: step 4: plan (exit 1)                                         │</span>
+<span class="c31">│ drydock plan WordCount --override                                                  │</span>
+<span class="c31">│ error: TECHNOLOGY_STACK.md requires Commander approval before planning or building │</span>
+<span class="c31">│ Error: WordCount: plan exited 1                                                    │</span>
+<span class="c31">╰────────────────────────────────────────────────────────────────────────────────────╯</span>
+</pre></article>
+</main>
+</body>
+</html>

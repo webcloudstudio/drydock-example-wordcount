@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/WordCount/sources/harness.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/WordCount/sources/harness.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/WordCount/sources/harness.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Black-box CLI oracle harness for a Drydock UAT kit. Hand-authored.
+
+Each kit carries its own copy of this file; no kit imports from a sibling at execution time.
+
+Entry points (``baseline.py`` / ``delta.py``) call :func:`main` with a suite function that
+registers cases on an :class:`Oracle`. Grader exit codes:
+
+* ``0`` every case passed (or, with ``--against-baseline``, the delta failed for its intended
+  reason while every preserved case passed);
+* ``1`` at least one case failed;
+* ``2`` usage error, or the application entry point is absent. An absent or unrunnable
+  application is never a pass and never satisfies ``--against-baseline``.
+
+Case kinds steer ``--against-baseline``: every ``new`` case must produce the specified baseline rejection, every
+``preserve`` case must pass, and ``neutral`` cases are ignored.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+TIMEOUT_SECONDS = 30
+#: new: must fail on the baseline; preserve: must pass on it; neutral: either (not discriminating)
+NEW, PRESERVE, NEUTRAL = &quot;new&quot;, &quot;preserve&quot;, &quot;neutral&quot;
+
+
+class AppMissing(Exception):
+    pass
+
+
+class Oracle:
+    def __init__(self, app_dir: Path, entry: str, *, listing: bool = False, against_baseline: bool = False,
+                 rejection_codes: tuple[int, ...] = ()) -&gt; None:
+        self.app = Path(app_dir).resolve()
+        self.entry = self.app / entry
+        self.listing = listing
+        self.against_baseline = against_baseline
+        self.rejection_codes = rejection_codes
+        if not listing and not self.entry.is_file():
+            raise AppMissing(f&quot;application entry point not found: {self.entry}&quot;)
+        venv = self.app / &quot;.venv&quot; / (&quot;Scripts/python.exe&quot; if os.name == &quot;nt&quot; else &quot;bin/python&quot;)
+        self.python = str(venv) if venv.is_file() else sys.executable
+        self.results: list[tuple[str, str, bool]] = []
+        self._work = Path(tempfile.mkdtemp(prefix=&quot;ddk-oracle-&quot;))
+
+    def close(self) -&gt; None:
+        shutil.rmtree(self._work, ignore_errors=True)
+
+    def scratch(self, name: str) -&gt; Path:
+        path = self._work / name
+        path.mkdir(parents=True, exist_ok=False)
+        return path
+
+    def run(self, args, *, cwd: Path, stdin: bytes = b&quot;&quot;, env: dict | None = None):
+        full_env = {**os.environ, &quot;PYTHONIOENCODING&quot;: &quot;utf-8&quot;, **(env or {})}
+        full_env.pop(&quot;PYTHONPATH&quot;, None)
+        try:
+            return subprocess.run(
+                [self.python, str(self.entry), *map(str, args)],
+                input=stdin,
+                capture_output=True,
+                cwd=cwd,
+                env=full_env,
+                timeout=TIMEOUT_SECONDS,
+            )
+        except subprocess.TimeoutExpired as exc:
+            return subprocess.CompletedProcess(exc.cmd, -9, exc.stdout or b&quot;&quot;, b&quot;TIMEOUT&quot;)
+
+    def record(self, case_id: str, ok: bool, detail: str, *, kind: str = NEW) -&gt; None:
+        self.results.append((case_id, kind, ok))
+        print(f&quot;{&#x27;PASS&#x27; if ok else &#x27;FAIL&#x27;} {case_id}{&#x27;&#x27; if ok else &#x27;: &#x27; + detail}&quot;)
+
+    def expect(self, case_id: str, args, *, cwd: Path, code: int, stdout: bytes,
+               stdin: bytes = b&quot;&quot;, env: dict | None = None, kind: str = NEW) -&gt; None:
+        &quot;&quot;&quot;Exit code and stdout bytes must match. On success stderr must be empty.&quot;&quot;&quot;
+        if self.listing:
+            self.results.append((case_id, kind, True))
+            return
+        result = self.run(args, cwd=cwd, stdin=stdin, env=env)
+        ok = (
+            result.returncode == code
+            and result.stdout == stdout
+            and (code != 0 or result.stderr == b&quot;&quot;)
+        )
+        crashed = b&quot;Traceback (most recent call last)&quot; in result.stderr or result.returncode &lt; 0
+        expected = f&quot;exit {code}, stdout {stdout!r}&quot;
+        if self.against_baseline and kind == NEW:
+            ok = result.returncode in self.rejection_codes and result.stdout == b&quot;&quot;
+            expected = f&quot;baseline rejection exit {self.rejection_codes}, empty stdout&quot;
+        detail = (
+            f&quot;argv={list(map(str, args))} exit={result.returncode} stdout={result.stdout!r} &quot;
+            f&quot;stderr={result.stderr[-300:]!r}; expected {expected}&quot;
+        )
+        self.record(case_id, ok and not crashed, detail, kind=kind)
+
+
+def _usage(prog: str) -&gt; int:
+    print(f&quot;usage: python {prog} [--list | --against-baseline] APP_DIR&quot;, file=sys.stderr)
+    return 2
+
+
+def main(suite, entry: str, *, rejection_codes: tuple[int, ...] = ()) -&gt; int:
+    prog = Path(sys.argv[0]).name
+    args = sys.argv[1:]
+    if args == [&quot;--list&quot;]:
+        oracle = Oracle(Path(&quot;.&quot;), entry, listing=True)
+        try:
+            suite(oracle)
+        finally:
+            oracle.close()
+        for case_id, *_ in oracle.results:
+            print(case_id)
+        return 0
+    against = False
+    if rejection_codes and args[:1] == [&quot;--against-baseline&quot;]:
+        against, args = True, args[1:]
+    if len(args) != 1:
+        return _usage(prog)
+    try:
+        oracle = Oracle(Path(args[0]), entry, against_baseline=against, rejection_codes=rejection_codes)
+    except AppMissing as exc:
+        print(f&quot;ERROR {exc}&quot;, file=sys.stderr)
+        return 2
+    try:
+        suite(oracle)
+    finally:
+        oracle.close()
+    results = oracle.results
+    if against:
+        new = [r for r in results if r[1] == NEW]
+        preserved = [r for r in results if r[1] == PRESERVE]
+        wrong = [r[0] for r in new if not r[2]]
+        broken = [r[0] for r in preserved if not r[2]]
+        ok = bool(new) and not wrong and not broken
+        print(
+            f&quot;against-baseline: {len(new)} new cases, {len(wrong)} wrong rejection {wrong}; &quot;
+            f&quot;{len(preserved)} preserved, {len(broken)} broken {broken}&quot;
+        )
+        print(&quot;BASELINE REJECTS DELTA AS INTENDED&quot; if ok else &quot;BASELINE CHECK FAILED&quot;)
+        return 0 if ok else 1
+    failed = [r[0] for r in results if not r[2]]
+    print(f&quot;{len(results) - len(failed)} passed, {len(failed)} failed&quot;)
+    return 1 if failed else 0
+</pre></article>
+</main>
+</body>
+</html>

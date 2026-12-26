@@ -1,5 +1,0 @@
-<unattached story="cli-foundation"/>
-<unattached story="count-stdin"/>
-<unattached story="reject-arguments"/>
-<unattached story="reject-invalid-utf8"/>
-<unattached story="verify-suite"/>

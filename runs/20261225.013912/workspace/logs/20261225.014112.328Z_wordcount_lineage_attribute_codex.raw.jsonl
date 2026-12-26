@@ -1,4 +1,0 @@
-{"type":"thread.started","thread_id":"01a2aadb-f88b-7b30-839b-2b5e8685ec59"}
-{"type":"turn.started"}
-{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"<unattached story=\"cli-foundation\"/>\n<unattached story=\"count-stdin\"/>\n<unattached story=\"reject-arguments\"/>\n<unattached story=\"reject-invalid-utf8\"/>\n<unattached story=\"verify-suite\"/>","phase":"final_answer"}}
-{"type":"turn.completed","usage":{"input_tokens":14881,"cached_input_tokens":9600,"cache_write_input_tokens":0,"output_tokens":50,"reasoning_output_tokens":0}}

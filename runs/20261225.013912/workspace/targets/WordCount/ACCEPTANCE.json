@@ -1,7 +1,0 @@
-{
-  "full": [
-    "python3",
-    "sources/baseline.py",
-    "."
-  ]
-}

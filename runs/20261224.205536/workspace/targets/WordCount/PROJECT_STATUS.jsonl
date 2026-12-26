@@ -1,5 +1,0 @@
-{"label": "INITIALIZED", "result": "pass", "at": "2026-12-24T20:55:36.641+00:00", "detail": "", "command": "drydock init WordCount", "attempts": 1}
-{"label": "IMPORTED", "result": "pass", "at": "2026-12-24T20:55:36.753+00:00", "detail": "", "command": "drydock import WordCount", "attempts": 1}
-{"label": "ANALYZED", "result": "pass", "at": "2026-12-24T20:55:50.397+00:00", "detail": "", "command": "drydock analyze WordCount", "attempts": 1}
-{"label": "PLAN CREATED", "result": "fail", "at": "2026-12-24T21:00:32.357+00:00", "detail": "TECHNOLOGY_STACK.md requires Commander approval before planning or building", "command": "drydock plan WordCount", "attempts": 2}
-{"state": "PLAN CREATED", "result": "fail", "at": "2026-12-24T21:00:32.357+00:00", "attempts": 2}

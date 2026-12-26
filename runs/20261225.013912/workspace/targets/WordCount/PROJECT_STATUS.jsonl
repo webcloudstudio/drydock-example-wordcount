@@ -1,7 +1,0 @@
-{"label": "INITIALIZED", "result": "pass", "at": "2026-12-25T01:39:12.226+00:00", "detail": "", "command": "drydock init WordCount", "attempts": 1}
-{"label": "IMPORTED", "result": "pass", "at": "2026-12-25T01:39:12.333+00:00", "detail": "", "command": "drydock import WordCount", "attempts": 1}
-{"label": "ANALYZED", "result": "pass", "at": "2026-12-25T01:39:40.992+00:00", "detail": "", "command": "drydock analyze WordCount", "attempts": 1}
-{"label": "PLAN CREATED", "result": "pass", "at": "2026-12-25T01:41:15.520+00:00", "detail": "", "command": "drydock plan WordCount", "attempts": 1}
-{"label": "BUILDING", "result": "pass", "at": "2026-12-25T01:43:29.700+00:00", "detail": "", "command": "drydock build WordCount", "attempts": 2}
-{"label": "BUILT", "result": "fail", "at": "2026-12-25T01:43:48.415+00:00", "detail": "1 step(s) failed", "command": "drydock build WordCount", "attempts": 1}
-{"state": "BUILT", "result": "fail", "at": "2026-12-25T01:43:48.415+00:00", "attempts": 1}
